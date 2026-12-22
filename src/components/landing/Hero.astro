@@ -106,15 +106,12 @@ import LaurelAward from "./LaurelAward.astro";
         class="h-12 md:h-14 w-auto"
       />
     </a>
-    <p class="mt-2 text-xs text-slate-700 md:text-sm">
-      Supports iOS 18+, iPhone 12 and newer.
-    </p>
   </div>
 
   <!-- Fades the sky into the page's dark background, so the hero runs into the next section.
-       It starts behind the text above, where it is still nearly clear, so it has no visible edge. -->
-  <div class="h-34 md:h-44" aria-hidden="true"></div>
-  <div class="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-[11rem] md:h-[14rem]" aria-hidden="true"></div>
+       It starts behind the badges above, where it is still nearly clear, so it has no visible edge. -->
+  <div class="h-60 md:h-70" aria-hidden="true"></div>
+  <div class="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-[23rem] md:h-[26.75rem]" aria-hidden="true"></div>
 </section>
 
 <style>
@@ -164,22 +161,40 @@ import LaurelAward from "./LaurelAward.astro";
     margin-top: calc(var(--hero-height) * -0.1);
   }
 
-  /* Smoothstep easing: a linear ramp shows a hard line where it starts and a grey band in the middle. */
+  /* Dusk rather than a shadow: plain black over the sky turns grey halfway, so this passes
+     through steel blue and navy. It starts under the heading and is still light behind the
+     badges' dark text, is dark enough for the light text below the App Store button, and has
+     a long tail to black behind the next section. */
   .hero-fade {
     background: linear-gradient(
       to bottom,
-      rgb(0 0 0 / 0),
-      rgb(0 0 0 / 0.028) 10%,
-      rgb(0 0 0 / 0.104) 20%,
-      rgb(0 0 0 / 0.216) 30%,
-      rgb(0 0 0 / 0.352) 40%,
-      rgb(0 0 0 / 0.5) 50%,
-      rgb(0 0 0 / 0.648) 60%,
-      rgb(0 0 0 / 0.784) 70%,
-      rgb(0 0 0 / 0.896) 80%,
-      rgb(0 0 0 / 0.972) 90%,
+      oklch(0.68 0.05 226 / 0),
+      oklch(0.67 0.05 228 / 0.06) 5%,
+      oklch(0.65 0.053 230 / 0.19) 10%,
+      oklch(0.635 0.056 232 / 0.34) 15%,
+      oklch(0.61 0.058 234 / 0.5) 20%,
+      oklch(0.57 0.061 237 / 0.68) 26%,
+      oklch(0.53 0.063 240 / 0.85) 32%,
+      oklch(0.5 0.064 242 / 0.95) 37%,
+      oklch(0.455 0.063 244) 42%,
+      oklch(0.38 0.058 247) 49%,
+      oklch(0.31 0.05 250) 56%,
+      oklch(0.235 0.041 253) 65%,
+      oklch(0.16 0.029 256) 75%,
+      oklch(0.09 0.015 258) 85%,
+      oklch(0.038 0.006 258) 93%,
       var(--color-bg-dark)
     );
+  }
+
+  /* Fine grain, which hides the banding that long dark gradients show. */
+  .hero-fade::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    mask-image: linear-gradient(to bottom, transparent, black 30%, black 60%, transparent);
   }
 </style>
 

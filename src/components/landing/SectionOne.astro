@@ -6,31 +6,14 @@ import ReviewMarquee from "./ReviewMarquee.astro";
      takes up space the marquee would be wider than the page and make it scroll sideways. -->
 <!-- Pulled up over the dark end of the hero's fade, so the fade can be long without leaving
      an empty gap. -->
-<section class="relative z-10 -mt-15 overflow-x-clip md:-mt-19">
+<section class="relative z-10 -mt-49 overflow-x-clip md:-mt-58">
   <div
     class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 items-center px-8 pt-4 pb-12"
   >
     <FeaturedIn />
 
-    <!-- Reviews and creator videos -->
-    <div class="mx-auto max-w-xl text-center">
-      <p
-        class="text-4xl tracking-tight font-medium text-white md:text-5xl font-display"
-      >
-      Loved by users and creators
-      </p>
-      <p class="mt-4 text-lg text-slate-300">
-        Interested in featuring OpenCam? 
-        <a href="/press/" class="bg-orange-500 hover:bg-orange-400 text-white px-3 py-1 rounded-full transition-colors">Visit our press page</a> for media assets and contact information.
-      </p>
-    </div>
-
-    <div class="mt-8">
-      <ReviewMarquee />
-    </div>
-
     <!-- Key Features Section: the navigation's Features link lands here. -->
-    <div id="features" class="mx-auto max-w-xl text-center mt-20 scroll-mt-12">
+    <div id="features" class="mx-auto max-w-xl text-center scroll-mt-12">
       <div>
         <h2
           class="text-4xl tracking-tight font-medium text-white md:text-5xl font-display"
@@ -198,5 +181,22 @@ import ReviewMarquee from "./ReviewMarquee.astro";
           </div>
         </div>
       </div>
+
+    <!-- Reviews and creator videos -->
+    <div class="mx-auto mt-24 max-w-xl text-center">
+      <p
+        class="text-4xl tracking-tight font-medium text-white md:text-5xl font-display"
+      >
+      Loved by users and creators
+      </p>
+      <p class="mt-4 text-lg text-slate-300">
+        Interested in featuring OpenCam? 
+        <a href="/press/" class="bg-orange-500 hover:bg-orange-400 text-white px-3 py-1 rounded-full transition-colors">Visit our press page</a> for media assets and contact information.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <ReviewMarquee />
+    </div>
     </div>
 </section>
