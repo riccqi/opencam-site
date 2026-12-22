@@ -45,6 +45,9 @@ const videos: FeaturedVideo[] = [
   { title: "What’s on my iPhone 17 Pro: Photographer’s Edition", channel: "Tyler Stalman", youTubeID: "RPdtKJ_UGy4" },
   { title: "Unlock This Smartphone Filmmaker Tool", channel: "Anthony Aguiar’s Organalog", youTubeID: "9kRGHQKcagc" },
   { title: "L’Open Gate pour tous les iPhone : OpenCam", channel: "Little Walk Of Fame", youTubeID: "lQ6TuOEUAd4" },
+  { title: "How to Film and Edit Open Gate on iPhone (OpenCam vs Pearla)", channel: "Benett Graezer", youTubeID: "28zXLeonfa8" },
+  { title: "Open gate test on iPhone 15 Pro Apple Log with OpenCam app", channel: "Realidade Sonora", youTubeID: "Io9Bmcb00Qw" },
+  { title: "NEU! Open Gate Filmen mit dem iPhone! So gehts!", channel: "Klickwatch", youTubeID: "zFY_2KKOHDY" },
 ];
 
 /**
@@ -53,7 +56,7 @@ const videos: FeaturedVideo[] = [
  */
 export const socialProofItems: SocialProofItem[] = (() => {
   // Indexes of the reviews each video follows, in `videos` order.
-  const videoAfterReview = [0, 3, 8, 13];
+  const videoAfterReview = [0, 3, 5, 8, 10, 13, 15];
   const remaining = [...videos];
   const items: SocialProofItem[] = [];
   reviews.forEach((quote, index) => {

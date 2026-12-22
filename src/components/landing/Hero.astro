@@ -1,9 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import header from "../../assets/header.png";
-
-const laurel = (side: "leading" | "trailing") =>
-  `background: currentColor; -webkit-mask: url(/laurel.${side}.svg) center / contain no-repeat; mask: url(/laurel.${side}.svg) center / contain no-repeat;`;
+import LaurelAward from "./LaurelAward.astro";
 ---
 <!-- The background continues the sky at the bottom of the image, left to right, so the
      text below the wordmark sits in the same sky. -->
@@ -81,13 +79,17 @@ const laurel = (side: "leading" | "trailing") =>
       </span>
     </h1>
 
-    <div class="mt-4 flex items-center justify-center">
-      <div class="h-12 w-12 flex-shrink-0 text-slate-900 md:h-16 md:w-16" style={laurel("leading")} aria-hidden="true"></div>
-      <div class="text-center">
-        <p class="text-lg font-extrabold text-slate-900 md:text-2xl">4.5 <span class="text-sm font-bold text-slate-600">/ 5</span></p>
-        <p class="mt-1 text-xs font-medium leading-none text-slate-700">Used by 15k+ creators<br>around the world</p>
-      </div>
-      <div class="h-12 w-12 flex-shrink-0 text-slate-900 md:h-16 md:w-16" style={laurel("trailing")} aria-hidden="true"></div>
+    <div class="-mx-4 mt-5 flex items-center justify-center gap-2 sm:mx-0 sm:gap-6">
+      <LaurelAward
+        title="Featured"
+        detail="on YouTube"
+        href="https://www.youtube.com/watch?v=-q8B4AKs9ag"
+      />
+      <LaurelAward
+        title="Featured"
+        detail="in MacStories Weekly"
+        href="https://www.macstories.net/club/macstories-weekly-issue-487/app-debuts-484/"
+      />
     </div>
 
     <a
