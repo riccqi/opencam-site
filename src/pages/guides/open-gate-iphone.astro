@@ -1,0 +1,132 @@
+---
+import AppStoreButton from "../../components/AppStoreButton.astro";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+
+const models = [
+  ["iPhone 18 Pro and 18 Pro Max", "HD+, 4K+*, 4.2K ProRes RAW", "HD+, 4K+*, 4.2K ProRes RAW"],
+  ["iPhone 17 Pro and 17 Pro Max", "HD+, 4K+*, 4.2K ProRes RAW", "HD+, 4K+*, 4.2K ProRes RAW"],
+  ["iPhone 16 Pro and 16 Pro Max", "HD+, 4K+*", "HD+"],
+  ["iPhone 15 Pro and 15 Pro Max", "HD+, 4K+*", "HD+"],
+  ["Other models, iPhone 12 to iPhone 17", "HD+, 4K+*", "No"],
+];
+
+const sizes = [
+  ["HD+ open gate", "1920 × 1440", "810 × 1440", "1920 × 1080"],
+  ["4K+ open gate", "4032 × 3024", "1701 × 3024", "4032 × 2268"],
+  ["4.2K ProRes RAW open gate", "4224 × 3024", "1701 × 3024", "4224 × 2376"],
+  ["Standard 4K (16:9)", "3840 × 2160", "1215 × 2160", "3840 × 2160"],
+];
+---
+
+<GuideLayout
+  title="iPhone Open Gate Video: Models and Resolutions"
+  heading="Open gate video on iPhone"
+  description="Which iPhones can shoot open gate, and at what resolution? See every model from iPhone 12 to iPhone 18 Pro, how to record it, and how it compares with 4K."
+  about="Open gate video recording on iPhone"
+  published="2026-12-23"
+>
+  <p>
+    Every iPhone from iPhone 12 onwards can record open gate video with an app that supports it, such as OpenCam. The highest resolution is <strong>4224 × 3024 in ProRes RAW</strong>, on iPhone 17 Pro and iPhone 18 Pro. Apple’s Camera app has no open gate setting.
+  </p>
+
+  <section>
+    <h2>What is open gate?</h2>
+    <p>
+      Open gate means recording the full height and width of the camera sensor. An iPhone’s rear sensors are 4:3, but normal video is 16:9, so the top and bottom are thrown away as you film. Open gate keeps them. You film once, then crop to vertical for Reels and TikTok or horizontal for YouTube.
+    </p>
+    <p>
+      <a href="/comparisons/">See open gate and 16:9 side by side</a>, shot from the same spot.
+    </p>
+  </section>
+
+  <section>
+    <h2>Open gate by iPhone model</h2>
+    <p>These are the 4:3 options in OpenCam, using the rear cameras.</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">iPhone</th>
+            <th scope="col">Open gate</th>
+            <th scope="col">Open gate in Apple Log</th>
+          </tr>
+        </thead>
+        <tbody>
+          {models.map(([name, resolutions, log]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td>{resolutions}</td>
+              <td>{log}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-base">
+      * 4K+ depends on the iPhone and the lens. OpenCam only shows it where it’s supported.
+    </p>
+    <p>
+      <strong>iPhone 15 Pro and later Pro models record open gate in Apple Log at HD+</strong>, which is 1920 × 1440 in 4:3. iPhone 17 Pro and later can also do it at 4K+, and add Apple Log 2. Apple lists <a href="https://support.apple.com/guide/final-cut-camera/about-standard-log-and-raw-video-dev8637f6692/ios" target="_blank" rel="noopener noreferrer">which iPhones support Log</a>.
+    </p>
+    <p>
+      iPhone 17 and iPhone Air also have a square front sensor. OpenCam Pro can record all of it as 1:1 video.
+    </p>
+  </section>
+
+  <section>
+    <h2>Open gate vs 4K</h2>
+    <p>
+      A 4K+ open gate frame has 47% more pixels than standard 4K. The difference matters most when you crop to vertical: you get a 1701-pixel-wide clip instead of a 1215-pixel one.
+    </p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Format</th>
+            <th scope="col">Full frame</th>
+            <th scope="col">Cropped to 9:16</th>
+            <th scope="col">Cropped to 16:9</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sizes.map(([name, ...values]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              {values.map((value) => <td class="whitespace-nowrap">{value}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Choose standard 16:9 if you’ll only publish horizontally and want smaller files. Choose open gate if you need more than one shape, or want room to reframe.
+    </p>
+  </section>
+
+  <section>
+    <h2>How to record open gate on iPhone</h2>
+    <ol>
+      <li>Install OpenCam and open it.</li>
+      <li>Set the aspect ratio to <strong>4:3</strong>.</li>
+      <li>Set the resolution to <strong>HD+</strong> or <strong>4K+</strong>. On iPhone 17 Pro and iPhone 18 Pro, you can also choose <strong>4.2K RAW</strong>.</li>
+      <li>Keep your subject near the middle, so they stay in frame in both the vertical and horizontal crops.</li>
+      <li>Record, then crop in your video editor.</li>
+    </ol>
+    <p>
+      HD+ and 4K+ open gate are free. Apple Log, ProRes and 4.2K RAW need OpenCam Pro. In 4.2K RAW you can’t zoom, and stabilization is limited to Standard.
+    </p>
+    <AppStoreButton location="guide" class="mt-8" />
+  </section>
+
+  <section>
+    <h2>Other open gate apps for iPhone</h2>
+    <ul>
+      <li>
+        <strong>Final Cut Camera</strong> records open gate at 4224 × 3024 in ProRes RAW. Apple says it <a href="https://support.apple.com/guide/final-cut-camera/set-the-video-format-dev14d309a3f/ios" target="_blank" rel="noopener noreferrer">needs external storage</a> for that.
+      </li>
+      <li>
+        <strong>Blackmagic Camera</strong> added open gate in version 3.0, and 1920 × 1440 open gate with Apple Log in 3.1.2, according to its <a href="https://apps.apple.com/us/app/blackmagic-camera/id6449580241" target="_blank" rel="noopener noreferrer">App Store release notes</a>.
+      </li>
+    </ul>
+  </section>
+</GuideLayout>

@@ -1,0 +1,71 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { guides } from "../data/guides";
+
+interface Props {
+  /** The page's search title, without the site name. */
+  title: string;
+  heading: string;
+  description: string;
+  /** What the guide is about, for search engines. */
+  about: string;
+  published: string;
+  updated?: string;
+}
+
+const { title, heading, description, about, published, updated = published } = Astro.props;
+
+const siteUrl = Astro.site ?? new URL("https://opencam.app");
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: title,
+  description,
+  image: new URL("/og-image.png", siteUrl).href,
+  datePublished: published,
+  dateModified: updated,
+  mainEntityOfPage: new URL(Astro.url.pathname, siteUrl).href,
+  author: { "@type": "Person", name: "Richard Qi" },
+  publisher: { "@type": "Organization", name: "OpenCam", url: new URL("/", siteUrl).href },
+  about: { "@type": "Thing", name: about },
+};
+const updatedText = new Date(updated).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+const otherGuides = guides.filter(({ href }) => href !== Astro.url.pathname);
+---
+
+<BaseLayout title={`${title} | OpenCam`} {description} ogType="article" {structuredData}>
+  <article class="guide mx-auto max-w-3xl px-8 py-16 text-lg leading-8 text-slate-300 md:px-12">
+    <h1 class="text-4xl font-medium tracking-tight text-white font-display md:text-5xl">{heading}</h1>
+    <slot />
+    <section>
+      <h2>More guides</h2>
+      <ul>
+        {otherGuides.map(({ href, name }) => <li><a href={href}>{name}</a></li>)}
+      </ul>
+    </section>
+    <p class="border-t border-zinc-800 pt-6 text-base text-slate-400" style="margin-top: 3.5rem">
+      Written by Richard Qi, the developer of OpenCam. Updated {updatedText}.
+    </p>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  @reference "../styles/global.css";
+
+  .guide section { @apply mt-14; }
+  .guide h2 { @apply text-2xl font-semibold tracking-tight text-white md:text-3xl; }
+  .guide p { @apply mt-4; }
+  .guide h1 + p { @apply mt-6; }
+  .guide strong { @apply font-semibold text-white; }
+  .guide :is(p, li) a { @apply text-accent-400 hover:underline; }
+  .guide :is(ol, ul) { @apply mt-4 space-y-3 pl-6; }
+  .guide ol { @apply list-decimal; }
+  .guide ul { @apply list-disc; }
+  .guide .table { @apply mt-6 block overflow-x-auto rounded-2xl border border-zinc-800; }
+  .guide table { @apply w-full border-collapse text-left text-base leading-6; }
+  .guide thead { @apply border-b border-zinc-700 bg-zinc-900 text-white; }
+  .guide tbody { @apply divide-y divide-zinc-800; }
+  .guide :is(th, td) { @apply px-4 py-3; }
+  .guide thead th { @apply font-semibold; }
+  .guide tbody th { @apply font-medium text-white; }
+</style>

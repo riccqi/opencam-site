@@ -4,18 +4,23 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  ogType?: string;
+  /** JSON-LD for this page. The home page has its own, below. */
+  structuredData?: object;
 }
 
 const {
-  title = "OpenCam - Open Gate Camera & Teleprompter for iPhone",
-  description = "Record Open Gate video with the full camera sensor, pro controls and a built-in teleprompter that follows your voice. Made for filmmakers and creators.",
+  title = "Open Gate Camera App for iPhone | OpenCam",
+  description = "Record open gate video on iPhone 12 and newer. Shoot 4:3 once, then crop for vertical or horizontal. Apple Log, ProRes RAW, live LUTs and a teleprompter.",
+  ogType = "website",
+  structuredData,
 } = Astro.props;
 
 const siteOrigin = Astro.site ?? Astro.url.origin;
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 const socialImageUrl = new URL("/og-image.png", siteOrigin).toString();
 
-const structuredData = [{
+const homeStructuredData = [{
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "OpenCam",
@@ -59,6 +64,18 @@ const structuredData = [{
   gtag('js', new Date());
   // @ts-ignore - Google Analytics function call
   gtag('config', 'G-PJ06QBGDRS');
+
+  // Counts clicks on every App Store button, with its place on the page. "auxclick" is the
+  // middle button, which opens the link in a new tab without a "click".
+  const trackDownload = (event: MouseEvent) => {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const button = (event.target as Element | null)?.closest?.<HTMLElement>('[data-download-button]');
+    if (!button) return;
+    // @ts-ignore - Google Analytics function call
+    gtag('event', 'download_button_click', { button_location: button.dataset.downloadButton });
+  };
+  document.addEventListener('click', trackDownload);
+  document.addEventListener('auxclick', trackDownload);
 </script>
 
 <!-- Primary Meta Tags -->
@@ -69,11 +86,13 @@ const structuredData = [{
 <meta property="og:site_name" content="OpenCam" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image:alt" content="OpenCam — Open Gate video recording on iPhone" />
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={socialImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
@@ -103,4 +122,5 @@ const structuredData = [{
 <script defer src="https://unpkg.com/@alpinejs/collapse@3.15.12/dist/cdn.min.js"></script>
 <script defer src="https://unpkg.com/alpinejs@3.15.12/dist/cdn.min.js"></script>
 
-{Astro.url.pathname === "/" && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+{Astro.url.pathname === "/" && <script is:inline type="application/ld+json" set:html={JSON.stringify(homeStructuredData)} />}
+{structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}

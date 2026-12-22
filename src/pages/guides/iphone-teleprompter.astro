@@ -1,0 +1,126 @@
+---
+import AppStoreButton from "../../components/AppStoreButton.astro";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+
+const lengths = [
+  ["30 seconds", "65 words"],
+  ["1 minute", "130 words"],
+  ["2 minutes", "260 words"],
+  ["3 minutes", "390 words"],
+  ["5 minutes", "650 words"],
+];
+---
+
+<GuideLayout
+  title="How to Use a Teleprompter on iPhone While Recording"
+  heading="How to record with a teleprompter on iPhone"
+  description="Read a script on your iPhone while it records you. How to set up the teleprompter, choose voice or fixed-speed scrolling, and keep your eyes near the lens."
+  about="Recording video with a teleprompter on iPhone"
+  published="2026-12-23"
+>
+  <p>
+    Use a camera app with a built-in teleprompter, such as OpenCam. Your script appears over the camera preview while you film, and <strong>it’s never recorded into the video</strong>. You don’t need a second device or a teleprompter rig.
+  </p>
+
+  <section>
+    <h2>How to set it up</h2>
+    <p>The teleprompter is part of OpenCam Pro.</p>
+    <ol>
+      <li>Open OpenCam and switch to the front camera, so you can see the script while you film yourself.</li>
+      <li>Tap the row of small icons at the top of the camera, then choose <strong>Teleprompter</strong>.</li>
+      <li>Turn on <strong>Enable Teleprompter</strong> and paste or type your script.</li>
+      <li>Under Scrolling, choose <strong>Fixed speed</strong> or <strong>Voice</strong>.</li>
+      <li>Close the settings and press record. The script starts moving with the recording.</li>
+    </ol>
+    <p>
+      If you need a moment to get ready, turn on the 3-second countdown. The video starts recording straight away, and the script waits three seconds.
+    </p>
+    <AppStoreButton location="teleprompter-guide" class="mt-8" />
+  </section>
+
+  <section>
+    <h2>Voice or fixed speed?</h2>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">Voice</th>
+            <th scope="col">Fixed speed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">How it moves</th>
+            <td>Follows the words you say</td>
+            <td>Scrolls at 60 to 240 words per minute</td>
+          </tr>
+          <tr>
+            <th scope="row">Best for</th>
+            <td>Pausing and changing pace</td>
+            <td>Noisy places, or a steady read</td>
+          </tr>
+          <tr>
+            <th scope="row">Needs</th>
+            <td>iOS 26 or later, and a supported language</td>
+            <td>iOS 18 or later</td>
+          </tr>
+          <tr>
+            <th scope="row">Works offline</th>
+            <td>Yes, once the language is downloaded</td>
+            <td>Yes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Voice recognition runs on your iPhone.</p>
+  </section>
+
+  <section>
+    <h2>How to look at the camera while you read</h2>
+    <ul>
+      <li><strong>Keep the script close to the lens.</strong> The panel starts near the front camera. If you move it, drag it back towards that end of the screen.</li>
+      <li><strong>Show fewer lines.</strong> You can show 2 to 6. Fewer lines mean your eyes travel less.</li>
+      <li><strong>Step back.</strong> The further you are from the phone, the less your eye movement shows. Make the text bigger to match, up to 30 pt.</li>
+      <li><strong>Break up the script.</strong> Short sentences are easier to say, and give you places to look up and pause.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How long should the script be?</h2>
+    <p>OpenCam’s fixed speed starts at 130 words per minute. At that pace:</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Video length</th>
+            <th scope="col">Script length</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lengths.map(([time, words]) => (
+            <tr>
+              <th scope="row">{time}</th>
+              <td>{words}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>OpenCam shows the word count under your script. Read it aloud once and adjust the speed until it feels natural.</p>
+  </section>
+
+  <section>
+    <h2>If you lose your place</h2>
+    <p>
+      Tap any line to carry on from there, or drag the script to move it yourself. The panel also has pause and restart buttons. All of these work while you’re recording, but you can’t edit the script until you stop.
+    </p>
+  </section>
+
+  <section>
+    <h2>Film once for vertical and horizontal</h2>
+    <p>
+      The teleprompter also works with open gate, which records a taller 4:3 frame. You can read your script once, then crop the same take for TikTok and YouTube. See <a href="/guides/open-gate-iphone/">open gate video on iPhone</a>.
+    </p>
+  </section>
+</GuideLayout>

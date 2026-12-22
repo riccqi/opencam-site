@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../../../public/opencam-full.png";
+import { guides } from "../../data/guides";
 ---
 <footer>
   <div
@@ -89,6 +90,14 @@ import logo from "../../../public/opencam-full.png";
             </li>
           </ul>
         </div> -->
+        <div class="mt-12 md:mt-0">
+          <h3 class="text-lg text-white font-medium tracking-tight">Guides</h3>
+          <ul
+            role="list"
+            class="mt-4 space-y-1">
+            {guides.map(({ href, name }) => <li><a href={href} class="hover:text-white">{name}</a></li>)}
+          </ul>
+        </div>
         <div class="mt-12 md:mt-0">
           <h3 class="text-lg text-white font-medium tracking-tight">Contact</h3>
           <ul

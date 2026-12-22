@@ -2,48 +2,97 @@
 import { Image } from "astro:assets";
 import mainComparison from "../../public/com-1.png";
 import telephotoComparison from "../../public/com-2.png";
+import AppStoreButton from "../components/AppStoreButton.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const comparisons = [
+  {
+    heading: "Main camera (24mm, 1x)",
+    text: "Both apps are using the 1x lens from the same spot. The open gate frame keeps more sky above the tree and more grass below it.",
+    image: mainComparison,
+    alt: "The same tree and bay on iPhone 14 Pro: OpenCam's 4:3 open gate frame shows more sky and grass than the Camera app's 16:9 video",
+  },
+  {
+    heading: "Telephoto camera (77mm, 3x)",
+    text: "On the 3x lens, the open gate frame reaches the hills and the horizon. The 16:9 frame cuts them off.",
+    image: telephotoComparison,
+    alt: "The same rocky coast on iPhone 14 Pro at 3x: OpenCam's 4:3 open gate frame includes the hills and horizon that the Camera app's 16:9 video cuts off",
+  },
+];
+
+const rows = [
+  ["Frame shape", "4:3 open gate, or 16:9", "16:9"],
+  ["HD frame size", "1920 × 1440 (HD+)", "1920 × 1080"],
+  ["4K frame size", "4032 × 3024 (4K+)", "3840 × 2160"],
+  ["Vertical crop from the 4K frame", "1701 × 3024", "1215 × 2160"],
+];
+
+const heading = "text-2xl font-semibold tracking-tight text-white md:text-3xl";
+const link = "text-accent-400 hover:underline";
 ---
 
 <BaseLayout
-  title="OpenCam Video Comparisons | OpenCam"
-  description="Compare OpenCam's full-sensor Open Gate recording with the iPhone's native video recording using identical settings."
+  title="Open Gate vs 16:9 Video on iPhone, Compared | OpenCam"
+  description="See how much more an open gate frame captures than the iPhone Camera app's 16:9 video, side by side on the 1x and 3x lenses, with frame sizes compared."
 >
   <section class="py-16">
     <div class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 items-center px-8">
-      <div class="mx-auto max-w-2xl text-center mb-12">
+      <div class="mx-auto max-w-2xl text-center">
         <h1 class="text-4xl tracking-tight font-medium text-white md:text-5xl font-display">
-          OpenCam vs iPhone Camera
+          Open gate vs 16:9 on iPhone
         </h1>
-        <p class="mt-4 text-lg text-slate-300 tracking-tight">
-          See how OpenCam compares to the native video recording on your iPhone.
-          <br>
-          All comparisons were made using identical video settings, from the same position.
+        <p class="mt-4 text-lg text-pretty text-slate-300 tracking-tight">
+          The iPhone Camera app records video in 16:9. OpenCam can record open gate: a taller 4:3 frame that keeps the top and bottom of the scene, so you can crop for vertical or horizontal later.
         </p>
       </div>
 
-      <div class="space-y-12">
-        <div class="text-center">
-          <h2 class="text-2xl font-semibold text-white mb-2">Main lens comparison (12mm)</h2>
-          <p class="text-slate-300 mb-6"> Shot on iPhone 14 Pro, both using the 1x lens.</p>
-          <Image
-            src={mainComparison}
-            alt="OpenCam Open Gate and native iPhone video field of view using the 1x lens"
-            widths={[480, 960, 1920]} sizes="(max-width: 1280px) calc(100vw - 64px), 1088px" format="webp"
-            class="mx-auto max-w-full h-auto rounded-3xl"
-          />
+      <div class="mx-auto mt-12 max-w-3xl">
+        <h2 class={heading}>Frame sizes</h2>
+        <div class="mt-6 overflow-x-auto rounded-2xl border border-zinc-800">
+          <table class="w-full border-collapse text-left">
+            <thead class="border-b border-zinc-700 bg-zinc-900 text-white">
+              <tr>
+                <td class="px-4 py-3"></td>
+                <th scope="col" class="px-4 py-3 font-semibold">OpenCam</th>
+                <th scope="col" class="px-4 py-3 font-semibold">Camera app</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-800 text-slate-300">
+              {rows.map(([name, openCam, camera]) => (
+                <tr>
+                  <th scope="row" class="px-4 py-3 font-medium text-white">{name}</th>
+                  <td class="px-4 py-3">{openCam}</td>
+                  <td class="px-4 py-3">{camera}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
+        <p class="mt-4 text-slate-300">
+          4K+ depends on your iPhone and lens. See the <a class={link} href="/guides/open-gate-iphone/">open gate guide for each iPhone</a>.
+        </p>
+      </div>
 
-        <div class="text-center">
-          <h2 class="text-2xl font-semibold text-white mb-2">Telephoto lens comparison (77mm)</h2>
-          <p class="text-slate-300 mb-6"> Shot on iPhone 14 Pro, both using the 3x lens.</p>
-          <Image
-            src={telephotoComparison}
-            alt="OpenCam Open Gate and native iPhone video field of view using the 3x telephoto lens"
-            widths={[480, 960, 1920]} sizes="(max-width: 1280px) calc(100vw - 64px), 1088px" format="webp"
-            class="mx-auto max-w-full h-auto rounded-3xl"
-          />
-        </div>
+      <div class="mt-20 space-y-16">
+        {comparisons.map(({ heading: title, text, image, alt }) => (
+          <div class="text-center">
+            <h2 class={heading}>{title}</h2>
+            <p class="mx-auto mt-3 mb-6 max-w-2xl text-pretty text-slate-300">{text}</p>
+            <Image
+              src={image}
+              alt={alt}
+              widths={[480, 960, 1920]} sizes="(max-width: 1280px) calc(100vw - 64px), 1088px" format="webp"
+              class="mx-auto max-w-full h-auto rounded-3xl"
+            />
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 text-center text-sm text-slate-400">Shot on iPhone 14 Pro, with both apps set to HD at 60 fps.</p>
+
+      <div class="mt-16 text-center">
+        <h2 class={heading}>Try open gate on your iPhone</h2>
+        <p class="mt-3 text-slate-300">OpenCam is free to download, for iPhone 12 and newer on iOS 18 or later.</p>
+        <AppStoreButton location="comparisons" class="mt-6" />
       </div>
     </div>
   </section>

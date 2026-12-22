@@ -1,0 +1,30 @@
+---
+interface Props {
+  /**
+   * The button's place on the page. Sent with its clicks to Google Analytics, and as the
+   * campaign "website-<location>" to App Store Connect, which counts the downloads.
+   */
+  location: string;
+  class?: string;
+}
+
+const { location, class: className } = Astro.props;
+
+// "pt" is the developer account's provider token, from App Store Connect > Analytics > Campaigns.
+const href = `https://apps.apple.com/app/apple-store/id6743316690?pt=123216791&ct=website-${location}&mt=8`;
+---
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-download-button={location}
+  class:list={["inline-block rounded-lg transition-all duration-200 hover:shadow-[0_0_20px_rgba(255,255,255,0.6)]", className]}
+>
+  <img
+    src="/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
+    alt="Download on the App Store"
+    width="120"
+    height="40"
+    class="h-12 md:h-14 w-auto"
+  />
+</a>

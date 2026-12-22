@@ -1,6 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import header from "../../assets/header.png";
+import AppStoreButton from "../AppStoreButton.astro";
 import LaurelAward from "./LaurelAward.astro";
 ---
 <!-- The background continues the sky at the bottom of the image, left to right, so the
@@ -92,20 +93,7 @@ import LaurelAward from "./LaurelAward.astro";
       />
     </div>
 
-    <a
-      href="https://apps.apple.com/us/app/opencam-open-gate-camera/id6743316690"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="mt-6 inline-block rounded-lg transition-all duration-200 hover:shadow-[0_0_20px_rgba(255,255,255,0.6)]"
-    >
-      <img
-        src="/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
-        alt="Download on the App Store"
-        width="120"
-        height="40"
-        class="h-12 md:h-14 w-auto"
-      />
-    </a>
+    <AppStoreButton location="hero" class="mt-6" />
   </div>
 
   <!-- Fades the sky into the page's dark background, so the hero runs into the next section.
