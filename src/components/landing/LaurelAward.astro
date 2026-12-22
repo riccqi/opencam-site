@@ -1,11 +1,19 @@
 ---
+// One-color marks, filled with the text color.
+const icons = {
+  youtube: "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z",
+  // The bookmark is cut out of the disc.
+  macstories: "M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM7.5 6.5h9v11.5L12 14.6 7.5 18V6.5Z",
+};
+
 interface Props {
   title: string;
   detail: string;
   href: string;
+  icon: keyof typeof icons;
 }
 
-const { title, detail, href } = Astro.props;
+const { title, detail, href, icon } = Astro.props;
 
 // Pairs of leaves along an arc, from the foot of the branch to its tip.
 const leaves = [-56, -36, -16, 4, 24, 44].flatMap(angle =>
@@ -20,12 +28,13 @@ const leaves = [-56, -36, -16, 4, 24, 44].flatMap(angle =>
 ---
 <a href={href} target="_blank" rel="noopener" class="inline-flex items-center gap-1 sm:gap-2 whitespace-nowrap transition-transform duration-300 ease-out motion-safe:hover:scale-105">
   {["", "-scale-x-100 order-last"].map(side => (
-    <svg viewBox="0 0 34 76" class:list={["h-8 sm:h-10 w-auto shrink-0 text-slate-900", side]} fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 34 76" class:list={["h-14 sm:h-16 w-auto shrink-0 text-slate-900", side]} fill="currentColor" aria-hidden="true">
       {leaves.map(transform => <ellipse rx="2.6" ry="5.6" transform={transform} />)}
     </svg>
   ))}
   <span class="text-center leading-none">
     <span class="block text-[clamp(0.5625rem,2.8vw,0.6875rem)] sm:text-[0.8125rem] font-black uppercase tracking-[0.06em] text-slate-900">{title}</span>
     <span class="block mt-1 text-[0.6875rem] sm:text-xs sm:leading-none text-slate-700">{detail}</span>
+    <svg viewBox="0 0 24 24" class="mx-auto mt-1.5 size-5 text-slate-900 sm:size-6" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d={icons[icon]} /></svg>
   </span>
 </a>

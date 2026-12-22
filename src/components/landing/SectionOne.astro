@@ -4,9 +4,11 @@ import ReviewMarquee from "./ReviewMarquee.astro";
 ---
 <!-- Clips the review marquee, which is 100vw wide: that counts the scrollbar, so where one
      takes up space the marquee would be wider than the page and make it scroll sideways. -->
-<section class="overflow-x-clip">
+<!-- Pulled up over the dark end of the hero's fade, so the fade can be long without leaving
+     an empty gap. -->
+<section class="relative z-10 -mt-15 overflow-x-clip md:-mt-19">
   <div
-    class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 items-center px-8 py-12"
+    class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 items-center px-8 pt-4 pb-12"
   >
     <FeaturedIn />
 
