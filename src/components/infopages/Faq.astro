@@ -24,51 +24,6 @@
   }"
         class="relative w-full mx-auto font-normal lg:col-span-2"
       >
-        <!-- <div
-          x-data="{ id: $id('accordion') }"
-          :class="{ 'text-black': activeAccordion==id, 'text-zinc-600 hover:text-accent-500': activeAccordion!=id }"
-          class="cursor-pointer group text-black"
-        >
-          <button
-            type="button"
-            @click="setActiveAccordion(id)"
-            :id="`${id}-trigger`"
-            :aria-expanded="activeAccordion == id"
-            :aria-controls="`${id}-panel`"
-            class="flex items-center justify-between w-full p-4 pb-1 text-left font-medium select-none"
-          >
-            <span>How does OpenCam work?</span>
-            <svg
-              style="min-width: 20px; min-height: 20px; width: 20px; height: 20px;"
-              class="duration-300 ease-out text-accent-500 flex-shrink-0 !shrink-0"
-              :class="{ '-rotate-[45deg]': activeAccordion==id }"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              stroke="currentColor"
-              ><path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 6v12m6-6H6"></path></svg
-            >
-          </button>
-          <div
-            :id="`${id}-panel`"
-            role="region"
-            :aria-labelledby="`${id}-trigger`"
-            x-show="activeAccordion==id"
-            x-collapse=""
-          >
-            <div class="p-4 pt-2 text-slate-300">
-                OpenCam is a fully native iOS app built with UIKit and SwiftUI. It uses Apple's Vision framework to control your iPhone
-                and see details about which lenses you're using. 
-                <br>
-                <br>
-                OpenCam is currently in beta, and will be available on the App Store soon.
-            </div>
-          </div>
-        </div> -->
         <div
           x-data="{ id: $id('accordion') }"
           :class="{ 'text-white': activeAccordion==id, 'text-slate-300 hover:text-accent-500': activeAccordion!=id }"
@@ -117,50 +72,6 @@ With Apple Log and Open Gate recording, you’ll preserve every stop of dynamic 
             </div>
           </div>
         </div>
-        <!-- <div
-          x-data="{ id: $id('accordion') }"
-          :class="{ 'text-white': activeAccordion==id, 'text-slate-300 hover:text-accent-500': activeAccordion!=id }"
-          class="cursor-pointer group text-slate-300 hover:text-accent-500"
-        >
-          <button
-            type="button"
-            @click="setActiveAccordion(id)"
-            :id="`${id}-trigger`"
-            :aria-expanded="activeAccordion == id"
-            :aria-controls="`${id}-panel`"
-            class="flex items-center justify-between w-full p-4 pb-1 text-left font-medium select-none"
-          >
-            <span
-              >Is a subscription required?</span
-            >
-            <svg
-              style="min-width: 20px; min-height: 20px; width: 20px; height: 20px;"
-              class="duration-300 ease-out text-accent-500 flex-shrink-0 !shrink-0"
-              :class="{ '-rotate-[45deg]': activeAccordion==id }"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              stroke="currentColor"
-              ><path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 6v12m6-6H6"></path></svg
-            >
-          </button>
-          <div
-            :id="`${id}-panel`"
-            role="region"
-            :aria-labelledby="`${id}-trigger`"
-            x-show="activeAccordion==id"
-            x-collapse=""
-            style="display: none;"
-          >
-            <div class="p-4 pt-2 text-slate-300">
-              No. TabTab is a one-time purchase. There will be free future updates.
-            </div>
-          </div>
-        </div> -->
 
         <div
           x-data="{ id: $id('accordion') }"

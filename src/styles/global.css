@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 @plugin "@tailwindcss/forms";
 
 @theme {
@@ -33,12 +32,6 @@
 /* CSS */
 :root {
   font-family: "Inter", sans-serif;
-}
-@supports (font-variation-settings: normal) {
-  /* Use variable font if supported */
-  :root {
-    font-family: "Inter", sans-serif;
-  }
 }
 
 /* Apply Inter to headings as well */

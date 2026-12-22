@@ -15,10 +15,6 @@ const { overlay = false } = Astro.props;
       x-data="{ open: false }"
       class:list={["relative flex flex-col w-full py-3 mx-auto md:items-center md:justify-between md:flex-row md:px-6", !overlay && "bg-[var(--color-bg-dark)]"]}>
       <div class="flex flex-row items-center justify-between lg:justify-start">
-        <!-- <a href="/" class=" text-black inline-flex items-center gap-3">
-         <svg class="h-4" viewBox="0 0 78 32" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M55.5 0H77.5L58.5 32H36.5L55.5 0Z" class="ccustom" fill="#283CFF"></path> <path d="M35.5 0H51.5L32.5 32H16.5L35.5 0Z" class="ccompli1" fill="#5263FF"></path> <path d="M19.5 0H31.5L12.5 32H0.5L19.5 0Z" class="ccompli2" fill="#808CFF"></path> </svg>
-          <span class="font-bold font-display">AstroSaas</span>
-        </a> -->
         <div class="relative w-36 md:w-40">
           <Image src={logo} alt="OpenCam Logo" width={160} densities={[1, 2]} format="webp" loading="eager" class="w-full h-auto" />
           <a href="/" class="absolute inset-0">
@@ -61,10 +57,6 @@ const { overlay = false } = Astro.props;
           class="px-2 lg:px-6 py-2 md:px-3 text-sm font-medium text-white hover:text-accent-400 lg:ml-auto"
           href="/#features">Features</a
         >
-        <!-- <a
-          class="px-2 lg:px-6 py-2 md:px-3 text-sm font-medium text-white hover:text-accent-400"
-          href="/#pricing">License Options</a
-        > -->
 
         <a
           class="px-2 lg:px-6 py-2 md:px-3 text-sm font-medium text-white hover:text-accent-400"
