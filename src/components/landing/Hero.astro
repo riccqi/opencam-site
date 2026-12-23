@@ -127,6 +127,15 @@ import LaurelAward from "./LaurelAward.astro";
       var(--color-bg-dark);
   }
 
+  /* From the md breakpoint up, the "Featured in" outlets below the App Store button fit on the
+     first screen too: with them the text takes 20rem, plus 1rem to spare. On phones they
+     stack too tall for that. */
+  @media (min-width: 48rem) {
+    .hero {
+      --hero-fit: min((100svh - 21rem) / 0.9, (100svh - 25.5rem) / 0.8);
+    }
+  }
+
   .hero-sky,
   .hero-frame {
     height: var(--hero-height);
