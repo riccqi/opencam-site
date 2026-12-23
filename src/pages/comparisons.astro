@@ -35,7 +35,7 @@ const link = "text-accent-400 hover:underline";
   title="Open Gate vs 16:9 Video on iPhone, Compared | OpenCam"
   description="See how much more an open gate frame captures than the iPhone Camera app's 16:9 video, side by side on the 1x and 3x lenses, with frame sizes compared."
 >
-  <section class="py-16">
+  <section class="py-12">
     <div class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 items-center px-8">
       <div class="mx-auto max-w-2xl text-center">
         <h1 class="text-4xl tracking-tight font-medium text-white md:text-5xl font-display">
@@ -69,11 +69,11 @@ const link = "text-accent-400 hover:underline";
           </table>
         </div>
         <p class="mt-4 text-slate-300">
-          4K+ depends on your iPhone and lens. See the <a class={link} href="/guides/open-gate-iphone/">open gate guide for each iPhone</a>.
+          4K+ depends on your iPhone and lens. See <a class={link} href="/guides/open-gate-iphone/">what each iPhone can record in open gate</a>.
         </p>
       </div>
 
-      <div class="mt-20 space-y-16">
+      <div class="mt-14 space-y-12">
         {comparisons.map(({ heading: title, text, image, alt }) => (
           <div class="text-center">
             <h2 class={heading}>{title}</h2>
@@ -89,7 +89,7 @@ const link = "text-accent-400 hover:underline";
       </div>
       <p class="mt-6 text-center text-sm text-slate-400">Shot on iPhone 14 Pro, with both apps set to HD at 60 fps.</p>
 
-      <div class="mt-16 text-center">
+      <div class="mt-12 text-center">
         <h2 class={heading}>Try open gate on your iPhone</h2>
         <p class="mt-3 text-slate-300">OpenCam is free to download, for iPhone 12 and newer on iOS 18 or later.</p>
         <AppStoreButton location="comparisons" class="mt-6" />

@@ -3,46 +3,106 @@
 
 @theme {
   --font-sans: "Inter", sans-serif;
-  --font-display: "Inter", sans-serif;
+  --font-display: "IBM Plex Sans", sans-serif;
   --color-black: #121212;
-  --color-white: #ffffff;
-  --color-gray-50: #f9fafb;
-  --color-gray-100: #f3f4f6;
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
-  --color-gray-600: #4b5563;
-  --color-gray-700: #374151;
-  --color-gray-800: #1f2937;
-  --color-gray-900: #111827;
   --color-bg-dark: #000000;
-  --color-blue-50: #EBEDFF;
-  --color-accent-50: #fff7ed;
-  --color-accent-100: #ffedd5;
-  --color-accent-200: #fed7aa;
-  --color-accent-300: #fdba74;
-  --color-accent-400: #fb923c;
-  --color-accent-500: #f97316;
-  --color-accent-600: #ea580c;
-  --color-accent-700: #c2410c;
-  --color-accent-800: #9a3412;
-  --color-accent-900: #7c2d12;
-}
-/* CSS */
-:root {
-  font-family: "Inter", sans-serif;
+  /* The site's only accent, a sky blue like the hero's. To change the color, change it here. */
+  --color-accent-50: #eef8ff;
+  --color-accent-100: #d8efff;
+  --color-accent-200: #b3e0ff;
+  --color-accent-300: #85ceff;
+  --color-accent-400: #5cbcff;
+  --color-accent-500: #2fa4f7;
 }
 
-/* Apply Inter to headings as well */
-h1, h2, h3, h4, h5, h6, .font-display {
-  font-family: 'IBM Plex Sans', sans-serif;
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
 }
 
-.scrollbar-hidden {
-  scrollbar-width: none;
+@layer components {
+  /* Capsule with light falling from the top, as on the TabTab site, tinted with the
+     accent. Size and spacing are set where it's used. */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-image: linear-gradient(to bottom, var(--color-accent-50), var(--color-accent-300));
+    color: #0a2a42;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: filter 200ms;
+  }
+
+  .button:hover {
+    filter: brightness(1.06);
+  }
+
+  .button:focus-visible {
+    outline: 2px solid var(--color-accent-400);
+    outline-offset: 3px;
+  }
 }
 
-.scrollbar-hidden::-webkit-scrollbar {
-  display: none;
+/* Icon scale. An icon belongs to the heading below it, so its size follows the heading's:
+     icon-lg  64px (56px on phones)  over a main section heading (text-4xl/5xl)
+     icon-md  48px                   over a smaller heading (text-3xl/4xl) or a feature title
+   Over a section heading that is 1⅓ times the text on desktop; over a feature title, the
+   glyph inside the tile is. Corners are a quarter of the tile, and a glyph
+   inside a tile is half of it. */
+@utility icon-lg {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 25%;
+  flex-shrink: 0;
+
+  @media (width >= 48rem) {
+    width: 4rem;
+    height: 4rem;
+  }
+}
+
+@utility icon-md {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 25%;
+  flex-shrink: 0;
+}
+
+@utility icon-glyph {
+  width: 50%;
+  height: 50%;
+}
+
+/* The text of the privacy policy and the terms. */
+@layer components {
+  .legal {
+    line-height: 1.75;
+
+    > * + * {
+      margin-top: 1rem;
+    }
+
+    h2 {
+      margin-top: 2rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-white);
+    }
+
+    a {
+      color: var(--color-accent-400);
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 1.5rem;
+    }
+  }
 }

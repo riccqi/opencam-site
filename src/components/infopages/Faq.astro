@@ -1,258 +1,74 @@
-<section aria-labelledby="faq-section" id="faq">  
-  <div
-    class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 items-center px-8 py-24 scroll-mt-12"
-  >
+---
+const faqs = [
+  {
+    question: "Why record Open Gate with OpenCam?",
+    answer: `<p>OpenCam records in a true 4:3 aspect ratio using your iPhone’s full sensor — capturing more of the scene without cropping or distortion.</p>
+      <p>On iPhones with a square selfie sensor, record in 1:1 full-sensor square mode, perfect for creators who shoot for both portrait and landscape formats.</p>
+      <p>With Apple Log and Open Gate recording, you’ll preserve every stop of dynamic range for precise color grading, complete with real-time LUT previews to see your look as you film.</p>
+      <p>You can now just film a single video, and have more room to edit it for both vertical and horizontal formats, for platforms like YouTube, TikTok, Instagram, and more. See the <a href="/guides/open-gate-iphone/">open gate resolutions for each iPhone</a>.</p>`,
+  },
+  {
+    question: "Which iPhones and iOS versions are supported?",
+    answer: `<p>OpenCam works on iPhone 12 and newer, running iOS 18 or later. Some features depend on your iPhone model or iOS version.</p>`,
+  },
+  {
+    question: "Does OpenCam have a teleprompter?",
+    answer: `<p>Yes. Paste your script and it appears over the camera preview while you record, so you can read to camera without extra gear. It can scroll at a steady pace, or follow your voice using on-device speech recognition on iOS 26 and later, which works offline once your language is downloaded. You can change the text size, width and position, and the script is never recorded into your video. See <a href="/guides/iphone-teleprompter/">how to record with a teleprompter on iPhone</a>.</p>`,
+  },
+  {
+    question: "Is OpenCam the same as Open Camera for Android?",
+    answer: `<p>No. OpenCam is a separate app for iPhone, made for open gate video, and it isn’t available on Android. It also isn’t connected to opencam.live, the public webcam map.</p>`,
+  },
+  {
+    question: "How is my data handled?",
+    answer: `<p>OpenCam’s camera functionality processes recordings locally on your iPhone and works offline.</p>`,
+  },
+];
+---
+<section aria-labelledby="faq-heading" id="faq">
+  <div class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 px-8 py-12">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-12">
       <div class="text-center lg:text-left">
-        <div>
-          <p
-            class="text-3xl font-medium tracking-tight sm:text-4xl text-white"
-          >
-            Frequently asked questions
-          </p>
-          <p class="text-base mt-4 text-slate-300">
-            Answers to commonly asked questions about OpenCam
-          </p>
-        </div>
+        <h2 id="faq-heading" class="text-3xl font-medium tracking-tight sm:text-4xl text-white">Frequently asked questions</h2>
+        <p class="mt-4 text-slate-300">Answers to commonly asked questions about OpenCam</p>
       </div>
-      <div
-        x-data="{
-  activeAccordion: '',
-  setActiveAccordion(id) {
-  this.activeAccordion = (this.activeAccordion == id) ? '' : id
-  }
-  }"
-        class="relative w-full mx-auto font-normal lg:col-span-2"
-      >
-        <div
-          x-data="{ id: $id('accordion') }"
-          :class="{ 'text-white': activeAccordion==id, 'text-slate-300 hover:text-accent-500': activeAccordion!=id }"
-          class="cursor-pointer group text-slate-300 hover:text-accent-500"
-        >
-          <button
-            type="button"
-            @click="setActiveAccordion(id)"
-            :id="`${id}-trigger`"
-            :aria-expanded="activeAccordion == id"
-            :aria-controls="`${id}-panel`"
-            class="flex items-center justify-between w-full p-4 pb-1 text-left font-medium select-none"
-          >
-            <span>Why record Open Gate with OpenCam?</span>
-            <svg
-              style="min-width: 20px; min-height: 20px; width: 20px; height: 20px;"
-              class="duration-300 ease-out text-accent-500 flex-shrink-0 !shrink-0"
-              :class="{ '-rotate-[45deg]': activeAccordion==id }"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              stroke="currentColor"
-              ><path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 6v12m6-6H6"></path></svg
-            >
-          </button>
-          <div
-            :id="`${id}-panel`"
-            role="region"
-            :aria-labelledby="`${id}-trigger`"
-            x-show="activeAccordion==id"
-            x-collapse=""
-          >
-            <div class="p-4 pt-2 text-slate-300">
-              OpenCam records in a true 4:3 aspect ratio using your iPhone’s full sensor — capturing more of the scene without cropping or distortion.
-              <br>
-On iPhone 17 and iPhone Air, experience the new 1:1 full-sensor square mode, perfect for creators who shoot for both portrait and landscape formats.
-<br>
-With Apple Log and Open Gate recording, you’ll preserve every stop of dynamic range for precise color grading, complete with real-time LUT previews to see your look as you film.
-              <br>
-              <br>
-              You can now just film a single video, and have more room to edit it for both vertical and horizontal formats, for platforms like YouTube, TikTok, Instagram, and more. See the <a class="text-accent-400 hover:underline" href="/guides/open-gate-iphone/">open gate resolutions for each iPhone</a>.
-            </div>
-          </div>
-        </div>
-
-        <div
-          x-data="{ id: $id('accordion') }"
-          :class="{ 'text-white': activeAccordion==id, 'text-slate-300 hover:text-accent-500': activeAccordion!=id }"
-          class="cursor-pointer group text-slate-300 hover:text-accent-500"
-        >
-          <button
-            type="button"
-            @click="setActiveAccordion(id)"
-            :id="`${id}-trigger`"
-            :aria-expanded="activeAccordion == id"
-            :aria-controls="`${id}-panel`"
-            class="flex items-center justify-between w-full p-4 pb-1 text-left font-medium select-none"
-          >
-            <span
-              >Which iPhones and iOS versions are supported?</span
-            >
-            <svg
-              style="min-width: 20px; min-height: 20px; width: 20px; height: 20px;"
-              class="duration-300 ease-out text-accent-500 flex-shrink-0 !shrink-0"
-              :class="{ '-rotate-[45deg]': activeAccordion==id }"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              stroke="currentColor"
-              ><path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 6v12m6-6H6"></path></svg
-            >
-          </button>
-          <div
-            :id="`${id}-panel`"
-            role="region"
-            :aria-labelledby="`${id}-trigger`"
-            x-show="activeAccordion==id"
-            x-collapse=""
-            style="display: none;"
-          >
-            <div class="p-4 pt-2 text-slate-300">
-              OpenCam works on iPhone 12 and newer, running iOS 18 or later. Some features depend on your iPhone model or iOS version.
-            </div>
-          </div>
-        </div>
-
-        <div
-          x-data="{ id: $id('accordion') }"
-          :class="{ 'text-white': activeAccordion==id, 'text-slate-300 hover:text-accent-500': activeAccordion!=id }"
-          class="cursor-pointer group text-slate-300 hover:text-accent-500"
-        >
-          <button
-            type="button"
-            @click="setActiveAccordion(id)"
-            :id="`${id}-trigger`"
-            :aria-expanded="activeAccordion == id"
-            :aria-controls="`${id}-panel`"
-            class="flex items-center justify-between w-full p-4 pb-1 text-left font-medium select-none"
-          >
-            <span
-              >Does OpenCam have a teleprompter?</span
-            >
-            <svg
-              style="min-width: 20px; min-height: 20px; width: 20px; height: 20px;"
-              class="duration-300 ease-out text-accent-500 flex-shrink-0 !shrink-0"
-              :class="{ '-rotate-[45deg]': activeAccordion==id }"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              stroke="currentColor"
-              ><path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 6v12m6-6H6"></path></svg
-            >
-          </button>
-          <div
-            :id="`${id}-panel`"
-            role="region"
-            :aria-labelledby="`${id}-trigger`"
-            x-show="activeAccordion==id"
-            x-collapse=""
-            style="display: none;"
-          >
-            <div class="p-4 pt-2 text-slate-300">
-              Yes. Paste your script and it appears over the camera preview while you record, so you can read to camera without extra gear. It can scroll at a steady pace, or follow your voice using on-device speech recognition on iOS 26 and later, which works offline once your language is downloaded. You can change the text size, width and position, and the script is never recorded into your video. See <a class="text-accent-400 hover:underline" href="/guides/iphone-teleprompter/">how to record with a teleprompter on iPhone</a>.
-            </div>
-          </div>
-        </div>
-
-        <div
-          x-data="{ id: $id('accordion') }"
-          :class="{ 'text-white': activeAccordion==id, 'text-slate-300 hover:text-accent-500': activeAccordion!=id }"
-          class="cursor-pointer group text-slate-300 hover:text-accent-500"
-        >
-          <button
-            type="button"
-            @click="setActiveAccordion(id)"
-            :id="`${id}-trigger`"
-            :aria-expanded="activeAccordion == id"
-            :aria-controls="`${id}-panel`"
-            class="flex items-center justify-between w-full p-4 pb-1 text-left font-medium select-none"
-          >
-            <span
-              >Is OpenCam the same as Open Camera for Android?</span
-            >
-            <svg
-              style="min-width: 20px; min-height: 20px; width: 20px; height: 20px;"
-              class="duration-300 ease-out text-accent-500 flex-shrink-0 !shrink-0"
-              :class="{ '-rotate-[45deg]': activeAccordion==id }"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              stroke="currentColor"
-              ><path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 6v12m6-6H6"></path></svg
-            >
-          </button>
-          <div
-            :id="`${id}-panel`"
-            role="region"
-            :aria-labelledby="`${id}-trigger`"
-            x-show="activeAccordion==id"
-            x-collapse=""
-            style="display: none;"
-          >
-            <div class="p-4 pt-2 text-slate-300">
-              No. OpenCam is a separate app for iPhone, made for open gate video, and it isn’t available on Android. It also isn’t connected to opencam.live, the public webcam map.
-            </div>
-          </div>
-        </div>
-
-        <div
-          x-data="{ id: $id('accordion') }"
-          :class="{ 'text-white': activeAccordion==id, 'text-slate-300 hover:text-accent-500': activeAccordion!=id }"
-          class="cursor-pointer group text-slate-300 hover:text-accent-500"
-        >
-          <button
-            type="button"
-            @click="setActiveAccordion(id)"
-            :id="`${id}-trigger`"
-            :aria-expanded="activeAccordion == id"
-            :aria-controls="`${id}-panel`"
-            class="flex items-center justify-between w-full p-4 pb-1 text-left font-medium select-none"
-          >
-            <span
-              >How is my data handled?</span
-            >
-            <svg
-              style="min-width: 20px; min-height: 20px; width: 20px; height: 20px;"
-              class="duration-300 ease-out text-accent-500 flex-shrink-0 !shrink-0"
-              :class="{ '-rotate-[45deg]': activeAccordion==id }"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              stroke="currentColor"
-              ><path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 6v12m6-6H6"></path></svg
-            >
-          </button>
-          <div
-            :id="`${id}-panel`"
-            role="region"
-            :aria-labelledby="`${id}-trigger`"
-            x-show="activeAccordion==id"
-            x-collapse=""
-            style="display: none;"
-          >
-            <div class="p-4 pt-2 text-slate-300">
-              OpenCam’s camera functionality processes recordings locally on your iPhone and works offline.
-            </div>
-          </div>
-        </div>
+      <div class="lg:col-span-2">
+        {faqs.map(({ question, answer }) => (
+          // The shared name closes the open one when another opens.
+          <details name="faq" class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-4 pb-1 text-slate-300 select-none group-open:text-white hover:text-accent-500 [&::-webkit-details-marker]:hidden">
+              <h3 class="font-sans font-medium">{question}</h3>
+              <svg class="size-5 shrink-0 text-accent-500 duration-300 ease-out group-open:-rotate-45" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12m6-6H6" /></svg>
+            </summary>
+            <div class="faq-answer space-y-3 p-4 pt-2 text-slate-300" set:html={answer} />
+          </details>
+        ))}
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  @reference "../../styles/global.css";
+
+  .faq-answer :global(a) {
+    @apply text-accent-400 hover:underline;
+  }
+
+  /* Slides open and shut, in browsers that can animate to a height of "auto". */
+  @media (prefers-reduced-motion: no-preference) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 250ms ease-out, content-visibility 250ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+</style>

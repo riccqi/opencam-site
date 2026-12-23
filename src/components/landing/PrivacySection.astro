@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+import clouds from "../../assets/privacy-clouds.png";
+---
+<!-- Full-bleed: breaks out of the page container, which clips the scrollbar's share of 100vw. -->
+<section
+  aria-labelledby="privacy-heading"
+  class="relative left-1/2 isolate mt-8 flex min-h-88 w-screen -translate-x-1/2 items-center py-12 md:min-h-112"
+>
+  <Image
+    src={clouds}
+    alt=""
+    widths={[800, 1200, 1600]}
+    sizes="100vw"
+    format="webp"
+    loading="lazy"
+    class="absolute inset-0 -z-10 h-full w-full object-cover object-right mask-y-from-75% mask-y-to-100% opacity-60 md:opacity-100"
+  />
+  <div class="mx-auto w-full max-w-7xl px-8 md:px-12 lg:px-24">
+    <div class="max-w-md">
+      <!-- The same videos-behind-a-lock icon the app shows on its privacy screen. -->
+      <svg viewBox="0 0 96 96" class="icon-lg" aria-hidden="true">
+        <rect width="96" height="96" rx="24" class="fill-accent-500" />
+        <g fill="#fff">
+          <path d="M31 15h34a2 2 0 0 1 2 3H29a2 2 0 0 1 2-3Z" />
+          <path d="M25.5 23h45a3 3 0 0 1 2.5 4H23a3 3 0 0 1 2.5-4Z" />
+          <rect x="37" y="53" width="22" height="19" rx="3" />
+        </g>
+        <g fill="none" stroke="#fff">
+          <rect x="18.5" y="34.5" width="59" height="45" rx="7" stroke-width="5" />
+          <path d="M41.5 54v-5a6.5 6.5 0 0 1 13 0v5" stroke-width="3.5" />
+        </g>
+      </svg>
+      <h2 id="privacy-heading" class="mt-6 text-4xl font-medium tracking-tight text-white font-display md:text-5xl">
+        Private by Design
+      </h2>
+      <p class="mt-4 text-lg text-pretty text-slate-300">
+        OpenCam never stores your videos online. Everything stays local, and you don't need an account to start filming.
+      </p>
+      <a class="mt-5 inline-block text-sm text-accent-400 hover:underline" href="/privacy/">Read our privacy policy</a>
+    </div>
+  </div>
+</section>

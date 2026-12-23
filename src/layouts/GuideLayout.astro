@@ -34,7 +34,7 @@ const otherGuides = guides.filter(({ href }) => href !== Astro.url.pathname);
 ---
 
 <BaseLayout title={`${title} | OpenCam`} {description} ogType="article" {structuredData}>
-  <article class="guide mx-auto max-w-3xl px-8 py-16 text-lg leading-8 text-slate-300 md:px-12">
+  <article class="guide mx-auto max-w-3xl px-8 py-12 text-lg leading-8 text-slate-300 md:px-12">
     <h1 class="text-4xl font-medium tracking-tight text-white font-display md:text-5xl">{heading}</h1>
     <slot />
     <section>
@@ -52,7 +52,7 @@ const otherGuides = guides.filter(({ href }) => href !== Astro.url.pathname);
 <style is:global>
   @reference "../styles/global.css";
 
-  .guide section { @apply mt-14; }
+  .guide section { @apply mt-12; }
   .guide h2 { @apply text-2xl font-semibold tracking-tight text-white md:text-3xl; }
   .guide p { @apply mt-4; }
   .guide h1 + p { @apply mt-6; }

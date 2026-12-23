@@ -50,21 +50,15 @@ const videos: FeaturedVideo[] = [
 ];
 
 /**
- * Reviews with the videos spread through them, as in the app. The first video comes second, so
- * it is on screen almost straight away; the rest are spaced across the whole loop.
+ * Reviews with the videos spread through them: one in every three items, at a shifting position,
+ * so that dealing them into three columns gives each column its share.
  */
 export const socialProofItems: SocialProofItem[] = (() => {
-  // Indexes of the reviews each video follows, in `videos` order.
-  const videoAfterReview = [0, 3, 5, 8, 10, 13, 15];
-  const remaining = [...videos];
-  const items: SocialProofItem[] = [];
-  reviews.forEach((quote, index) => {
-    items.push({ kind: "review", quote, colorIndex: index });
-    if (videoAfterReview.includes(index) && remaining.length > 0) {
-      items.push({ kind: "video", video: remaining.shift()! });
-    }
+  const items: SocialProofItem[] = reviews.map((quote, index) => ({ kind: "review", quote, colorIndex: index }));
+  const videoColumns = [1, 2, 0];
+  videos.forEach((video, row) => {
+    items.splice(row * 3 + videoColumns[row % 3], 0, { kind: "video", video });
   });
-  items.push(...remaining.map((video) => ({ kind: "video" as const, video })));
   return items;
 })();
 

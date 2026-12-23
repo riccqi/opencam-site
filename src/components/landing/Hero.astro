@@ -1,6 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import header from "../../assets/header.png";
+import wordmarkMask from "../../assets/wordmark-mask.webp";
 import AppStoreButton from "../AppStoreButton.astro";
 import LaurelAward from "./LaurelAward.astro";
 ---
@@ -25,7 +26,7 @@ import LaurelAward from "./LaurelAward.astro";
       class="absolute inset-0 h-full w-full object-fill"
     />
   </div>
-  <div class="hero-frame relative mx-auto">
+  <div class="hero-frame relative mx-auto" data-hero-frame>
     <Picture
       src={header}
       alt="OpenCam camera interface on an iPhone in landscape, filming the New York skyline"
@@ -64,8 +65,7 @@ import LaurelAward from "./LaurelAward.astro";
   <!-- Pulled up into the sky just below the OPENCAM wordmark (it ends 87% down the frame). -->
   <div class="hero-content relative z-10 mx-auto flex max-w-4xl flex-col items-center px-8 text-center">
     <h1
-      style="font-family: Inter, sans-serif"
-      class="text-lg font-semibold tracking-tight text-slate-800 md:text-2xl">
+      class="font-sans text-lg font-semibold tracking-tight text-slate-800 md:text-2xl">
       Open Gate Recording for pro filmmaking and creators&#32;<span class="inline-flex items-baseline gap-2 whitespace-nowrap">
         on
         <span class="inline-flex items-baseline gap-1">
@@ -100,6 +100,15 @@ import LaurelAward from "./LaurelAward.astro";
        It starts behind the badges above, where it is still nearly clear, so it has no visible edge. -->
   <div class="h-60 md:h-70" aria-hidden="true"></div>
   <div class="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-[23rem] md:h-[26.75rem]" aria-hidden="true"></div>
+  <!-- Exactly over the OPENCAM letters in the image and video, which are a slightly grey white:
+       first pure white, then a canvas that shows the light running through them. -->
+  <div class="hero-wordmark pointer-events-none absolute" aria-hidden="true">
+    <div class="absolute inset-0 bg-white" style={`mask: url("${wordmarkMask.src}") center / 100% 100% no-repeat`}></div>
+    <canvas class="absolute inset-0 h-full w-full" data-hero-wordmark></canvas>
+  </div>
+  <!-- Light that is sucked out of the sky into the App Store button on hover. Soft-light
+       blending only tints the sky, and it passes behind the phone. -->
+  <canvas class="pointer-events-none absolute inset-0 h-full w-full mix-blend-soft-light" aria-hidden="true" data-hero-forcefield></canvas>
 </section>
 
 <style>
@@ -145,6 +154,17 @@ import LaurelAward from "./LaurelAward.astro";
     mask-composite: intersect;
   }
 
+  /* The letters' box in header.png, 3840 x 1646, is 1381 x 157 at 1227, 1280. The frame
+     always shows the image's full height, and crops its sides equally. */
+  .hero-wordmark {
+    --pixel: calc(var(--hero-height) / 1646);
+    left: calc(50% + (1227 - 1920) * var(--pixel));
+    top: calc(var(--hero-offset) + 1280 * var(--pixel));
+    width: calc(1381 * var(--pixel));
+    height: calc(157 * var(--pixel));
+    dynamic-range-limit: no-limit;
+  }
+
   .hero-content {
     margin-top: calc(var(--hero-height) * -0.1);
   }
@@ -187,10 +207,40 @@ import LaurelAward from "./LaurelAward.astro";
 </style>
 
 <script>
+  import { setUpForcefield } from "../../scripts/forcefield";
+  import { createWordmark } from "../../scripts/wordmark";
+
   const video = document.querySelector<HTMLVideoElement>("[data-hero-video]");
   if (video && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     video.muted = true;
     video.addEventListener("playing", () => video.classList.remove("opacity-0"), { once: true });
     video.play().catch(() => {});
+  }
+
+  const forcefield = document.querySelector<HTMLCanvasElement>("[data-hero-forcefield]");
+  const button = document.querySelector<HTMLElement>(".hero [data-download-button]");
+  const frame = document.querySelector<HTMLElement>("[data-hero-frame]");
+  if (forcefield && button && frame) {
+    // The letters need a moment to load; until then the field just passes behind them.
+    const wordmark = document.querySelector<HTMLCanvasElement>("[data-hero-wordmark]");
+    let drawWordmark: Awaited<ReturnType<typeof createWordmark>>;
+    if (wordmark && window.matchMedia("(hover: hover)").matches) {
+      createWordmark(wordmark).then((draw) => (drawWordmark = draw), () => {});
+    }
+
+    const getKeepOut = () => {
+      // Where the phone is in header.png, 3840 x 1646. The frame always shows the image's full
+      // height, and crops its sides equally.
+      const area = frame.getBoundingClientRect();
+      const scale = area.height / 1646;
+      return {
+        left: area.left + area.width / 2 + (900 - 1920) * scale,
+        top: area.top + 155 * scale,
+        width: 2045 * scale,
+        height: 977 * scale,
+        radius: 190 * scale,
+      };
+    };
+    setUpForcefield({ canvas: forcefield, button, getKeepOut, onDraw: (canvas) => drawWordmark?.(canvas) });
   }
 </script>

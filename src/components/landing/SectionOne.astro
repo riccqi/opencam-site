@@ -1,14 +1,51 @@
 ---
 import FeaturedIn from "./FeaturedIn.astro";
-import ReviewMarquee from "./ReviewMarquee.astro";
+import PrivacySection from "./PrivacySection.astro";
+import ReviewColumns from "./ReviewColumns.astro";
+
+const features = [
+  {
+    icon: "camera.metering.center.weighted.average.svg",
+    name: "Full sensor recording",
+    text: "Shoot open gate (4:3) in 4K+, or up to 4.2K ProRes RAW on the latest Pro iPhones.",
+    link: { href: "/guides/open-gate-iphone/", name: "See what your iPhone can record" },
+  },
+  {
+    icon: "dial.medium.fill.svg",
+    name: "Pro manual controls",
+    text: "Exposure, focus, white balance, shutter speed, ISO and aperture.",
+  },
+  {
+    icon: "folder.fill.svg",
+    name: "Clean file management",
+    text: "Only the videos you want go to your photo library.",
+  },
+  {
+    icon: "square.2.layers.3d.fill.svg",
+    name: "Instant LUT previews",
+    text: "See your final look live, before you hit record.",
+    link: { href: "/guides/apple-log-lut-iphone/", name: "How to use LUTs with Apple Log" },
+  },
+  {
+    icon: "externaldrive.fill.svg",
+    name: "External SSD recording",
+    text: "Record long shoots straight to an external drive.",
+  },
+  {
+    icon: "teleprompter.svg",
+    name: "Built-in teleprompter",
+    text: "Read your script while you film. It can even follow your voice.",
+    link: { href: "/guides/iphone-teleprompter/", name: "How to record with a teleprompter" },
+  },
+];
 ---
-<!-- Clips the review marquee, which is 100vw wide: that counts the scrollbar, so where one
-     takes up space the marquee would be wider than the page and make it scroll sideways. -->
+<!-- Clips the privacy section, which is 100vw wide: that counts the scrollbar, so where one
+     takes up space it would be wider than the page and make it scroll sideways. -->
 <!-- Pulled up over the dark end of the hero's fade, so the fade can be long without leaving
      an empty gap. -->
 <section class="relative z-10 -mt-49 overflow-x-clip md:-mt-58">
   <div
-    class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 items-center px-8 pt-4 pb-12"
+    class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 items-center px-8 pt-4 pb-8"
   >
     <FeaturedIn />
 
@@ -21,185 +58,47 @@ import ReviewMarquee from "./ReviewMarquee.astro";
           Features
         </h2>
         <p
-          class="mt-4 text-lg text-na mx-auto tracking-tight text-slate-300"
+          class="mt-4 text-lg tracking-tight text-slate-300"
         >
-          Unlock your iPhone's true filmmaking potential with wider framing and professional controls.
+          Wider framing and professional controls for your iPhone.
         </p>
       </div>
     </div>
     <div>
-      <div class="mx-auto max-w-7xl pt-12">
+      <div class="mx-auto max-w-7xl pt-10">
         <div
-          class="grid gap-12 grid-cols-1 lg:text-center md:grid-cols-2 lg:grid-cols-3"
+          class="grid gap-x-12 gap-y-10 text-center md:grid-cols-2 lg:grid-cols-3"
         >
-            <div class="text-center">
-              <div class="flex flex-col items-center">
-                <div
-                  class="items-center justify-center text-accent-500 bg-gray-800 rounded-xl flex h-16 w-16"
-                >
-                  <img
-                    src="/symbols/camera.metering.center.weighted.average.svg"
-                    alt="Camera metering icon"
-                    class="h-8 w-8"
-                    loading="lazy"
-                  />
+            {features.map(({ icon, name, text, link }) => (
+              <div class="flex flex-col items-center text-sm">
+                <div class="flex items-center justify-center bg-gray-800 icon-md">
+                  <img src={`/symbols/${icon}`} alt="" class="icon-glyph" loading="lazy" />
                 </div>
-                <p
-                  class="mt-4 text-lg font-semibold leading-6 text-white font-display tracking-tight"
-                >
-                  Full sensor recording
-                </p>
+                <h3 class="mt-4 text-lg font-semibold leading-6 text-white tracking-tight">{name}</h3>
+                <p class="mt-2 max-w-64 text-balance text-slate-300">{text}</p>
+                {link && <a class="mt-3 text-accent-400 hover:underline" href={link.href}>{link.name}</a>}
               </div>
-              <div class="mt-4 text-slate-300 text-sm">
-                Unlock your iPhone's full potential. Shoot in HD+ or 4K+ with cinematic stabilisation and 60 FPS fluidity. Record true Apple Log in HD+ on iPhone 15 Pro and later Pro models.
-                <br>
-                <br>
-                On iPhone 17 Pro and iPhone 18 Pro, record the full 4:3 sensor as 4.2K ProRes RAW, straight from the sensor for maximum grading flexibility.
-                <br>
-                <br>
-                On iPhone 17 and iPhone Air, use the entire square selfie sensor.
-                <a class="mt-3 block text-accent-400 hover:underline" href="/guides/open-gate-iphone/">See what your iPhone can record</a>
-              </div>
-              <div class="mt-6">
-                <a
-                  href="/comparisons/"
-                  class="inline-flex items-center justify-center font-medium rounded-full focus-visible:outline-orange-600 focus:outline-none bg-gradient-to-b from-orange-300 to-orange-500 duration-200 focus-visible:ring-orange-600 hover:brightness-110 hover:shadow-lg px-6 py-2 text-center text-sm text-white w-auto"
-                >
-                  Compare with iOS
-                </a>
-              </div>
-            </div>
-            <div class="text-center">
-              <div class="flex flex-col items-center">
-                <div
-                  class="items-center justify-center text-accent-500 bg-gray-800 rounded-xl flex h-16 w-16"
-                >
-                  <img
-                    src="/symbols/dial.medium.fill.svg"
-                    alt="Control dial icon"
-                    class="h-8 w-8"
-                    loading="lazy"
-                  />
-                </div>
-                <p
-                  class="mt-4 text-lg font-semibold leading-6 text-white font-display tracking-tight"
-                >
-                  Pro manual controls
-                </p>
-              </div>
-              <div class="mt-4 text-slate-300 text-sm">
-                Fine-tune every detail: exposure, focus, white balance, shutter speed, ISO, and aperture.
-              </div>
-            </div>
-            <div class="text-center">
-              <div class="flex flex-col items-center">
-                <div
-                  class="items-center justify-center text-accent-500 bg-gray-800 rounded-xl flex h-16 w-16"
-                >
-                  <img
-                    src="/symbols/folder.fill.svg"
-                    alt="Folder icon"
-                    class="h-8 w-8"
-                    loading="lazy"
-                  />
-                </div>
-                <p
-                  class="mt-4 text-lg font-semibold leading-6 text-white font-display tracking-tight"
-                >
-                  Clean file management
-                </p>
-              </div>
-              <div class="mt-4 text-slate-300 text-sm">
-                Avoid clutter in your photo library by only saving the videos you want.
-              </div>
-            </div>
-            <div class="text-center">
-              <div class="flex flex-col items-center">
-                <div
-                  class="items-center justify-center text-accent-500 bg-gray-800 rounded-xl flex h-16 w-16"
-                >
-                  <img
-                    src="/symbols/square.2.layers.3d.fill.svg"
-                    alt="Layered square icon"
-                    class="h-8 w-8"
-                    loading="lazy"
-                  />
-                </div>
-                <p
-                  class="mt-4 text-lg font-semibold leading-6 text-white font-display tracking-tight"
-                >
-                  Instant LUT previews
-                </p>
-              </div>
-              <div class="mt-4 text-slate-300 text-sm">
-                Test your creative looks live on set. Preview LUTs in real time before hitting record so everyone sees the final vision.
-                <a class="mt-3 block text-accent-400 hover:underline" href="/guides/apple-log-lut-iphone/">How to use LUTs with Apple Log</a>
-              </div>
-            </div>
-            <div class="text-center">
-              <div class="flex flex-col items-center">
-                <div
-                  class="items-center justify-center text-accent-500 bg-gray-800 rounded-xl flex h-16 w-16"
-                >
-                  <img
-                    src="/symbols/externaldrive.fill.svg"
-                    alt="External drive icon"
-                    class="h-8 w-8"
-                    loading="lazy"
-                  />
-                </div>
-                <p
-                  class="mt-4 text-lg font-semibold leading-6 text-white font-display tracking-tight"
-                >
-                  External SSD recording
-                </p>
-              </div>
-              <div class="mt-4 text-slate-300 text-sm">
-                Capture straight to fast external storage for marathon shoots with no compromise on quality or capture length.
-              </div>
-            </div>
-            <div class="text-center">
-              <div class="flex flex-col items-center">
-                <div
-                  class="items-center justify-center text-accent-500 bg-gray-800 rounded-xl flex h-16 w-16"
-                >
-                  <img
-                    src="/symbols/teleprompter.svg"
-                    alt="Teleprompter icon"
-                    class="h-8 w-8"
-                    loading="lazy"
-                  />
-                </div>
-                <p
-                  class="mt-4 text-lg font-semibold leading-6 text-white font-display tracking-tight"
-                >
-                  Built-in teleprompter
-                </p>
-              </div>
-              <div class="mt-4 text-slate-300 text-sm">
-                Read your script over the camera preview while you film. It scrolls at a steady pace or follows your voice with on-device speech recognition.
-                <a class="mt-3 block text-accent-400 hover:underline" href="/guides/iphone-teleprompter/">How to record with a teleprompter</a>
-              </div>
-            </div>
+            ))}
+          </div>
+          <div class="mt-10 text-center">
+            <a href="/comparisons/" class="button px-6 py-2 text-sm">Compare with iOS</a>
           </div>
         </div>
       </div>
 
+    <PrivacySection />
+
     <!-- Reviews and creator videos -->
-    <div class="mx-auto mt-24 max-w-xl text-center">
-      <p
-        class="text-4xl tracking-tight font-medium text-white md:text-5xl font-display"
-      >
-      Loved by users and creators
-      </p>
-      <p class="mt-4 text-lg text-slate-300">
+    <div class="mx-auto mt-8 max-w-3xl text-center">
+      <h2 class="text-4xl tracking-tight font-medium text-white md:text-5xl">Loved by users and creators</h2>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-slate-300">
         Interested in featuring OpenCam? 
-        <a href="/press/" class="bg-orange-500 hover:bg-orange-400 text-white px-3 py-1 rounded-full transition-colors">Visit our press page</a> for media assets and contact information.
+        <a href="/press/" class="button mx-1 px-3 text-base leading-7">Visit our press page</a> for media assets and contact information.
       </p>
     </div>
 
-    <div class="mt-8">
-      <ReviewMarquee />
+    <div class="mt-4">
+      <ReviewColumns />
     </div>
     </div>
 </section>

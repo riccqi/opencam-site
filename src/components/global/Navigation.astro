@@ -8,74 +8,51 @@ interface Props {
 }
 
 const { overlay = false } = Astro.props;
+
+const links = [
+  { href: "/#features", name: "Features" },
+  { href: "/comparisons/", name: "Comparisons" },
+  { href: "/#faq", name: "FAQ" },
+  { href: "/press/", name: "Press" },
+];
 ---
-<section class:list={overlay ? "absolute inset-x-0 top-0 z-30" : "bg-[var(--color-bg-dark)] border-b border-gray-900"}>
+<header class:list={overlay ? "absolute inset-x-0 top-0 z-30" : "border-b border-gray-900"}>
   <div class="w-full mx-auto md:px-12 px-8 max-w-7xl lg:px-16">
-    <div
-      x-data="{ open: false }"
-      class:list={["relative flex flex-col w-full py-3 mx-auto md:items-center md:justify-between md:flex-row md:px-6", !overlay && "bg-[var(--color-bg-dark)]"]}>
-      <div class="flex flex-row items-center justify-between lg:justify-start">
-        <div class="relative w-36 md:w-40">
-          <Image src={logo} alt="OpenCam Logo" width={160} densities={[1, 2]} format="webp" loading="eager" class="w-full h-auto" />
-          <a href="/" class="absolute inset-0">
-            <span class="sr-only">Home</span>
-          </a>
-        </div>
+    <div class="group flex flex-col py-3 md:items-center md:justify-between md:flex-row md:px-6" data-navigation>
+      <div class="flex items-center justify-between">
+        <a href="/" class="w-36 md:w-40">
+          <Image src={logo} alt="OpenCam home" width={160} densities={[1, 2]} format="webp" loading="eager" class="w-full h-auto" />
+        </a>
         <button
-          @click="open = !open"
-          :aria-expanded="open"
-          :aria-label="open ? 'Close navigation' : 'Open navigation'"
+          type="button"
+          aria-expanded="false"
+          aria-label="Open navigation"
           aria-controls="primary-navigation"
-          class:list={["inline-flex items-center justify-center p-2 hover:text-white focus:outline-none focus:text-white md:hidden", overlay ? "text-white" : "text-gray-400"]}>
-          <svg
-            class="w-6 h-6"
-            stroke="currentColor"
-            fill="none"
-            viewBox="0 0 24 24">
-            <path
-              :class="{'hidden': open, 'inline-flex': !open }"
-              class="inline-flex"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M4 6h16M4 12h16M4 18h16"></path>
-            <path
-              :class="{'hidden': !open, 'inline-flex': open }"
-              class="hidden"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M6 18L18 6M6 6l12 12"></path>
+          class:list={["p-2 hover:text-white focus:outline-none focus:text-white md:hidden", overlay ? "text-white" : "text-gray-400"]}>
+          <svg class="w-6 h-6" stroke="currentColor" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-width="2" aria-hidden="true">
+            <path class="group-data-open:hidden" d="M4 6h16M4 12h16M4 18h16" />
+            <path class="hidden group-data-open:inline" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
       <nav
         id="primary-navigation"
-        :class="{'flex': open, 'hidden': !open}"
-        class:list={["flex-col items-center flex-grow hidden md:pb-0 md:flex md:justify-end md:flex-row", overlay && "mt-2 rounded-xl bg-black/75 py-2 backdrop-blur md:mt-0 md:rounded-none md:bg-transparent md:py-0 md:backdrop-blur-none"]}>
-        <a
-          class="px-2 lg:px-6 py-2 md:px-3 text-sm font-medium text-white hover:text-accent-400 lg:ml-auto"
-          href="/#features">Features</a
-        >
-
-        <a
-          class="px-2 lg:px-6 py-2 md:px-3 text-sm font-medium text-white hover:text-accent-400"
-          href="/comparisons/">
-          Comparisons
-        </a>
-
-        <a
-          class="px-2 lg:px-6 py-2 md:px-3 text-sm font-medium text-white hover:text-accent-400"
-          href="/#faq">
-          FAQ
-        </a>
-
-        <a
-          class="px-2 lg:px-6 py-2 md:px-3 text-sm font-medium text-white hover:text-accent-400"
-          href="/press/">
-          Press
-        </a>
+        aria-label="Main"
+        class:list={["hidden flex-col items-center group-data-open:flex md:flex md:flex-row", overlay && "mt-2 rounded-xl bg-black/75 py-2 backdrop-blur md:mt-0 md:rounded-none md:bg-transparent md:py-0 md:backdrop-blur-none"]}>
+        {links.map(({ href, name }) => (
+          <a class="px-2 lg:px-6 py-2 md:px-3 text-sm font-medium text-white hover:text-accent-400" href={href}>{name}</a>
+        ))}
       </nav>
     </div>
   </div>
-</section>
+</header>
+
+<script>
+  const navigation = document.querySelector<HTMLElement>("[data-navigation]");
+  const button = navigation?.querySelector("button");
+  button?.addEventListener("click", () => {
+    const open = navigation!.toggleAttribute("data-open");
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+</script>

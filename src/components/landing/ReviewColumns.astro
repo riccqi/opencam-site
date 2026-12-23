@@ -1,0 +1,173 @@
+---
+import { initials, socialProofItems } from "../../data/socialProof";
+
+// Same seven monogram tints the app uses, top to bottom. Colors go by position, so
+// neighboring cards never match.
+const gradients = [
+  ["#a8b5d9", "#7a87b8"], // blue-grey
+  ["#8ccc9e", "#4d9e6b"], // green
+  ["#ffb873", "#ed853d"], // orange
+  ["#fa9eb3", "#db6685"], // pink
+  ["#c29eeb", "#8f6bcc"], // purple
+  ["#80ccdb", "#4299b3"], // teal
+  ["#facf6b", "#e0a833"], // yellow
+];
+
+// Dealt out one at a time, so every column gets its share of the videos. Tablets show the first
+// two columns and phones the first.
+const columns = [0, 1, 2].map((column) => socialProofItems.filter((_, index) => index % 3 === column));
+---
+<div
+  class="review-columns mx-auto grid h-120 max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-3"
+  role="region"
+  aria-label="Reviews and videos about OpenCam"
+>
+  {columns.map((items, column) => (
+    <div class:list={["review-viewport h-full", { "hidden sm:block": column === 1, "hidden lg:block": column === 2 }]}>
+      <div class:list={["review-track", { "review-track-reverse": column === 1 }]} data-review-track>
+          <ul class="review-list">
+            {items.map((item) => (
+              <li>
+                {item.kind === "review" ? (
+                  <figure class="flex flex-col rounded-3xl bg-zinc-900 p-5">
+                    <p class="text-sm font-semibold text-white">{item.quote.title}</p>
+                    <blockquote class="mt-1.5 text-sm leading-5 text-zinc-400">{item.quote.body}</blockquote>
+                    <figcaption class="mt-auto flex pt-4 items-center gap-2 text-xs text-zinc-400">
+                      <span
+                        class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-semibold text-white"
+                        style={`background: linear-gradient(${gradients[item.colorIndex % gradients.length].join(", ")})`}
+                        aria-hidden="true"
+                      >{initials(item.quote.author)}</span>
+                      <span class="truncate">{item.quote.author}</span>
+                      <span class="sr-only">{item.quote.rating} out of 5 stars</span>
+                      <span class="ml-auto flex shrink-0 gap-0.5 text-amber-400" aria-hidden="true">
+                        {[0, 1, 2, 3, 4].map((index) => (
+                          <svg viewBox="0 0 20 20" class:list={["h-3 w-3", { "text-zinc-700": index >= item.quote.rating }]} fill="currentColor">
+                            <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z" />
+                          </svg>
+                        ))}
+                      </span>
+                    </figcaption>
+                  </figure>
+                ) : (
+                  // The thumbnail is the whole card, with the title over its darkened lower half.
+                  <a
+                    href={`https://www.youtube.com/watch?v=${item.video.youTubeID}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                            class="group relative block aspect-video w-full overflow-hidden rounded-3xl bg-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-400"
+                    aria-label={`${item.video.title}, by ${item.video.channel} (opens YouTube)`}
+                  >
+                    <img
+                      src={`https://i.ytimg.com/vi/${item.video.youTubeID}/hqdefault.jpg`}
+                      alt=""
+                      width="480"
+                      height="360"
+                      loading="lazy"
+                      decoding="async"
+                      class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <span class="absolute inset-0 bg-gradient-to-t from-black from-10% via-black/75 via-45% to-transparent to-85%" aria-hidden="true"></span>
+                    <span class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-md transition group-hover:bg-accent-500" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" class="ml-0.5 h-3.5 w-3.5" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
+                    </span>
+                    <span class="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 p-4">
+                      <span class="line-clamp-2 text-sm font-semibold leading-5 text-white">{item.video.title}</span>
+                      <span class="truncate text-xs text-zinc-300">{item.video.channel}</span>
+                    </span>
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .review-columns {
+    /* Cards fade in and out at the top and bottom instead of being cut off. */
+    mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+  }
+
+  .review-viewport {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .review-track[data-looping] {
+    animation: review-drift var(--drift-duration, 60s) linear infinite;
+  }
+
+  /* Each copy carries its trailing gap as padding, so the two are exactly half the track each
+     and sliding by -50% loops seamlessly. */
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .review-track-reverse[data-looping] {
+    animation-direction: reverse;
+  }
+
+  /* Keeps moving under the mouse; only holds still while a card has keyboard focus, so
+     it doesn't slide away from someone tabbing to it. */
+  .review-viewport:has(:focus-visible) .review-track[data-looping] {
+    animation-play-state: paused;
+  }
+
+  @keyframes review-drift {
+    to {
+      transform: translateY(-50%);
+    }
+  }
+
+  /* With reduced motion the columns hold still and scroll by hand. */
+  @media (prefers-reduced-motion: reduce) {
+    .review-viewport {
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .review-track[data-looping] {
+      animation: none;
+      padding-block: 4rem;
+    }
+
+    .review-list[aria-hidden] {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Pixels per second, so the columns keep the same pace whatever their height.
+  const SPEED = 24;
+
+  document.querySelectorAll<HTMLElement>("[data-review-track]").forEach((track) => {
+    // A second copy right below the first: when the first has scrolled off, the second is in its
+    // place. Made here so that the page's HTML has every review once. It is hidden from
+    // assistive tech and the tab order, but its video cards still open on click, since half the
+    // time it is the one on screen.
+    const copy = track.firstElementChild!.cloneNode(true) as HTMLElement;
+    copy.ariaHidden = "true";
+    copy.querySelectorAll("a").forEach((link) => (link.tabIndex = -1));
+    track.append(copy);
+    track.dataset.looping = "";
+
+    const setDuration = () => {
+      // A hidden column has no height; it is measured when it appears.
+      if (track.offsetHeight) track.style.setProperty("--drift-duration", `${track.offsetHeight / 2 / SPEED}s`);
+    };
+    setDuration();
+    new ResizeObserver(setDuration).observe(track);
+
+    // Tabbing to a card scrolls its column to it. Undo that afterwards, or the loop would show a gap.
+    track.addEventListener("focusout", () => {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) track.parentElement!.scrollTop = 0;
+    });
+  });
+</script>

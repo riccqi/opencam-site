@@ -40,7 +40,7 @@ src/
   layouts/      Shared HTML layout and metadata
   pages/        Public routes
   styles/       Tailwind theme and global styles
-public/         Images, icons, manifest, and domain configuration
+public/         Images, icons, videos, and domain configuration
 ```
 
 Shared SEO and social metadata are defined in `src/components/BaseHead.astro`.
