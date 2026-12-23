@@ -3,15 +3,18 @@
 const outlets = [
   { name: "MacStories", icon: "/outlets/macstories.png", href: "https://www.macstories.net/club/macstories-weekly-issue-487/app-debuts-484/" },
   { name: "iphone-ticker.de", icon: "/outlets/iphone-ticker.png", href: "https://www.iphone-ticker.de/opencam-2-0-mehr-kontrolle-bei-videoaufnahmen-mit-dem-iphone-266459/" },
+  { name: "iPhoneBlog.de", icon: "/outlets/iphoneblog.png", href: "https://www.iphoneblog.de/2025/10/20/quadratisch-praktisch-gut-opencam-20/" },
   { name: "iThinkDifferent", icon: "/outlets/ithinkdifferent.png", href: "https://www.ithinkdiff.com/opencam-open-gate-older-iphones/" },
   { name: "Epic Tutorials", icon: "/outlets/epic-tutorials.png", href: "https://epictutorials.com/blogs/articles/opencam-for-iphone-open-gate-video-with-apple-log" },
+  { name: "Design Spells", icon: "/outlets/design-spells.png", href: "https://designspells.com/spells/beautiful-camera-controls-in-opencam" },
+  { name: "Hulry", icon: "/outlets/hulry.png", href: "https://assets.hulry.com/newsletter/191.html" },
 ];
 ---
 <div class="mb-16">
   <p class="text-center text-sm text-slate-200">Featured in</p>
-  <ul class="-mx-4 mt-4 grid grid-cols-[auto_auto] justify-center gap-x-4 gap-y-4 min-[360px]:gap-x-8 md:mx-0 md:flex md:gap-x-10">
+  <ul class="-mx-4 mt-4 grid grid-cols-[auto_auto] justify-center gap-x-4 gap-y-4 min-[360px]:gap-x-8 md:mx-auto md:max-w-3xl md:flex md:flex-wrap md:gap-x-10">
     {outlets.map((outlet) => (
-      <li>
+      <li class="last:odd:col-span-2 last:odd:justify-self-center">
         <a href={outlet.href} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm font-semibold whitespace-nowrap text-slate-200 hover:text-white md:text-base">
           <img src={outlet.icon} alt="" width="28" height="28" class="size-7 rounded-md" />
           {outlet.name}
