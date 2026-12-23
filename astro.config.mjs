@@ -7,5 +7,5 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   site: 'https://opencam.app',
-  integrations: [sitemap()]
+  integrations: [sitemap({ filter: (page) => page !== 'https://opencam.app/download/' })]
 });

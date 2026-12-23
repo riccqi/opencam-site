@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+import appIcon from "../../public/opencam.png";
+import AppStoreButton from "../components/AppStoreButton.astro";
+import { appStoreUrl } from "../data/appStore";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// A link to share in bios, ads and QR codes: iPhones and iPads go straight to the App Store,
+// everything else gets this page. Kept out of search and the sitemap.
+const storeUrl = appStoreUrl("download-link");
+---
+<BaseLayout title="Download OpenCam for iPhone" description="Get OpenCam, the open gate camera app for iPhone, on the App Store.">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex" />
+    <!-- Replaces this page in the history, so that Back doesn't lead here and redirect again.
+         iPads call themselves Macs, but Macs have no touch screen. -->
+    <script is:inline define:vars={{ storeUrl }}>
+      if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+        location.replace(storeUrl);
+      }
+    </script>
+  </Fragment>
+  <section class="mx-auto flex max-w-xl flex-col items-center px-6 py-24 text-center">
+    <Image src={appIcon} format="webp" densities={[1, 2]} alt="" width="96" height="96" class="mb-8 rounded-3xl" />
+    <h1 class="text-4xl font-medium tracking-tight">Download OpenCam</h1>
+    <p class="mt-5 text-lg text-pretty text-slate-300">Free to try on iPhone 12 and newer with iOS 18 or later. Open this page on your iPhone to go straight to the App Store.</p>
+    <AppStoreButton location="download-page" class="mt-8" />
+  </section>
+</BaseLayout>

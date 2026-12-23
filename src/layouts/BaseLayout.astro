@@ -19,6 +19,8 @@ const { title, description, ogType, structuredData, overlayNav = false } = Astro
   class="scroll-smooth selection:bg-accent-200 selection:text-black"
 >
   <head>
+    <!-- First, so that a script here runs without waiting for the stylesheets. -->
+    <slot name="head" />
     <BaseHead {title} {description} {ogType} {structuredData} />
   </head>
   <body class="bg-[var(--color-bg-dark)] text-white flex flex-col min-h-svh">
