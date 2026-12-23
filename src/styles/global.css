@@ -16,6 +16,13 @@
 }
 
 @layer base {
+  /* On phones the navigation stays at the top; keep the targets of in-page links clear of it. */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-top: 3.5rem;
+    }
+  }
+
   h1, h2, h3 {
     font-family: var(--font-display);
   }

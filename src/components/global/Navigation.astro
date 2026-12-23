@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../../../public/opencam-full.png";
+import { appStoreUrl } from "../../data/appStore";
 
 interface Props {
   /** Floats the bar over the page's first section instead of giving it its own black band. */
@@ -16,11 +17,16 @@ const links = [
   { href: "/press/", name: "Press" },
 ];
 ---
-<header class:list={overlay ? "absolute inset-x-0 top-0 z-30" : "border-b border-gray-900"}>
-  <div class="w-full mx-auto md:px-12 px-8 max-w-7xl lg:px-16">
-    <div class="group flex flex-col py-3 md:items-center md:justify-between md:flex-row md:px-6" data-navigation>
+<!-- On phones, a frosted bar that stays at the top of the screen, as on the TabTab site. -->
+<header
+  class:list={[
+    "top-0 z-50 border-b max-md:border-white/10 max-md:bg-black/75 max-md:backdrop-blur-xl max-md:backdrop-saturate-150",
+    overlay ? "fixed inset-x-0 md:absolute md:z-30 md:border-b-0" : "sticky md:static md:border-gray-900",
+  ]}>
+  <div class="w-full mx-auto md:px-12 px-5 max-w-7xl lg:px-16">
+    <div class="group flex flex-col py-1.5 md:py-3 md:items-center md:justify-between md:flex-row md:px-6" data-navigation>
       <div class="flex items-center justify-between">
-        <a href="/" class="w-36 md:w-40">
+        <a href="/" class="flex h-10 w-28 items-center md:h-auto md:w-40">
           <Image src={logo} alt="OpenCam home" width={160} densities={[1, 2]} format="webp" loading="eager" class="w-full h-auto" />
         </a>
         <button
@@ -28,7 +34,7 @@ const links = [
           aria-expanded="false"
           aria-label="Open navigation"
           aria-controls="primary-navigation"
-          class:list={["p-2 hover:text-white focus:outline-none focus:text-white md:hidden", overlay ? "text-white" : "text-gray-400"]}>
+          class="-mr-2 rounded-lg p-2 text-gray-300 hover:text-white focus-visible:outline-2 focus-visible:outline-accent-400 md:hidden">
           <svg class="w-6 h-6" stroke="currentColor" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-width="2" aria-hidden="true">
             <path class="group-data-open:hidden" d="M4 6h16M4 12h16M4 18h16" />
             <path class="hidden group-data-open:inline" d="M6 18L18 6M6 6l12 12" />
@@ -38,10 +44,22 @@ const links = [
       <nav
         id="primary-navigation"
         aria-label="Main"
-        class:list={["hidden flex-col items-center group-data-open:flex md:flex md:flex-row", overlay && "mt-2 rounded-xl bg-black/75 py-2 backdrop-blur md:mt-0 md:rounded-none md:bg-transparent md:py-0 md:backdrop-blur-none"]}>
+        class="hidden flex-col items-center space-y-2 group-data-open:flex md:flex md:flex-row md:space-y-0">
         {links.map(({ href, name }) => (
-          <a class="px-2 lg:px-6 py-2 md:px-3 text-sm font-medium text-white hover:text-accent-400" href={href}>{name}</a>
+          <a class="px-2 lg:px-6 py-2 md:px-3 text-sm font-bold md:font-medium text-white hover:text-accent-400" href={href}>{name}</a>
         ))}
+        <a
+          class="button mb-2 px-5 py-2 text-sm md:hidden"
+          href={appStoreUrl("navigation")}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-download-button="navigation">
+          <span
+            class="mr-1.5 h-4 w-4 bg-current"
+            style="-webkit-mask: url(/symbols/apple.logo.svg) center / contain no-repeat; mask: url(/symbols/apple.logo.svg) center / contain no-repeat;"
+            aria-hidden="true"></span>
+          Download for iPhone
+        </a>
       </nav>
     </div>
   </div>
@@ -50,9 +68,12 @@ const links = [
 <script>
   const navigation = document.querySelector<HTMLElement>("[data-navigation]");
   const button = navigation?.querySelector("button");
-  button?.addEventListener("click", () => {
-    const open = navigation!.toggleAttribute("data-open");
-    button.setAttribute("aria-expanded", String(open));
-    button.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-  });
+  const setOpen = (open: boolean) => {
+    navigation?.toggleAttribute("data-open", open);
+    button?.setAttribute("aria-expanded", String(open));
+    button?.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  };
+  button?.addEventListener("click", () => setOpen(!navigation?.hasAttribute("data-open")));
+  // The bar stays on screen, so a link to a section of the same page would leave the menu covering it.
+  navigation?.querySelectorAll("nav a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
 </script>

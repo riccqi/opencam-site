@@ -1,4 +1,6 @@
 ---
+import { appStoreUrl } from "../data/appStore";
+
 interface Props {
   /**
    * The button's place on the page. Sent with its clicks to Google Analytics, and as the
@@ -9,12 +11,9 @@ interface Props {
 }
 
 const { location, class: className } = Astro.props;
-
-// "pt" is the developer account's provider token, from App Store Connect > Analytics > Campaigns.
-const href = `https://apps.apple.com/app/apple-store/id6743316690?pt=123216791&ct=website-${location}&mt=8`;
 ---
 <a
-  href={href}
+  href={appStoreUrl(location)}
   target="_blank"
   rel="noopener noreferrer"
   data-download-button={location}
