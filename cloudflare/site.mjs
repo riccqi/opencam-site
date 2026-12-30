@@ -1,13 +1,20 @@
-// Runs only for the paths in run_worker_first (wrangler.jsonc). Every other page and file is served straight from dist.
+// Runs for pages and videos (run_worker_first in wrangler.jsonc). Images, fonts and other files are served straight from dist.
 import google from "../public/googled2a2480c47a11b46.html";
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    // Only for the real address, so the local copy still works without https.
+    if (url.protocol === "http:" && url.hostname === "opencam.app") {
+      url.protocol = "https:";
+      return Response.redirect(url.href, 301);
+    }
     // Google Search Console checks this exact address, which static hosting would redirect.
-    if (new URL(request.url).pathname === "/googled2a2480c47a11b46.html") {
+    if (url.pathname === "/googled2a2480c47a11b46.html") {
       return new Response(google, { headers: { "content-type": "text/html; charset=utf-8" } });
     }
-    return partial(request, await env.ASSETS.fetch(request));
+    const response = await env.ASSETS.fetch(request);
+    return url.pathname.startsWith("/videos/") ? partial(request, response) : response;
   },
 };
 

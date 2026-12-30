@@ -11,7 +11,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/googled2a2480c47a11b46.html", "/videos/*"],
+    "run_worker_first": ["/*", "!/_astro/*", "!/*.png", "!/*.jpg", "!/*.jpeg", "!/*.webp", "!/*.avif", "!/*.svg", "!/*.ico", "!/*.woff2", "!/*.css", "!/*.js"],
     // Same addresses as before: /privacy redirects to /privacy/.
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
