@@ -1,0 +1,119 @@
+---
+// The Chinese version of src/pages/guides/iphone-teleprompter.astro. Change both together.
+import AppStoreButton from "../../../components/AppStoreButton.astro";
+import GuideLayout from "../../../layouts/GuideLayout.astro";
+
+const lengths = [
+  ["30 秒", "65 个词"],
+  ["1 分钟", "130 个词"],
+  ["2 分钟", "260 个词"],
+  ["3 分钟", "390 个词"],
+  ["5 分钟", "650 个词"],
+];
+---
+
+<GuideLayout
+  title="如何在 iPhone 上边录像边使用提词器"
+  heading="如何在 iPhone 上使用提词器拍摄"
+  description="用 iPhone 拍摄自己的同时看着屏幕读稿。了解如何设置提词器、选择语音或匀速滚动，以及如何让视线靠近镜头。"
+  about="在 iPhone 上使用提词器录制视频"
+  published="2026-12-23"
+>
+  <p>使用 OpenCam 等内置提词器的相机 App。拍摄时，稿件会显示在相机预览上方，<strong>绝不会录进视频</strong>。你不需要第二台设备，也不需要专用的提词器支架。</p>
+
+  <section>
+    <h2>如何设置</h2>
+    <p>提词器是 OpenCam Pro 的功能。App 界面目前为英文，下面保留了屏幕上的英文名称。</p>
+    <ol>
+      <li>打开 OpenCam，切换到前置摄像头，这样拍摄自己时就能看到稿件。</li>
+      <li>轻点相机顶部的一排小图标，然后选择 <strong>Teleprompter</strong>（提词器）。</li>
+      <li>打开 <strong>Enable Teleprompter</strong>（启用提词器），粘贴或输入稿件。</li>
+      <li>在 Scrolling（滚动）下，选择 <strong>Fixed speed</strong>（匀速）或 <strong>Voice</strong>（语音）。</li>
+      <li>关闭设置，按下录制。稿件会随录制开始滚动。</li>
+    </ol>
+    <p>如果需要一点准备时间，可以打开 3 秒倒计时（3-second countdown）。视频会立即开始录制，稿件则等待三秒后再滚动。</p>
+    <AppStoreButton location="teleprompter-guide" class="mt-8" />
+  </section>
+
+  <section>
+    <h2>选语音还是匀速？</h2>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">语音</th>
+            <th scope="col">匀速</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">滚动方式</th>
+            <td>跟随你说的话</td>
+            <td>每分钟 60 至 240 个词</td>
+          </tr>
+          <tr>
+            <th scope="row">适合</th>
+            <td>需要停顿或改变语速时</td>
+            <td>嘈杂环境，或平稳朗读</td>
+          </tr>
+          <tr>
+            <th scope="row">要求</th>
+            <td>iOS 26 或更高版本，以及受支持的语言</td>
+            <td>iOS 18 或更高版本</td>
+          </tr>
+          <tr>
+            <th scope="row">离线使用</th>
+            <td>语言下载完成后可以</td>
+            <td>可以</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>语音识别在你的 iPhone 上进行。</p>
+  </section>
+
+  <section>
+    <h2>如何边读稿边看镜头</h2>
+    <ul>
+      <li><strong>让稿件靠近镜头。</strong>提词器面板默认位于前置摄像头附近。如果移动过，请把它拖回屏幕的那一端。</li>
+      <li><strong>减少显示行数。</strong>可以显示 2 至 6 行。行数越少，眼睛移动的幅度越小。</li>
+      <li><strong>离远一点。</strong>离手机越远，眼睛的移动就越不明显。同时可以把文字调大，最大 30 pt。</li>
+      <li><strong>把稿件分成短句。</strong>短句更容易说，也让你有机会抬眼和停顿。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>稿件应该写多长？</h2>
+    <p>OpenCam 的匀速滚动默认为每分钟 130 个词。按这个速度：</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">视频时长</th>
+            <th scope="col">稿件长度</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lengths.map(([time, words]) => (
+            <tr>
+              <th scope="row">{time}</th>
+              <td>{words}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>OpenCam 会在稿件下方显示词数。中文按词计算，而不是按字，所以字数会比词数多。先朗读一遍，再调整速度，直到感觉自然。</p>
+  </section>
+
+  <section>
+    <h2>如果读错了位置</h2>
+    <p>轻点任意一行即可从那里继续，也可以拖动稿件自行移动。面板上还有暂停和重新开始按钮。这些操作在录制时都能使用，但停止录制之前无法编辑稿件。</p>
+  </section>
+
+  <section>
+    <h2>拍摄一次，兼顾竖屏和横屏</h2>
+    <p>提词器也可以与 Open Gate 一起使用，录制更高的 4:3 画面。只需读一遍稿，就能把同一段素材裁剪后用于 TikTok 和 YouTube。查看<a href="/zh/guides/open-gate-iphone/">如何在 iPhone 上拍摄 Open Gate 视频</a>。</p>
+  </section>
+</GuideLayout>

@@ -4,12 +4,15 @@ import appIcon from "../../public/opencam.png";
 import AppStoreButton from "../components/AppStoreButton.astro";
 import { appStoreUrl } from "../data/appStore";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { i18n } from "../i18n";
+
+const { t, zh } = i18n(Astro.url);
 
 // A link to share in bios, ads and QR codes: iPhones and iPads go straight to the App Store,
 // everything else gets this page. Kept out of search and the sitemap.
 const storeUrl = appStoreUrl("download-link");
 ---
-<BaseLayout title="Download OpenCam for iPhone" description="Get OpenCam, the open gate camera app for iPhone, on the App Store.">
+<BaseLayout title={t("Download OpenCam for iPhone", "下载 OpenCam iPhone 版")} description={t("Get OpenCam, the open gate camera app for iPhone, on the App Store.", "在 App Store 下载 OpenCam，适用于 iPhone 的 Open Gate 视频拍摄 App。")}>
   <Fragment slot="head">
     <meta name="robots" content="noindex" />
     <!-- Replaces this page in the history, so that Back doesn't lead here and redirect again.
@@ -22,8 +25,8 @@ const storeUrl = appStoreUrl("download-link");
   </Fragment>
   <section class="mx-auto flex max-w-xl flex-col items-center px-6 py-24 text-center">
     <Image src={appIcon} format="webp" densities={[1, 2]} alt="" width="96" height="96" class="mb-8 rounded-3xl" />
-    <h1 class="text-4xl font-medium tracking-tight">Download OpenCam</h1>
-    <p class="mt-5 text-lg text-pretty text-slate-300">Free to try on iPhone 12 and newer with iOS 18 or later. Open this page on your iPhone to go straight to the App Store.</p>
+    <h1 class="text-4xl font-medium tracking-tight">{t("Download OpenCam", "下载 OpenCam")}</h1>
+    <p class="mt-5 text-lg text-pretty text-slate-300">{t("Free to try on iPhone 12 and newer with iOS 18 or later. Open this page on your iPhone to go straight to the App Store.", "可在运行 iOS 18 或更高版本的 iPhone 12 及更新机型上免费试用。在 iPhone 上打开此页面，即可直接前往 App Store。")}{zh && <span class="mt-2 block text-base">App 界面目前为英文。</span>}</p>
     <AppStoreButton location="download-page" class="mt-8" />
   </section>
 </BaseLayout>

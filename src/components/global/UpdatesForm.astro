@@ -1,20 +1,22 @@
 ---
+import { i18n } from "../../i18n";
 interface Props { enabled?: boolean }
 const { enabled = true } = Astro.props;
+const { t } = i18n(Astro.url);
 const api = import.meta.env.PUBLIC_UPDATES_API || 'https://updates-api.opencam.app';
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 ---
 {enabled ? <form id="updates-form" data-api={api} class="mt-6 space-y-5">
       <div>
-        <label for="updates-email" class="block mb-2 font-medium">Email address</label>
+        <label for="updates-email" class="block mb-2 font-medium">{t("Email address", "邮箱地址")}</label>
         <input id="updates-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="updates-status" class="w-full rounded-lg border border-slate-500 bg-transparent px-4 py-3 focus:ring-2 focus:ring-accent-400" />
       </div>
       <div class="hidden" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off" /></label></div>
       <div class="cf-turnstile" data-sitekey={sitekey} data-action="signup"></div>
-      <p class="text-sm text-slate-300">By subscribing, you agree to receive OpenCam updates. Read our <a href="/privacy/" class="underline focus-visible:outline-accent-400">privacy policy</a>.</p>
-      <button type="submit" class="button px-6 py-3 disabled:opacity-50">Subscribe</button>
+      <p class="text-sm text-slate-300">{t("By subscribing, you agree to receive OpenCam updates. Read our", "订阅即表示你同意接收 OpenCam 的更新邮件（英文）。请阅读")} <a href="/privacy/" class="underline focus-visible:outline-accent-400">{t("privacy policy", "隐私政策（英文）")}</a>{t(".", "。")}</p>
+      <button type="submit" class="button px-6 py-3 disabled:opacity-50">{t("Subscribe", "订阅")}</button>
       <p id="updates-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" class="text-slate-200"></p>
-      <noscript><p>JavaScript is needed for the security check. You can still <a href="https://forms.gle/ZFAa3WXiRgMNXFiN7" class="underline">use the existing signup form</a>.</p></noscript>
+      <noscript><p>{t("JavaScript is needed for the security check. You can still", "安全验证需要 JavaScript。你也可以")} <a href="https://forms.gle/ZFAa3WXiRgMNXFiN7" class="underline">{t("use the existing signup form", "使用现有的订阅表单（英文）")}</a>{t(".", "。")}</p></noscript>
     </form> : <div class="mt-6"><a class="button px-6 py-3" href="https://forms.gle/ZFAa3WXiRgMNXFiN7">Join the email list</a><p class="mt-4 text-sm text-slate-300">Our signup form is still available while we prepare the new email service. <a href="/privacy/" class="underline">Privacy policy</a></p></div>}
 {enabled && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>
@@ -24,20 +26,21 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
     const input = form.querySelector<HTMLInputElement>('[name=email]')!;
     const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const status = document.querySelector<HTMLElement>('#updates-status')!;
+    const t = (en: string, zh: string) => document.documentElement.lang === 'zh-Hans' ? zh : en;
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     if (!data.get('cf-turnstile-response')) {
-      status.textContent = 'The automatic security check is still loading. Please try again in a moment, or refresh this page.';
+      status.textContent = t('The automatic security check is still loading. Please try again in a moment, or refresh this page.', '安全验证仍在加载，请稍后重试或刷新页面。');
       status.focus(); return;
     }
-    button.disabled = true; status.textContent = 'Subscribing…'; input.removeAttribute('aria-invalid');
+    button.disabled = true; status.textContent = t('Subscribing…', '正在订阅…'); input.removeAttribute('aria-invalid');
     const source = new URLSearchParams(location.search).get('source') || 'website';
     try {
       const response = await fetch(`${form.dataset.api}/signup`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:data.get('email'),company:data.get('company'),source,turnstile:data.get('cf-turnstile-response')}),signal:AbortSignal.timeout(20000)});
       const result = await response.json();
-      if (!response.ok) {if(response.status === 400) input.setAttribute('aria-invalid','true');throw new Error(result.error || 'Unable to sign up. Please try again.');}
-      status.textContent = result.message; form.reset();
-    } catch (error) {status.textContent = error instanceof TypeError ? 'Unable to connect. Check your connection and try again.' : error instanceof Error && error.name !== 'TimeoutError' ? error.message : 'Connection timed out. Please try again.';}
+      if (!response.ok) {if(response.status === 400) input.setAttribute('aria-invalid','true');throw new Error(t(result.error || 'Unable to sign up. Please try again.', response.status === 400 ? '请检查邮箱地址，然后重试。' : '订阅失败，请稍后重试。'));}
+      status.textContent = t(result.message, '订阅成功！'); form.reset();
+    } catch (error) {status.textContent = error instanceof TypeError ? t('Unable to connect. Check your connection and try again.', '无法连接，请检查网络后重试。') : error instanceof Error && error.name !== 'TimeoutError' ? error.message : t('Connection timed out. Please try again.', '连接超时，请重试。');}
     finally {
       button.disabled = false; status.focus();
       (window as Window & {turnstile?: {reset:()=>void}}).turnstile?.reset();

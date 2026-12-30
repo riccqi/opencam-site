@@ -4,6 +4,9 @@ import header from "../../assets/header.png";
 import wordmarkMask from "../../assets/wordmark-mask.webp";
 import AppStoreButton from "../AppStoreButton.astro";
 import LaurelAward from "./LaurelAward.astro";
+import { i18n } from "../../i18n";
+
+const { t, zh } = i18n(Astro.url);
 ---
 <!-- The background continues the sky at the bottom of the image, left to right, so the
      text below the wordmark sits in the same sky. -->
@@ -29,7 +32,7 @@ import LaurelAward from "./LaurelAward.astro";
   <div class="hero-frame relative mx-auto" data-hero-frame>
     <Picture
       src={header}
-      alt="OpenCam camera interface on an iPhone in landscape, filming the New York skyline"
+      alt={t("OpenCam camera interface on an iPhone in landscape, filming the New York skyline", "横向 iPhone 上的 OpenCam 拍摄界面，正在拍摄纽约天际线")}
       widths={[640, 960, 1280, 1920, 2560, 3840]}
       sizes="100vw"
       formats={["avif", "webp"]}
@@ -66,8 +69,8 @@ import LaurelAward from "./LaurelAward.astro";
   <div class="hero-content relative z-10 mx-auto flex max-w-4xl flex-col items-center px-8 text-center">
     <h1
       class="font-sans text-lg font-semibold tracking-tight text-slate-800 md:text-2xl">
-      Open Gate Recording for pro filmmaking and creators&#32;<span class="inline-flex items-baseline gap-2 whitespace-nowrap">
-        on
+      {t("Open Gate Recording for pro filmmaking and creators", "为专业影像和创作者打造的 Open Gate 视频拍摄，")}{!zh && " "}<span class="inline-flex items-baseline gap-2 whitespace-nowrap">
+        {t("on", "尽在")}
         <span class="inline-flex items-baseline gap-1">
           <span
             class="relative top-[0.08em] inline-block h-[1.1em] w-[0.85em] bg-current"
@@ -82,13 +85,14 @@ import LaurelAward from "./LaurelAward.astro";
 
     <div class="-mx-4 mt-4 flex items-center justify-center gap-2 sm:mx-0 sm:gap-6">
       <LaurelAward
-        title="Featured"
-        detail="on MacStories"
+        title={t("Featured", "媒体推荐")}
+        detail={t("on MacStories", "MacStories")}
         href="https://www.macstories.net/club/macstories-weekly-issue-487/app-debuts-484/"
       />
     </div>
 
     <AppStoreButton location="hero" class="mt-6" />
+    {zh && <p class="mt-3 text-sm text-slate-100">免费下载。App 界面目前为英文。</p>}
   </div>
 
   <!-- Fades the sky into the page's dark background, so the hero runs into the next section.

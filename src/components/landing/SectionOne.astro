@@ -2,40 +2,43 @@
 import FeaturedIn from "./FeaturedIn.astro";
 import PrivacySection from "./PrivacySection.astro";
 import ReviewColumns from "./ReviewColumns.astro";
+import { i18n } from "../../i18n";
+
+const { t, path } = i18n(Astro.url);
 
 const features = [
   {
     icon: "camera.metering.center.weighted.average.svg",
-    name: "Full sensor recording",
-    text: "Shoot open gate (4:3) in 4K+, or up to 4.2K ProRes RAW on the latest Pro iPhones.",
-    link: { href: "/guides/open-gate-iphone/", name: "See what your iPhone can record" },
+    name: t("Full sensor recording", "全传感器录制"),
+    text: t("Shoot open gate (4:3) in 4K+, or up to 4.2K ProRes RAW on the latest Pro iPhones.", "以 4K+ 拍摄 Open Gate（4:3）视频，在最新的 Pro 机型上最高可达 4.2K ProRes RAW。"),
+    link: { href: "/guides/open-gate-iphone/", name: t("See what your iPhone can record", "查看你的 iPhone 支持哪些规格") },
   },
   {
     icon: "dial.medium.fill.svg",
-    name: "Pro manual controls",
-    text: "Exposure, focus, white balance, shutter speed, ISO and aperture.",
+    name: t("Pro manual controls", "专业手动控制"),
+    text: t("Exposure, focus, white balance, shutter speed, ISO and aperture.", "曝光、对焦、白平衡、快门速度、ISO 和光圈。"),
   },
   {
     icon: "folder.fill.svg",
-    name: "Clean file management",
-    text: "Only the videos you want go to your photo library.",
+    name: t("Clean file management", "清爽的文件管理"),
+    text: t("Only the videos you want go to your photo library.", "只有你想要的视频才会存入照片图库。"),
   },
   {
     icon: "square.2.layers.3d.fill.svg",
-    name: "Instant LUT previews",
-    text: "See your final look live, before you hit record.",
-    link: { href: "/guides/apple-log-lut-iphone/", name: "How to use LUTs with Apple Log" },
+    name: t("Instant LUT previews", "实时 LUT 预览"),
+    text: t("See your final look live, before you hit record.", "按下录制之前，就能实时看到最终效果。"),
+    link: { href: "/guides/apple-log-lut-iphone/", name: t("How to use LUTs with Apple Log", "如何在 Apple Log 中使用 LUT") },
   },
   {
     icon: "externaldrive.fill.svg",
-    name: "External SSD recording",
-    text: "Record long shoots straight to an external drive.",
+    name: t("External SSD recording", "外接 SSD 录制"),
+    text: t("Record long shoots straight to an external drive.", "长时间拍摄可直接录制到外接硬盘。"),
   },
   {
     icon: "teleprompter.svg",
-    name: "Built-in teleprompter",
-    text: "Read your script while you film. It can even follow your voice.",
-    link: { href: "/guides/iphone-teleprompter/", name: "How to record with a teleprompter" },
+    name: t("Built-in teleprompter", "内置提词器"),
+    text: t("Read your script while you film. It can even follow your voice.", "边拍边读稿，还能跟随你的声音滚动。"),
+    link: { href: "/guides/iphone-teleprompter/", name: t("How to record with a teleprompter", "如何使用提词器拍摄") },
   },
 ];
 ---
@@ -55,12 +58,12 @@ const features = [
         <h2
           class="text-4xl tracking-tight font-medium text-white md:text-5xl font-display"
         >
-          Features
+          {t("Features", "功能")}
         </h2>
         <p
           class="mt-4 text-lg tracking-tight text-slate-300"
         >
-          Wider framing and professional controls for your iPhone.
+          {t("Wider framing and professional controls for your iPhone.", "让你的 iPhone 拥有更完整的画面和专业控制。")}
         </p>
       </div>
     </div>
@@ -76,12 +79,12 @@ const features = [
                 </div>
                 <h3 class="mt-4 text-lg font-semibold leading-6 text-white tracking-tight">{name}</h3>
                 <p class="mt-2 max-w-64 text-balance text-slate-300">{text}</p>
-                {link && <a class="mt-3 text-accent-400 hover:underline" href={link.href}>{link.name}</a>}
+                {link && <a class="mt-3 text-accent-400 hover:underline" href={path(link.href)}>{link.name}</a>}
               </div>
             ))}
           </div>
           <div class="mt-10 text-center">
-            <a href="/comparisons/" class="button px-6 py-2 text-sm">Compare with iOS</a>
+            <a href={path("/comparisons/")} class="button px-6 py-2 text-sm">{t("Compare with iOS", "与 iOS 相机对比")}</a>
           </div>
         </div>
       </div>
@@ -90,10 +93,10 @@ const features = [
 
     <!-- Reviews and creator videos -->
     <div class="mx-auto mt-8 max-w-3xl text-center">
-      <h2 class="text-4xl tracking-tight font-medium text-white md:text-5xl">Loved by users and creators</h2>
+      <h2 class="text-4xl tracking-tight font-medium text-white md:text-5xl">{t("Loved by users and creators", "深受用户和创作者喜爱")}</h2>
       <p class="mx-auto mt-4 max-w-xl text-lg text-slate-300">
-        Interested in featuring OpenCam? 
-        <a href="/press/" class="button mx-1 px-3 text-base leading-7">Visit our press page</a> for media assets and contact information.
+        {t("Interested in featuring OpenCam?", "想报道 OpenCam？")}
+        <a href="/press/" class="button mx-1 px-3 text-base leading-7">{t("Visit our press page", "访问媒体页面（英文）")}</a> {t("for media assets and contact information.", "获取媒体素材和联系方式。")}
       </p>
     </div>
 

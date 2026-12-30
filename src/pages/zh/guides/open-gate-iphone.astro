@@ -1,0 +1,111 @@
+---
+// The Chinese version of src/pages/guides/open-gate-iphone.astro. Change both together.
+import AppStoreButton from "../../../components/AppStoreButton.astro";
+import GuideLayout from "../../../layouts/GuideLayout.astro";
+
+const models = [
+  ["iPhone 18 Pro 和 18 Pro Max", "HD+、4K+*、4.2K ProRes RAW", "HD+"],
+  ["iPhone 17 Pro 和 17 Pro Max", "HD+、4K+*、4.2K ProRes RAW", "HD+"],
+  ["iPhone 16 Pro 和 16 Pro Max", "HD+、4K+*", "HD+"],
+  ["iPhone 15 Pro 和 15 Pro Max", "HD+、4K+*", "HD+"],
+  ["iPhone 12 至 iPhone 17 的其他机型", "HD+、4K+*", "不支持"],
+];
+
+const sizes = [
+  ["HD+ Open Gate", "1920 × 1440", "810 × 1440", "1920 × 1080"],
+  ["4K+ Open Gate", "4032 × 3024", "1701 × 3024", "4032 × 2268"],
+  ["4.2K ProRes RAW Open Gate", "4224 × 3024", "1701 × 3024", "4224 × 2376"],
+  ["标准 4K（16:9）", "3840 × 2160", "1215 × 2160", "3840 × 2160"],
+];
+---
+
+<GuideLayout
+  title="iPhone Open Gate 视频：支持机型与分辨率"
+  heading="在 iPhone 上拍摄 Open Gate 视频"
+  description="哪些 iPhone 可以拍摄 Open Gate，分辨率是多少？查看从 iPhone 12 到 iPhone 18 Pro 的每款机型、拍摄方法，以及与 4K 的对比。"
+  about="在 iPhone 上录制 Open Gate 视频"
+  published="2026-12-23"
+>
+  <p>iPhone 12 及更新的所有机型，都可以用 OpenCam 等支持 Open Gate 的 App 录制 Open Gate 视频。最高分辨率为 <strong>4224 × 3024（ProRes RAW）</strong>，适用于 iPhone 17 Pro 和 iPhone 18 Pro。Apple 的“相机”App 没有 Open Gate 设置。</p>
+
+  <section>
+    <h2>什么是 Open Gate？</h2>
+    <p>Open Gate（全传感器录制）是指录制相机传感器的完整高度和宽度。iPhone 的后置传感器是 4:3，而普通视频是 16:9，因此拍摄时顶部和底部会被丢弃。Open Gate 会保留这些画面：只需拍摄一次，之后可以裁剪成竖屏用于 Reels 和 TikTok，或裁剪成横屏用于 YouTube。</p>
+    <p><a href="/zh/comparisons/">并排查看 Open Gate 与 16:9 的画面</a>，均在同一位置拍摄。</p>
+  </section>
+
+  <section>
+    <h2>各款 iPhone 支持的 Open Gate 规格</h2>
+    <p>以下是 OpenCam 使用后置摄像头时的 4:3 选项。</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">iPhone</th>
+            <th scope="col">Open Gate</th>
+            <th scope="col">Apple Log Open Gate</th>
+          </tr>
+        </thead>
+        <tbody>
+          {models.map(([name, resolutions, log]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td>{resolutions}</td>
+              <td>{log}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-base">* 4K+ 取决于 iPhone 机型和镜头。OpenCam 只会在支持时显示该选项。</p>
+    <p><strong>iPhone 15 Pro 及更新的 Pro 机型可以用 Apple Log 录制 HD+ Open Gate</strong>，即 4:3 的 1920 × 1440。Log 不支持 4K+ Open Gate。如果需要更高的分辨率和调色空间，iPhone 17 Pro 和 iPhone 18 Pro 可以录制 4.2K ProRes RAW。iPhone 17 Pro 及更新的 Pro 机型还支持 Apple Log 2。Apple 列出了<a href="https://support.apple.com/guide/final-cut-camera/about-standard-log-and-raw-video-dev8637f6692/ios" target="_blank" rel="noopener noreferrer">哪些 iPhone 支持 Log（英文）</a>。</p>
+    <p>部分较新的 iPhone 还配备方形前置传感器。OpenCam Pro 可以用 1:1 视频录下整个传感器的画面。</p>
+  </section>
+
+  <section>
+    <h2>Open Gate 与 4K 对比</h2>
+    <p>4K+ Open Gate 画面的像素比标准 4K 多 47%。裁剪成竖屏时差别最明显：裁剪后的宽度是 1701 像素，而不是 1215 像素。</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">格式</th>
+            <th scope="col">完整画面</th>
+            <th scope="col">裁剪为 9:16</th>
+            <th scope="col">裁剪为 16:9</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sizes.map(([name, ...values]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              {values.map((value) => <td class="whitespace-nowrap">{value}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>如果只发布横屏视频，并希望文件更小，请选择标准 16:9。如果需要多种画面比例，或想保留重新构图的空间，请选择 Open Gate。</p>
+  </section>
+
+  <section>
+    <h2>如何在 iPhone 上录制 Open Gate</h2>
+    <ol>
+      <li>安装并打开 OpenCam。</li>
+      <li>将画面比例设为 <strong>4:3</strong>。</li>
+      <li>将分辨率设为 <strong>HD+</strong> 或 <strong>4K+</strong>。在 iPhone 17 Pro 和 iPhone 18 Pro 上，还可以选择 <strong>4.2K RAW</strong>。</li>
+      <li>让主体靠近画面中央，这样裁剪成竖屏和横屏时都不会出画。</li>
+      <li>录制完成后，在视频剪辑软件中裁剪。</li>
+    </ol>
+    <p>HD+ 和 4K+ Open Gate 免费使用。Apple Log、ProRes 和 4.2K RAW 需要 OpenCam Pro。使用 4.2K RAW 时无法变焦，防抖仅支持“标准”模式。</p>
+    <AppStoreButton location="guide" class="mt-8" />
+  </section>
+
+  <section>
+    <h2>其他支持 Open Gate 的 iPhone App</h2>
+    <ul>
+      <li><strong>Final Cut Camera</strong> 可以用 ProRes RAW 录制 4224 × 3024 的 Open Gate。Apple 表示这<a href="https://support.apple.com/guide/final-cut-camera/set-the-video-format-dev14d309a3f/ios" target="_blank" rel="noopener noreferrer">需要外接存储设备（英文）</a>。</li>
+      <li><strong>Blackmagic Camera</strong> 在 3.0 版中加入了 Open Gate，并在 3.1.2 版中加入了 1920 × 1440 的 Apple Log Open Gate，详见其 <a href="https://apps.apple.com/us/app/blackmagic-camera/id6449580241" target="_blank" rel="noopener noreferrer">App Store 版本说明（英文）</a>。</li>
+    </ul>
+  </section>
+</GuideLayout>

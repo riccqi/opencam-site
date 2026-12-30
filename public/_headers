@@ -1,0 +1,7 @@
+# Keep the workers.dev copy out of search results.
+https://:name.:account.workers.dev/*
+  X-Robots-Tag: noindex
+
+# Any site can read these, as before on GitHub Pages.
+/email-assets/*
+  Access-Control-Allow-Origin: *

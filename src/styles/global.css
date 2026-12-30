@@ -113,3 +113,21 @@
     }
   }
 }
+
+/* Inter and IBM Plex Sans have no Chinese letters. */
+:lang(zh) {
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-display: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+/* Chinese characters fill the line, so headings need more room, and break between words where the browser can. */
+:lang(zh) h1 {
+  line-height: 1.25;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
+/* Offered to browsers in Simplified Chinese (flag set in BaseHead). */
+html:not([data-chinese]) [data-language-hint] {
+  display: none;
+}

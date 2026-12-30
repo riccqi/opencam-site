@@ -1,5 +1,8 @@
 ---
 import "../styles/global.css";
+import { i18n } from "../i18n";
+
+const { zh, t, versions } = i18n(Astro.url);
 
 interface Props {
   title?: string;
@@ -10,8 +13,8 @@ interface Props {
 }
 
 const {
-  title = "Open Gate Camera App for iPhone | OpenCam",
-  description = "Record open gate video on iPhone 12 and newer. Shoot 4:3 once, then crop for vertical or horizontal. Apple Log, ProRes RAW, live LUTs and a teleprompter.",
+  title = t("Open Gate Camera App for iPhone | OpenCam", "iPhone Open Gate 视频拍摄 App | OpenCam"),
+  description = t("Record open gate video on iPhone 12 and newer. Shoot 4:3 once, then crop for vertical or horizontal. Apple Log, ProRes RAW, live LUTs and a teleprompter.", "在 iPhone 12 及更新机型上拍摄 Open Gate 视频。一次拍摄 4:3 画面，之后可裁剪为竖屏或横屏。支持 Apple Log、ProRes RAW、实时 LUT 预览和提词器。"),
   ogType = "website",
   structuredData,
 } = Astro.props;
@@ -47,9 +50,20 @@ const homeStructuredData = [{
 ---
 
 <meta charset="utf-8" />
+<script is:inline>
+  // Runs before the page is drawn. Simplified Chinese browsers are offered the Chinese page (LanguageHint).
+  if (/^zh(-Hans|-CN|-SG|$)/i.test(navigator.language)) document.documentElement.dataset.chinese = "";
+</script>
 <title>{title}</title>
 <meta name="viewport" content="width=device-width" />
 <link rel="canonical" href={canonicalUrl} />
+{versions && (
+  <Fragment>
+    <link rel="alternate" hreflang="en" href={new URL(versions.en, siteOrigin).href} />
+    <link rel="alternate" hreflang="zh-Hans" href={new URL(versions.zh, siteOrigin).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(versions.en, siteOrigin).href} />
+  </Fragment>
+)}
 <meta name="author" content="Richard Qi" />
 <!-- Smart App Banner: Safari on iPhone and iPad offers the app at the top of the page -->
 <meta name="apple-itunes-app" content="app-id=6743316690" />
@@ -85,8 +99,8 @@ const homeStructuredData = [{
 
 <!-- Open Graph / Facebook -->
 <meta property="og:site_name" content="OpenCam" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:image:alt" content="OpenCam — Open Gate video recording on iPhone" />
+<meta property="og:locale" content={zh ? "zh_CN" : "en_US"} />
+<meta property="og:image:alt" content={t("OpenCam — Open Gate video recording on iPhone", "OpenCam：在 iPhone 上拍摄 Open Gate 视频")} />
 <meta property="og:type" content={ogType} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:title" content={title} />
@@ -108,7 +122,10 @@ const homeStructuredData = [{
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=IBM+Plex+Sans:wght@500;600&display=swap" rel="stylesheet">
+<!-- Google can be slow or blocked in mainland China, so the Chinese pages don't wait for the fonts. -->
+{zh
+  ? <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=IBM+Plex+Sans:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  : <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=IBM+Plex+Sans:wght@500;600&display=swap" rel="stylesheet">}
 
 {Astro.url.pathname === "/" && <script is:inline type="application/ld+json" set:html={JSON.stringify(homeStructuredData)} />}
 {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}

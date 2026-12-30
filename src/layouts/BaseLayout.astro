@@ -1,6 +1,8 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
 import Navigation from "../components/global/Navigation.astro";
+import LanguageHint from "../components/global/LanguageHint.astro";
+import { i18n } from "../i18n";
 import Footer from "../components/global/Footer.astro";
 
 interface Props {
@@ -13,9 +15,10 @@ interface Props {
 }
 
 const { title, description, ogType, structuredData, overlayNav = false } = Astro.props;
+const { lang } = i18n(Astro.url);
 ---
 <html
-  lang="en"
+  lang={lang}
   class="scroll-smooth selection:bg-accent-200 selection:text-black"
 >
   <head>
@@ -24,6 +27,7 @@ const { title, description, ogType, structuredData, overlayNav = false } = Astro
     <BaseHead {title} {description} {ogType} {structuredData} />
   </head>
   <body class="bg-[var(--color-bg-dark)] text-white flex flex-col min-h-svh">
+    <LanguageHint />
     <Navigation overlay={overlayNav} />
     <main class:list={["grow", overlayNav && "relative"]}><slot /></main>
     <Footer/>

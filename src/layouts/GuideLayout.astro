@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import { guides } from "../data/guides";
+import { i18n } from "../i18n";
 
 interface Props {
   /** The page's search title, without the site name. */
@@ -14,12 +15,14 @@ interface Props {
 }
 
 const { title, heading, description, about, published, updated = published } = Astro.props;
+const { t, zh, lang, path } = i18n(Astro.url);
 
 const siteUrl = Astro.site ?? new URL("https://opencam.app");
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   headline: title,
+  inLanguage: lang,
   description,
   image: new URL("/og-image.png", siteUrl).href,
   datePublished: published,
@@ -29,8 +32,8 @@ const structuredData = {
   publisher: { "@type": "Organization", name: "OpenCam", url: new URL("/", siteUrl).href },
   about: { "@type": "Thing", name: about },
 };
-const updatedText = new Date(updated).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
-const otherGuides = guides.filter(({ href }) => href !== Astro.url.pathname);
+const updatedText = new Date(updated).toLocaleDateString(zh ? "zh-CN" : "en-US", { dateStyle: "long", timeZone: "UTC" });
+const otherGuides = guides.filter(({ href }) => path(href) !== Astro.url.pathname);
 ---
 
 <BaseLayout title={`${title} | OpenCam`} {description} ogType="article" {structuredData}>
@@ -38,13 +41,13 @@ const otherGuides = guides.filter(({ href }) => href !== Astro.url.pathname);
     <h1 class="text-4xl font-medium tracking-tight text-white font-display md:text-5xl">{heading}</h1>
     <slot />
     <section>
-      <h2>More guides</h2>
+      <h2>{t("More guides", "更多指南")}</h2>
       <ul>
-        {otherGuides.map(({ href, name }) => <li><a href={href}>{name}</a></li>)}
+        {otherGuides.map(({ href, name, zh: chinese }) => <li><a href={path(href)}>{t(name, chinese)}</a></li>)}
       </ul>
     </section>
     <p class="border-t border-zinc-800 pt-6 text-base text-slate-400" style="margin-top: 3.5rem">
-      Written by Richard Qi, the developer of OpenCam. Updated {updatedText}.
+      {t(`Written by Richard Qi, the developer of OpenCam. Updated ${updatedText}.`, `作者：Richard Qi，OpenCam 开发者。更新于 ${updatedText}。`)}
     </p>
   </article>
 </BaseLayout>

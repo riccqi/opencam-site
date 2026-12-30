@@ -1,4 +1,6 @@
 ---
+import { i18n } from "../../i18n";
+const { t } = i18n(Astro.url);
 // Editorial coverage of OpenCam; each links to the article itself.
 const outlets = [
   { name: "MacStories", icon: "/outlets/macstories.png", href: "https://www.macstories.net/club/macstories-weekly-issue-487/app-debuts-484/" },
@@ -11,7 +13,7 @@ const outlets = [
 ];
 ---
 <div class="mb-16">
-  <p class="text-center text-sm text-slate-200">Featured in</p>
+  <p class="text-center text-sm text-slate-200">{t("Featured in", "媒体报道")}</p>
   <ul class="-mx-4 mt-4 grid grid-cols-[auto_auto] justify-center gap-x-4 gap-y-4 min-[360px]:gap-x-8 md:mx-auto md:max-w-3xl md:flex md:flex-wrap md:gap-x-10">
     {outlets.map((outlet) => (
       <li class="last:odd:col-span-2 last:odd:justify-self-center">

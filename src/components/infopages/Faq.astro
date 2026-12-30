@@ -1,5 +1,39 @@
 ---
-const faqs = [
+import { i18n } from "../../i18n";
+
+const { t, zh } = i18n(Astro.url);
+
+// Change both lists together.
+const chinese = [
+  {
+    question: "为什么要用 OpenCam 拍摄 Open Gate？",
+    answer: `<p>OpenCam 使用 iPhone 的整个传感器，录制真正的 4:3 画面，在不裁剪、不变形的情况下拍下更多场景。</p>
+      <p>在配备方形前置传感器的 iPhone 上，可以用 1:1 全传感器方形模式录制，非常适合需要同时制作竖屏和横屏内容的创作者。</p>
+      <p>使用 Apple Log 录制 Open Gate，可以保留完整的动态范围，便于精确调色；还可以实时预览 LUT，边拍边看效果。</p>
+      <p>只需拍摄一次，就有更大的空间剪辑成竖屏和横屏视频，发布到不同平台。查看<a href="/zh/guides/open-gate-iphone/">每款 iPhone 支持的 Open Gate 分辨率</a>。</p>`,
+  },
+  {
+    question: "支持哪些 iPhone 和 iOS 版本？",
+    answer: `<p>OpenCam 适用于运行 iOS 18 或更高版本的 iPhone 12 及更新机型。部分功能取决于你的 iPhone 型号或 iOS 版本。</p>`,
+  },
+  {
+    question: "OpenCam 有中文界面吗？",
+    answer: `<p>目前没有，App 界面为英文。</p>`,
+  },
+  {
+    question: "OpenCam 有提词器吗？",
+    answer: `<p>有。粘贴稿件后，它会在录制时显示在相机预览上方，无需额外设备就能看着镜头读稿。稿件可以匀速滚动，也可以在 iOS 26 及更高版本上通过设备端语音识别跟随你的声音滚动；语言下载完成后可离线使用。你可以调整文字大小、宽度和位置，稿件绝不会录进视频。查看<a href="/zh/guides/iphone-teleprompter/">如何在 iPhone 上使用提词器拍摄</a>。</p>`,
+  },
+  {
+    question: "OpenCam 和 Android 上的 Open Camera 是同一款 App 吗？",
+    answer: `<p>不是。OpenCam 是一款独立的 iPhone App，专为 Open Gate 视频打造，没有 Android 版。它也与公共网络摄像头地图 opencam.live 无关。</p>`,
+  },
+  {
+    question: "我的数据如何处理？",
+    answer: `<p>OpenCam 的相机功能在你的 iPhone 本地处理录制内容，可离线使用。</p>`,
+  },
+];
+const english = [
   {
     question: "Why record Open Gate with OpenCam?",
     answer: `<p>OpenCam records in a true 4:3 aspect ratio using your iPhone’s full sensor — capturing more of the scene without cropping or distortion.</p>
@@ -24,13 +58,14 @@ const faqs = [
     answer: `<p>OpenCam’s camera functionality processes recordings locally on your iPhone and works offline.</p>`,
   },
 ];
+const faqs = zh ? chinese : english;
 ---
 <section aria-labelledby="faq-heading" id="faq">
   <div class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 px-8 py-12">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-12">
       <div class="text-center lg:text-left">
-        <h2 id="faq-heading" class="text-3xl font-medium tracking-tight sm:text-4xl text-white">Frequently asked questions</h2>
-        <p class="mt-4 text-slate-300">Answers to commonly asked questions about OpenCam</p>
+        <h2 id="faq-heading" class="text-3xl font-medium tracking-tight sm:text-4xl text-white">{t("Frequently asked questions", "常见问题")}</h2>
+        <p class="mt-4 text-slate-300">{t("Answers to commonly asked questions about OpenCam", "关于 OpenCam 的常见疑问解答")}</p>
       </div>
       <div class="lg:col-span-2">
         {faqs.map(({ question, answer }) => (

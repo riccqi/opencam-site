@@ -62,6 +62,11 @@ export const socialProofItems: SocialProofItem[] = (() => {
   return items;
 })();
 
+/** For the Chinese page: only the reviews, with the ones written in Chinese first. */
+export const reviewItems: SocialProofItem[] = [...reviews]
+  .sort((a, b) => Number(/\p{Script=Han}/u.test(b.body)) - Number(/\p{Script=Han}/u.test(a.body)))
+  .map((quote, index) => ({ kind: "review", quote, colorIndex: index }));
+
 /** First letters of the first two words, splitting nicknames like "Lex.G" or "JustinW_AK" too. */
 export const initials = (name: string) =>
   name

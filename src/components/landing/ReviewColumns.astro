@@ -1,5 +1,10 @@
 ---
-import { initials, socialProofItems } from "../../data/socialProof";
+import { initials, socialProofItems, reviewItems } from "../../data/socialProof";
+import { i18n } from "../../i18n";
+
+const { t, zh } = i18n(Astro.url);
+// YouTube is blocked in mainland China, so the video cards would be empty there.
+const allItems = zh ? reviewItems : socialProofItems;
 
 // Same seven monogram tints the app uses, top to bottom. Colors go by position, so
 // neighboring cards never match.
@@ -15,12 +20,12 @@ const gradients = [
 
 // Dealt out one at a time, so every column gets its share of the videos. Tablets show the first
 // two columns and phones the first.
-const columns = [0, 1, 2].map((column) => socialProofItems.filter((_, index) => index % 3 === column));
+const columns = [0, 1, 2].map((column) => allItems.filter((_, index) => index % 3 === column));
 ---
 <div
   class="review-columns mx-auto grid h-120 max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-3"
   role="region"
-  aria-label="Reviews and videos about OpenCam"
+  aria-label={t("Reviews and videos about OpenCam", "OpenCam 用户评价")}
 >
   {columns.map((items, column) => (
     <div class:list={["review-viewport h-full", { "hidden sm:block": column === 1, "hidden lg:block": column === 2 }]}>
@@ -39,7 +44,7 @@ const columns = [0, 1, 2].map((column) => socialProofItems.filter((_, index) => 
                         aria-hidden="true"
                       >{initials(item.quote.author)}</span>
                       <span class="truncate">{item.quote.author}</span>
-                      <span class="sr-only">{item.quote.rating} out of 5 stars</span>
+                      <span class="sr-only">{t(`${item.quote.rating} out of 5 stars`, `${item.quote.rating} 星（满分 5 星）`)}</span>
                       <span class="ml-auto flex shrink-0 gap-0.5 text-amber-400" aria-hidden="true">
                         {[0, 1, 2, 3, 4].map((index) => (
                           <svg viewBox="0 0 20 20" class:list={["h-3 w-3", { "text-zinc-700": index >= item.quote.rating }]} fill="currentColor">
