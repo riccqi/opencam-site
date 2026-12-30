@@ -50,22 +50,26 @@ const videos: FeaturedVideo[] = [
 ];
 
 /**
- * Reviews with the videos spread through them: one in every three items, at a shifting position,
- * so that dealing them into three columns gives each column its share.
+ * For a page in the given language: reviews with the videos spread through them, one in every three
+ * items, at a shifting position, so that dealing them into three columns gives each column its share.
+ * Those in the page's own language come first.
  */
-export const socialProofItems: SocialProofItem[] = (() => {
-  const items: SocialProofItem[] = reviews.map((quote, index) => ({ kind: "review", quote, colorIndex: index }));
+export const socialProof = (language: string): SocialProofItem[] => {
+  const inChinese = (review: ReviewQuote) => language === "zh" && /\p{Script=Han}/u.test(review.body);
+  const items: SocialProofItem[] = [...reviews]
+    .sort((a, b) => Number(inChinese(b)) - Number(inChinese(a)))
+    .map((quote, index) => ({ kind: "review", quote, colorIndex: index }));
+  // YouTube is blocked in mainland China, so the video cards would be empty there.
+  if (language === "zh") return items;
+  const inGerman = (video: FeaturedVideo) => language === "de" && video.channel === "Klickwatch";
   const videoColumns = [1, 2, 0];
-  videos.forEach((video, row) => {
-    items.splice(row * 3 + videoColumns[row % 3], 0, { kind: "video", video });
-  });
+  [...videos]
+    .sort((a, b) => Number(inGerman(b)) - Number(inGerman(a)))
+    .forEach((video, row) => {
+      items.splice(row * 3 + videoColumns[row % 3], 0, { kind: "video", video });
+    });
   return items;
-})();
-
-/** For the Chinese page: only the reviews, with the ones written in Chinese first. */
-export const reviewItems: SocialProofItem[] = [...reviews]
-  .sort((a, b) => Number(/\p{Script=Han}/u.test(b.body)) - Number(/\p{Script=Han}/u.test(a.body)))
-  .map((quote, index) => ({ kind: "review", quote, colorIndex: index }));
+};
 
 /** First letters of the first two words, splitting nicknames like "Lex.G" or "JustinW_AK" too. */
 export const initials = (name: string) =>

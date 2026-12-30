@@ -1,10 +1,10 @@
 ---
-// Offers the Chinese page to browsers set to Simplified Chinese (flag set in BaseHead). Nobody is redirected.
+// Offers the page in the visitor's language when their browser is set to one of ours (flag set in BaseHead). Nobody is redirected.
 import { i18n } from "../../i18n";
-const { zh, versions } = i18n(Astro.url);
+const { english, versions } = i18n(Astro.url);
 ---
-{!zh && versions && (
-  <a href={versions.zh} data-language-hint lang="zh-Hans" class="block bg-zinc-800 px-5 py-2.5 text-center text-sm leading-5 font-medium text-white hover:bg-zinc-700">
-    查看简体中文版 <span aria-hidden="true">→</span>
+{english && versions?.filter(({ offer }) => offer).map(({ id, href, lang, offer }) => (
+  <a href={href} data-language-hint={id} lang={lang} class="block bg-zinc-800 px-5 py-2.5 text-center text-sm leading-5 font-medium text-white hover:bg-zinc-700">
+    {offer} <span aria-hidden="true">→</span>
   </a>
-)}
+))}

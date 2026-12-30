@@ -1,0 +1,111 @@
+---
+// The Japanese version of src/pages/guides/open-gate-iphone.astro. Change every language together.
+import AppStoreButton from "../../../components/AppStoreButton.astro";
+import GuideLayout from "../../../layouts/GuideLayout.astro";
+
+const models = [
+  ["iPhone 18 Pro、18 Pro Max", "HD+、4K+*、4.2K ProRes RAW", "HD+"],
+  ["iPhone 17 Pro、17 Pro Max", "HD+、4K+*、4.2K ProRes RAW", "HD+"],
+  ["iPhone 16 Pro、16 Pro Max", "HD+、4K+*", "HD+"],
+  ["iPhone 15 Pro、15 Pro Max", "HD+、4K+*", "HD+"],
+  ["その他のモデル（iPhone 12〜iPhone 17）", "HD+、4K+*", "非対応"],
+];
+
+const sizes = [
+  ["HD+ オープンゲート", "1920 × 1440", "810 × 1440", "1920 × 1080"],
+  ["4K+ オープンゲート", "4032 × 3024", "1701 × 3024", "4032 × 2268"],
+  ["4.2K ProRes RAW オープンゲート", "4224 × 3024", "1701 × 3024", "4224 × 2376"],
+  ["通常の4K（16:9）", "3840 × 2160", "1215 × 2160", "3840 × 2160"],
+];
+---
+
+<GuideLayout
+  title="iPhoneのオープンゲート動画：対応機種と解像度"
+  heading="iPhoneでオープンゲート動画を撮影する"
+  description="オープンゲートで撮影できるiPhoneと解像度は？iPhone 12からiPhone 18 Proまでの全モデルの対応状況、撮影方法、4Kとの違いを紹介します。"
+  about="iPhoneでのオープンゲート動画撮影"
+  published="2026-12-23"
+>
+  <p>iPhone 12以降のすべてのiPhoneは、OpenCamのような対応アプリを使えばオープンゲート動画を撮影できます。最高解像度は、iPhone 17 ProとiPhone 18 Proの<strong>ProRes RAW、4224 × 3024</strong>です。Appleの「カメラ」アプリには、オープンゲートの設定はありません。</p>
+
+  <section>
+    <h2>オープンゲートとは？</h2>
+    <p>オープンゲートとは、カメラセンサーの縦横すべてを使って記録することです。iPhoneの背面カメラのセンサーは4:3ですが、通常の動画は16:9なので、撮影時に上下が捨てられています。オープンゲートならその部分も残ります。一度撮影すれば、ReelsやTikTok用の縦型にも、YouTube用の横型にも切り出せます。</p>
+    <p>同じ場所から撮影した<a href="/ja/comparisons/">オープンゲートと16:9の比較</a>もご覧ください。</p>
+  </section>
+
+  <section>
+    <h2>iPhoneの機種別オープンゲート対応表</h2>
+    <p>OpenCamで背面カメラを使う場合の、4:3の選択肢です。</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">iPhone</th>
+            <th scope="col">オープンゲート</th>
+            <th scope="col">Apple Logのオープンゲート</th>
+          </tr>
+        </thead>
+        <tbody>
+          {models.map(([name, resolutions, log]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td>{resolutions}</td>
+              <td>{log}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-base">* 4K+に対応するかどうかは、iPhoneとレンズによって異なります。OpenCamでは、対応している場合にのみ表示されます。</p>
+    <p><strong>iPhone 15 Pro以降のProモデルは、Apple LogのオープンゲートをHD+で記録できます</strong>。4:3の1920 × 1440です。Logでは4K+のオープンゲートは使えません。グレーディングの余裕を残しつつ解像度も上げたい場合、iPhone 17 ProとiPhone 18 Proなら4.2K ProRes RAWで記録できます。iPhone 17 Pro以降のProモデルはApple Log 2にも対応しています。<a href="https://support.apple.com/guide/final-cut-camera/about-standard-log-and-raw-video-dev8637f6692/ios" target="_blank" rel="noopener noreferrer">Logに対応するiPhoneの一覧（英語）</a>はAppleのサイトで確認できます。</p>
+    <p>新しいiPhoneの一部は、正方形の前面センサーも搭載しています。OpenCam Proなら、その全域を1:1の動画として記録できます。</p>
+  </section>
+
+  <section>
+    <h2>オープンゲートと4Kの違い</h2>
+    <p>4K+オープンゲートのフレームは、通常の4Kより画素数が47%多くなります。違いが最も大きいのは縦型に切り出すときで、幅は1215ピクセルではなく1701ピクセルになります。</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">フォーマット</th>
+            <th scope="col">フレーム全体</th>
+            <th scope="col">9:16に切り出し</th>
+            <th scope="col">16:9に切り出し</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sizes.map(([name, ...values]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              {values.map((value) => <td class="whitespace-nowrap">{value}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>横型だけで公開し、ファイルサイズを抑えたい場合は、通常の16:9がおすすめです。複数のアスペクト比が必要な場合や、あとから構図を調整したい場合は、オープンゲートを選びましょう。</p>
+  </section>
+
+  <section>
+    <h2>iPhoneでオープンゲート動画を撮影する方法</h2>
+    <ol>
+      <li>OpenCamをインストールして開きます。</li>
+      <li>アスペクト比を<strong>4:3</strong>に設定します。</li>
+      <li>解像度を<strong>HD+</strong>または<strong>4K+</strong>に設定します。iPhone 17 ProとiPhone 18 Proでは、<strong>4.2K RAW</strong>も選べます。</li>
+      <li>被写体を中央付近に置きます。縦型と横型のどちらに切り出しても、フレームに収まります。</li>
+      <li>撮影したら、動画編集アプリで切り出します。</li>
+    </ol>
+    <p>HD+と4K+のオープンゲートは無料で使えます。Apple Log、ProRes、4.2K RAWにはOpenCam Proが必要です。4.2K RAWではズームが使えず、手ぶれ補正は「Standard」のみです。</p>
+    <AppStoreButton location="guide" class="mt-8" />
+  </section>
+
+  <section>
+    <h2>オープンゲートに対応したほかのiPhoneアプリ</h2>
+    <ul>
+      <li><strong>Final Cut Camera</strong>は、ProRes RAWのオープンゲートを4224 × 3024で記録できます。Appleによると、これには<a href="https://support.apple.com/guide/final-cut-camera/set-the-video-format-dev14d309a3f/ios" target="_blank" rel="noopener noreferrer">外部ストレージが必要（英語）</a>です。</li>
+      <li><strong>Blackmagic Camera</strong>は、<a href="https://apps.apple.com/us/app/blackmagic-camera/id6449580241" target="_blank" rel="noopener noreferrer">App Storeのリリースノート（英語）</a>によると、バージョン3.0でオープンゲートに、3.1.2でApple Logの1920 × 1440オープンゲートに対応しました。</li>
+    </ul>
+  </section>
+</GuideLayout>

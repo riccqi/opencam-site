@@ -1,0 +1,119 @@
+---
+// The German version of src/pages/guides/iphone-teleprompter.astro. Change every language together.
+import AppStoreButton from "../../../components/AppStoreButton.astro";
+import GuideLayout from "../../../layouts/GuideLayout.astro";
+
+const lengths = [
+  ["30 Sekunden", "65 Wörter"],
+  ["1 Minute", "130 Wörter"],
+  ["2 Minuten", "260 Wörter"],
+  ["3 Minuten", "390 Wörter"],
+  ["5 Minuten", "650 Wörter"],
+];
+---
+
+<GuideLayout
+  title="Teleprompter auf dem iPhone: beim Filmen ablesen"
+  heading="So filmst du mit Teleprompter auf dem iPhone"
+  description="Skript auf dem iPhone ablesen und dabei filmen: So richtest du die Teleprompter-App ein, wählst Stimme oder festes Tempo und schaust in die Kamera."
+  about="Videos mit Teleprompter auf dem iPhone aufnehmen"
+  published="2026-12-23"
+>
+  <p>Nimm eine Kamera-App mit eingebautem Teleprompter, zum Beispiel OpenCam. Dein Skript erscheint beim Filmen über der Kameravorschau und <strong>ist nie im Video zu sehen</strong>. Du brauchst weder ein zweites Gerät noch eine Teleprompter-Halterung.</p>
+
+  <section>
+    <h2>So richtest du ihn ein</h2>
+    <p>Der Teleprompter gehört zu OpenCam Pro. Die App ist auf Englisch, deshalb stehen die Bezeichnungen hier so, wie du sie auf dem Bildschirm siehst.</p>
+    <ol>
+      <li>Öffne OpenCam und wechsle zur Frontkamera. So siehst du das Skript, während du dich filmst.</li>
+      <li>Tippe oben in der Kamera auf die Reihe kleiner Symbole und wähle <strong>Teleprompter</strong>.</li>
+      <li>Schalte <strong>Enable Teleprompter</strong> (Teleprompter aktivieren) ein und füge dein Skript ein oder tippe es.</li>
+      <li>Wähle unter „Scrolling“ entweder <strong>Fixed speed</strong> (festes Tempo) oder <strong>Voice</strong> (Stimme).</li>
+      <li>Schließ die Einstellungen und starte die Aufnahme. Das Skript läuft mit der Aufnahme los.</li>
+    </ol>
+    <p>Brauchst du kurz Zeit, schalte den 3-Sekunden-Countdown ein („3-second countdown“). Die Aufnahme startet sofort, das Skript wartet drei Sekunden.</p>
+    <AppStoreButton location="teleprompter-guide" class="mt-8" />
+  </section>
+
+  <section>
+    <h2>Stimme oder festes Tempo?</h2>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">Stimme</th>
+            <th scope="col">Festes Tempo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">So bewegt es sich</th>
+            <td>Folgt den Worten, die du sprichst</td>
+            <td>Läuft mit 60 bis 240 Wörtern pro Minute</td>
+          </tr>
+          <tr>
+            <th scope="row">Ideal für</th>
+            <td>Pausen und wechselndes Tempo</td>
+            <td>Laute Umgebungen oder gleichmäßiges Lesen</td>
+          </tr>
+          <tr>
+            <th scope="row">Voraussetzung</th>
+            <td>iOS 26 oder neuer und eine unterstützte Sprache</td>
+            <td>iOS 18 oder neuer</td>
+          </tr>
+          <tr>
+            <th scope="row">Funktioniert offline</th>
+            <td>Ja, sobald die Sprache geladen ist</td>
+            <td>Ja</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Die Spracherkennung läuft auf deinem iPhone.</p>
+  </section>
+
+  <section>
+    <h2>So schaust du beim Ablesen in die Kamera</h2>
+    <ul>
+      <li><strong>Halte das Skript nah an der Linse.</strong> Das Feld liegt anfangs neben der Frontkamera. Hast du es verschoben, zieh es wieder an dieses Ende des Bildschirms.</li>
+      <li><strong>Zeig weniger Zeilen an.</strong> Möglich sind 2 bis 6. Je weniger Zeilen, desto weniger wandern deine Augen.</li>
+      <li><strong>Geh einen Schritt zurück.</strong> Je weiter du vom iPhone entfernt bist, desto weniger fallen deine Augenbewegungen auf. Mach den Text dafür größer, bis zu 30 pt.</li>
+      <li><strong>Teil dein Skript auf.</strong> Kurze Sätze sprechen sich leichter und geben dir Gelegenheit, aufzuschauen und Pausen zu machen.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Wie lang sollte das Skript sein?</h2>
+    <p>Das feste Tempo von OpenCam ist zu Beginn auf 130 Wörter pro Minute eingestellt. Damit ergibt sich:</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Länge des Videos</th>
+            <th scope="col">Länge des Skripts</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lengths.map(([time, words]) => (
+            <tr>
+              <th scope="row">{time}</th>
+              <td>{words}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>OpenCam zeigt die Anzahl der Wörter unter deinem Skript an. Lies es einmal laut vor und pass das Tempo an, bis es sich natürlich anfühlt.</p>
+  </section>
+
+  <section>
+    <h2>Wenn du die Stelle verlierst</h2>
+    <p>Tippe auf eine beliebige Zeile, um dort weiterzumachen, oder zieh das Skript selbst an die richtige Stelle. Im Feld gibt es auch Tasten für Pause und Neustart. Das alles geht während der Aufnahme. Bearbeiten kannst du das Skript erst, wenn du sie beendet hast.</p>
+  </section>
+
+  <section>
+    <h2>Einmal filmen, für Hoch- und Querformat</h2>
+    <p>Der Teleprompter funktioniert auch mit Open Gate, das ein höheres 4:3-Bild aufnimmt. Du liest dein Skript einmal und schneidest dieselbe Aufnahme danach für TikTok und YouTube zu. Mehr dazu: <a href="/de/guides/open-gate-iphone/">Open-Gate-Videos mit dem iPhone</a>.</p>
+  </section>
+</GuideLayout>

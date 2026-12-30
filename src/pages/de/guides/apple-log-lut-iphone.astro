@@ -1,0 +1,93 @@
+---
+// The German version of src/pages/guides/apple-log-lut-iphone.astro. Change every language together.
+import AppStoreButton from "../../../components/AppStoreButton.astro";
+import GuideLayout from "../../../layouts/GuideLayout.astro";
+---
+
+<GuideLayout
+  title="LUTs mit Apple Log auf dem iPhone nutzen"
+  heading="So nutzt du LUTs mit Apple Log auf dem iPhone"
+  description="So siehst du LUTs live, während du mit dem iPhone in Apple Log filmst, und findest die richtige LUT für Apple Log und Apple Log 2, etwa nach Rec.709."
+  about="LUTs mit Apple-Log-Videos auf dem iPhone"
+  published="2026-12-23"
+>
+  <p>Importiere eine <strong>.cube</strong>-Datei in eine Kamera-App, die LUTs unterstützt, zum Beispiel OpenCam, und wähle sie aus, während du in Apple Log filmst. Du siehst die fertigen Farben auf dem Bildschirm, die Aufnahme bleibt aber in Log und lässt sich später noch graden. Für Apple Log brauchst du ein iPhone 15 Pro oder ein späteres Pro-Modell.</p>
+
+  <section>
+    <h2>Warum Apple Log flau aussieht</h2>
+    <p>Log bringt mehr Details aus hellen und dunklen Bereichen in der Datei unter. Dafür wirkt das Bild grau und ausgewaschen, bis du es gradest. Laut Apple ist das Format <a href="https://support.apple.com/guide/final-cut-camera/about-standard-log-and-raw-video-dev8637f6692/ios" target="_blank" rel="noopener noreferrer">für das Color Grading gedacht (Englisch)</a>.</p>
+    <p>Eine LUT (Look-up-Tabelle) ist eine kleine Datei, die jede Farbe in eine andere umwandelt. Eine LUT von Apple Log nach Rec.709 macht aus dem flauen Bild ein normales. Kreative LUTs geben ihm zusätzlich einen Stil.</p>
+  </section>
+
+  <section>
+    <h2>So siehst du eine LUT beim Filmen</h2>
+    <p>Apple Log und LUTs gehören zu OpenCam Pro. Die App ist auf Englisch, deshalb stehen die Bezeichnungen hier so, wie du sie auf dem Bildschirm siehst.</p>
+    <ol>
+      <li>Sichere deine .cube-Datei in der App „Dateien“ auf deinem iPhone.</li>
+      <li>Öffne in OpenCam das Formatmenü oben in der Kamera. Wähle unter „Color Space“ (Farbraum) <strong>Apple Log</strong> oder <strong>Apple Log 2</strong>.</li>
+      <li>Tippe auf die Ebenen-Taste, um die LUT-Leiste einzublenden, dann auf <strong>+</strong>, und wähle deine Datei. Du kannst mehrere auf einmal hinzufügen.</li>
+      <li>Tippe auf eine LUT, um sie live zu sehen. Tippe noch einmal, um sie auszuschalten.</li>
+      <li>Starte die Aufnahme. Bis du sie beendest, kannst du die LUT nicht wechseln.</li>
+    </ol>
+    <AppStoreButton location="lut-guide" class="mt-8" />
+  </section>
+
+  <section>
+    <h2>Solltest du die LUT fest ins Video übernehmen?</h2>
+    <p>Normalerweise zeigt OpenCam die LUT nur auf dem Bildschirm. Soll sie in der Datei landen, schalte in den Einstellungen <strong>Bake Selected LUT into Video</strong> (ausgewählte LUT ins Video einrechnen) ein.</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">Nur Vorschau</th>
+            <th scope="col">Fest im Video</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Das wird gesichert</th>
+            <td>Flaues Apple Log</td>
+            <td>Fertiges Bild in Rec.709</td>
+          </tr>
+          <tr>
+            <th scope="row">Lässt sich der Look später ändern?</th>
+            <td>Ja</td>
+            <td>Nur ein wenig, und die LUT lässt sich nicht entfernen</td>
+          </tr>
+          <tr>
+            <th scope="row">Ideal für</th>
+            <td>Alles, was du beim Schnitt noch gradest</td>
+            <td>Videos, die du direkt vom iPhone postest</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Wenn du unsicher bist, lass die Option aus. Dieselbe LUT kannst du beim Schnitt jederzeit hinzufügen. Der „Film look“ von OpenCam funktioniert anders: Er wird immer im Video gesichert, zusammen mit der ausgewählten LUT.</p>
+  </section>
+
+  <section>
+    <h2>Welche LUT solltest du nehmen?</h2>
+    <ul>
+      <li><strong>Apple Log</strong> braucht eine LUT, die für Apple Log gemacht ist.</li>
+      <li><strong>Apple Log 2</strong> gibt es ab dem iPhone 17 Pro und zeichnet einen größeren Farbraum auf. Nimm eine LUT für Apple Log 2, sonst stimmen die Farben nicht.</li>
+      <li><strong>4.2K ProRes RAW</strong> nutzt in OpenCam für die Vorschau LUTs für Apple Log. In eine RAW-Datei wird die LUT nie eingerechnet.</li>
+      <li><strong>LUTs für andere Kameras</strong>, etwa Sony S-Log3, sehen mit Apple Log nicht richtig aus.</li>
+    </ul>
+    <p>Achte auf „Apple Log to Rec.709“ im Namen oder in der Beschreibung der LUT und darauf, dass es eine .cube-Datei ist.</p>
+  </section>
+
+  <section>
+    <h2>Wenn die Farben nicht stimmen</h2>
+    <ul>
+      <li><strong>Zu viel Kontrast und Farbe:</strong> Die LUT wird vielleicht doppelt angewendet. Das passiert, wenn du sie fest ins Video übernimmst und beim Schnitt noch einmal hinzufügst oder wenn deine Schnitt-App Apple Log schon selbst umwandelt.</li>
+      <li><strong>Nach dem Import noch flau:</strong> Das ist normal, wenn die LUT nur eine Vorschau war. Füge sie in deiner Schnitt-App hinzu.</li>
+      <li><strong>Harte Kontraste oder zugelaufene Schatten beim Filmen:</strong> Prüfe, ob du wirklich in Log aufnimmst. Eine Log-LUT auf normalem Video verstärkt den Kontrast, der dort schon vorhanden ist.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Welche iPhones nehmen Apple Log auf?</h2>
+    <p>Das iPhone 15 Pro und spätere Pro-Modelle. In OpenCam nehmen sie Open Gate in Log mit HD+ auf (1920 × 1440). 4K+ Open Gate gibt es in Log nicht. Hier findest du die <a href="/de/guides/open-gate-iphone/">Open-Gate-Optionen aller iPhones</a>.</p>
+  </section>
+</GuideLayout>

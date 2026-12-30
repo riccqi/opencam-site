@@ -1,0 +1,119 @@
+---
+// The Japanese version of src/pages/guides/iphone-teleprompter.astro. Change every language together.
+import AppStoreButton from "../../../components/AppStoreButton.astro";
+import GuideLayout from "../../../layouts/GuideLayout.astro";
+
+const lengths = [
+  ["30秒", "65語"],
+  ["1分", "130語"],
+  ["2分", "260語"],
+  ["3分", "390語"],
+  ["5分", "650語"],
+];
+---
+
+<GuideLayout
+  title="iPhoneでプロンプターアプリを使って撮影する方法"
+  heading="iPhoneでプロンプターを使って撮影する方法"
+  description="iPhoneで自分を撮影しながら、同じ画面で原稿を読めます。テレプロンプターの設定方法、音声と一定速度の選び方、目線をレンズに近づけるコツを紹介します。"
+  about="iPhoneでテレプロンプターを使った動画撮影"
+  published="2026-12-23"
+>
+  <p>OpenCamのような、プロンプターを内蔵したカメラアプリを使います。撮影中、原稿はカメラのプレビュー上に表示され、<strong>動画に写ることはありません</strong>。もう1台のデバイスも、専用の機材も必要ありません。</p>
+
+  <section>
+    <h2>設定方法</h2>
+    <p>プロンプターはOpenCam Proの機能です。アプリの表示は英語なので、以下では画面上の名称を英語のまま記載しています。</p>
+    <ol>
+      <li>OpenCamを開き、前面カメラに切り替えます。自分を撮りながら原稿を確認できます。</li>
+      <li>カメラ画面の上部に並ぶ小さなアイコンをタップし、<strong>Teleprompter</strong>（プロンプター）を選びます。</li>
+      <li><strong>Enable Teleprompter</strong>（プロンプターを有効にする）をオンにして、原稿を貼り付けるか入力します。</li>
+      <li>Scrolling（スクロール）で、<strong>Fixed speed</strong>（一定速度）または<strong>Voice</strong>（音声）を選びます。</li>
+      <li>設定を閉じて録画ボタンを押します。録画と同時に原稿が動き始めます。</li>
+    </ol>
+    <p>準備の時間が必要なときは、3秒のカウントダウン（3-second countdown）をオンにします。録画はすぐに始まり、原稿は3秒待ってから動き出します。</p>
+    <AppStoreButton location="teleprompter-guide" class="mt-8" />
+  </section>
+
+  <section>
+    <h2>音声と一定速度、どちらを選ぶ？</h2>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">音声</th>
+            <th scope="col">一定速度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">動き方</th>
+            <td>話した言葉に合わせて進む</td>
+            <td>1分あたり60〜240語でスクロール</td>
+          </tr>
+          <tr>
+            <th scope="row">向いている場面</th>
+            <td>間を取ったり、速さを変えたりするとき</td>
+            <td>騒がしい場所や、一定のペースで読むとき</td>
+          </tr>
+          <tr>
+            <th scope="row">必要なもの</th>
+            <td>iOS 26以降と、対応している言語</td>
+            <td>iOS 18以降</td>
+          </tr>
+          <tr>
+            <th scope="row">オフラインでの使用</th>
+            <td>言語をダウンロードしておけば可能</td>
+            <td>可能</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>音声認識はiPhone上で行われます。</p>
+  </section>
+
+  <section>
+    <h2>カメラ目線で読むコツ</h2>
+    <ul>
+      <li><strong>原稿をレンズの近くに置く。</strong>パネルは最初、前面カメラの近くに表示されます。動かした場合は、画面のカメラ側にドラッグして戻しましょう。</li>
+      <li><strong>表示する行数を減らす。</strong>2〜6行の間で選べます。行数が少ないほど、目の動きも小さくなります。</li>
+      <li><strong>少し離れる。</strong>iPhoneから離れるほど、目の動きは目立たなくなります。そのぶん文字を大きくしましょう。最大30 ptです。</li>
+      <li><strong>原稿を短く区切る。</strong>短い文は話しやすく、目線を上げたり間を取ったりするきっかけにもなります。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>原稿の長さの目安</h2>
+    <p>OpenCamの一定速度は、初期設定で1分あたり130語です。この速さの場合：</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">動画の長さ</th>
+            <th scope="col">原稿の長さ</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lengths.map(([time, words]) => (
+            <tr>
+              <th scope="row">{time}</th>
+              <td>{words}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>OpenCamでは、原稿の下に語数が表示されます。日本語も文字数ではなく単語の数で数えるので、文字数は語数より多くなります。一度声に出して読み、自然に感じる速さに調整してください。</p>
+  </section>
+
+  <section>
+    <h2>読んでいる場所を見失ったら</h2>
+    <p>好きな行をタップすると、そこから再開できます。原稿をドラッグして動かすこともできます。パネルには一時停止と最初から再生するボタンもあります。どれも録画中に使えますが、原稿の編集は録画を停止するまでできません。</p>
+  </section>
+
+  <section>
+    <h2>一度の撮影で縦型と横型の両方に</h2>
+    <p>プロンプターは、縦に広い4:3で記録するオープンゲートでも使えます。原稿を一度読むだけで、同じテイクをTikTok用にもYouTube用にも切り出せます。詳しくは<a href="/ja/guides/open-gate-iphone/">iPhoneでオープンゲート動画を撮影する</a>をご覧ください。</p>
+  </section>
+</GuideLayout>

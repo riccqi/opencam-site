@@ -9,8 +9,8 @@ const updatesEnabled = import.meta.env.PUBLIC_UPDATES_ENABLED === 'true';
 <section id="updates" aria-labelledby="updates-heading" class="py-8">
   <div class="mx-auto max-w-xl px-6">
     <Image src={appIcon} format="webp" densities={[1, 2]} alt="" width="48" height="48" class="icon-md mb-5" />
-    <h2 id="updates-heading" class="text-3xl font-medium tracking-tight sm:text-4xl">{t("Get OpenCam updates", "获取 OpenCam 更新")}</h2>
-    <p class="mt-3 text-lg text-slate-300">{t("News, features, announcements, and releases from OpenCam. Unsubscribe anytime.", "接收 OpenCam 的新闻、新功能和版本发布信息。邮件为英文，可随时退订。")}</p>
+    <h2 id="updates-heading" class="text-3xl font-medium tracking-tight sm:text-4xl">{t("Get OpenCam updates")}</h2>
+    <p class="mt-3 text-lg text-slate-300">{t("News, features, announcements, and releases from OpenCam. Unsubscribe anytime.")}</p>
     <UpdatesForm enabled={updatesEnabled} />
   </div>
 </section>

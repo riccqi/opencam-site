@@ -1,0 +1,111 @@
+---
+// The German version of src/pages/guides/open-gate-iphone.astro. Change every language together.
+import AppStoreButton from "../../../components/AppStoreButton.astro";
+import GuideLayout from "../../../layouts/GuideLayout.astro";
+
+const models = [
+  ["iPhone 18 Pro und 18 Pro Max", "HD+, 4K+*, 4.2K ProRes RAW", "HD+"],
+  ["iPhone 17 Pro und 17 Pro Max", "HD+, 4K+*, 4.2K ProRes RAW", "HD+"],
+  ["iPhone 16 Pro und 16 Pro Max", "HD+, 4K+*", "HD+"],
+  ["iPhone 15 Pro und 15 Pro Max", "HD+, 4K+*", "HD+"],
+  ["Andere Modelle, iPhone 12 bis iPhone 17", "HD+, 4K+*", "Nein"],
+];
+
+const sizes = [
+  ["HD+ Open Gate", "1920 × 1440", "810 × 1440", "1920 × 1080"],
+  ["4K+ Open Gate", "4032 × 3024", "1701 × 3024", "4032 × 2268"],
+  ["4.2K ProRes RAW Open Gate", "4224 × 3024", "1701 × 3024", "4224 × 2376"],
+  ["Normales 4K (16:9)", "3840 × 2160", "1215 × 2160", "3840 × 2160"],
+];
+---
+
+<GuideLayout
+  title="Open-Gate-Videos mit dem iPhone: Modelle und Auflösungen"
+  heading="Open-Gate-Videos mit dem iPhone"
+  description="Welche iPhones filmen in Open Gate und mit welcher Auflösung? Alle Modelle vom iPhone 12 bis zum iPhone 18 Pro, die Anleitung und der Vergleich mit 4K."
+  about="Open-Gate-Videoaufnahmen mit dem iPhone"
+  published="2026-12-23"
+>
+  <p>Jedes iPhone ab dem iPhone 12 kann Open-Gate-Videos aufnehmen, wenn die App es unterstützt, zum Beispiel OpenCam. Die höchste Auflösung ist <strong>4224 × 3024 in ProRes RAW</strong> auf dem iPhone 17 Pro und iPhone 18 Pro. Die Kamera-App von Apple hat keine Einstellung für Open Gate.</p>
+
+  <section>
+    <h2>Was ist Open Gate?</h2>
+    <p>Open Gate bedeutet, dass die volle Höhe und Breite des Kamerasensors aufgenommen wird. Die hinteren Sensoren des iPhone haben das Format 4:3, normale Videos aber 16:9. Oben und unten geht beim Filmen also ein Teil des Bildes verloren. Mit Open Gate bleibt er erhalten. Du filmst einmal und schneidest danach fürs Hochformat zu, etwa für Reels und TikTok, oder fürs Querformat, etwa für YouTube.</p>
+    <p>Hier siehst du <a href="/de/comparisons/">Open Gate und 16:9 im direkten Vergleich</a>, vom selben Standort gefilmt.</p>
+  </section>
+
+  <section>
+    <h2>Open Gate nach iPhone-Modell</h2>
+    <p>Das sind die 4:3-Optionen in OpenCam mit den hinteren Kameras.</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">iPhone</th>
+            <th scope="col">Open Gate</th>
+            <th scope="col">Open Gate in Apple Log</th>
+          </tr>
+        </thead>
+        <tbody>
+          {models.map(([name, resolutions, log]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td>{resolutions}</td>
+              <td>{log}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-base">* 4K+ hängt vom iPhone und vom Objektiv ab. OpenCam zeigt es nur an, wenn es unterstützt wird.</p>
+    <p><strong>Das iPhone 15 Pro und spätere Pro-Modelle nehmen Open Gate in Apple Log mit HD+ auf</strong>, also mit 1920 × 1440 in 4:3. 4K+ Open Gate gibt es in Log nicht. Wenn du mehr Auflösung und trotzdem Spielraum fürs Grading brauchst, nehmen das iPhone 17 Pro und das iPhone 18 Pro in 4.2K ProRes RAW auf. Ab dem iPhone 17 Pro beherrschen die Pro-Modelle außerdem Apple Log 2. Apple listet auf, <a href="https://support.apple.com/guide/final-cut-camera/about-standard-log-and-raw-video-dev8637f6692/ios" target="_blank" rel="noopener noreferrer">welche iPhones Log unterstützen (Englisch)</a>.</p>
+    <p>Einige neuere iPhones haben auch vorn einen quadratischen Sensor. OpenCam Pro kann ihn komplett als 1:1-Video aufnehmen.</p>
+  </section>
+
+  <section>
+    <h2>Open Gate und 4K im Vergleich</h2>
+    <p>Ein 4K+ Open-Gate-Bild hat 47&nbsp;% mehr Pixel als normales 4K. Am meisten macht das beim Zuschneiden aufs Hochformat aus: Der Clip ist dann 1701 statt 1215 Pixel breit.</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Format</th>
+            <th scope="col">Volles Bild</th>
+            <th scope="col">Zuschnitt auf 9:16</th>
+            <th scope="col">Zuschnitt auf 16:9</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sizes.map(([name, ...values]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              {values.map((value) => <td class="whitespace-nowrap">{value}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>Nimm normales 16:9, wenn du nur im Querformat veröffentlichst und kleinere Dateien möchtest. Nimm Open Gate, wenn du mehrere Formate brauchst oder den Ausschnitt später noch anpassen willst.</p>
+  </section>
+
+  <section>
+    <h2>So nimmst du Open Gate mit dem iPhone auf</h2>
+    <ol>
+      <li>Installiere OpenCam und öffne die App.</li>
+      <li>Stelle das Seitenverhältnis auf <strong>4:3</strong>.</li>
+      <li>Stelle die Auflösung auf <strong>HD+</strong> oder <strong>4K+</strong>. Auf dem iPhone 17 Pro und iPhone 18 Pro kannst du auch <strong>4.2K RAW</strong> wählen.</li>
+      <li>Halte dein Motiv nah an der Bildmitte, damit es im Hoch- und im Querformat im Bild bleibt.</li>
+      <li>Nimm auf und schneide das Video danach in deiner Schnitt-App zu.</li>
+    </ol>
+    <p>Open Gate in HD+ und 4K+ ist kostenlos. Für Apple Log, ProRes und 4.2K RAW brauchst du OpenCam Pro. In 4.2K RAW kannst du nicht zoomen, und die Stabilisierung ist auf „Standard“ beschränkt.</p>
+    <AppStoreButton location="guide" class="mt-8" />
+  </section>
+
+  <section>
+    <h2>Weitere Open-Gate-Apps für das iPhone</h2>
+    <ul>
+      <li><strong>Final Cut Camera</strong> nimmt Open Gate mit 4224 × 3024 in ProRes RAW auf. Laut Apple brauchst du dafür <a href="https://support.apple.com/guide/final-cut-camera/set-the-video-format-dev14d309a3f/ios" target="_blank" rel="noopener noreferrer">einen externen Speicher (Englisch)</a>.</li>
+      <li><strong>Blackmagic Camera</strong> unterstützt Open Gate seit Version 3.0 und 1920 × 1440 Open Gate mit Apple Log seit 3.1.2, so die <a href="https://apps.apple.com/us/app/blackmagic-camera/id6449580241" target="_blank" rel="noopener noreferrer">Versionshinweise im App Store (Englisch)</a>.</li>
+    </ul>
+  </section>
+</GuideLayout>

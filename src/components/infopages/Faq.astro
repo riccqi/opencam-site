@@ -1,9 +1,9 @@
 ---
 import { i18n } from "../../i18n";
 
-const { t, zh } = i18n(Astro.url);
+const { t, id } = i18n(Astro.url);
 
-// Change both lists together.
+// Change all four lists together.
 const chinese = [
   {
     question: "为什么要用 OpenCam 拍摄 Open Gate？",
@@ -58,14 +58,72 @@ const english = [
     answer: `<p>OpenCam’s camera functionality processes recordings locally on your iPhone and works offline.</p>`,
   },
 ];
-const faqs = zh ? chinese : english;
+const japanese = [
+  {
+    question: "OpenCamでオープンゲート撮影をするメリットは？",
+    answer: `<p>OpenCamはiPhoneのセンサー全体を使い、本来の4:3で記録します。クロップや歪みなしで、シーンをより広く残せます。</p>
+      <p>正方形の前面センサーを搭載したiPhoneでは、センサー全体を使った1:1のスクエアモードで撮影できます。縦と横の両方を作るクリエイターにぴったりです。</p>
+      <p>Apple Logのオープンゲートなら、ダイナミックレンジをそのまま残して緻密にカラーグレーディングできます。LUTのリアルタイムプレビューで、撮影中に仕上がりも確認できます。</p>
+      <p>一度撮影するだけで、YouTube、TikTok、Instagramなど、縦型と横型の両方に編集する余裕が生まれます。<a href="/ja/guides/open-gate-iphone/">iPhoneごとのオープンゲート解像度</a>もご覧ください。</p>`,
+  },
+  {
+    question: "対応しているiPhoneとiOSのバージョンは？",
+    answer: `<p>iOS 18以降を搭載したiPhone 12以降に対応しています。一部の機能は、iPhoneの機種やiOSのバージョンによって異なります。</p>`,
+  },
+  {
+    question: "日本語に対応していますか？",
+    answer: `<p>アプリの表示は現在英語のみです。</p>`,
+  },
+  {
+    question: "OpenCamにプロンプターはありますか？",
+    answer: `<p>はい。原稿を貼り付けると、録画中にカメラのプレビュー上に表示されるので、追加の機材なしでカメラを見ながら読めます。一定の速度でスクロールするほか、iOS 26以降ではデバイス上の音声認識で声に合わせてスクロールします。言語をダウンロードしておけばオフラインでも使えます。文字の大きさ、幅、位置は変更でき、原稿が動画に写ることはありません。<a href="/ja/guides/iphone-teleprompter/">iPhoneでプロンプターを使って撮影する方法</a>もご覧ください。</p>`,
+  },
+  {
+    question: "Androidの「Open Camera」と同じアプリですか？",
+    answer: `<p>いいえ。OpenCamはオープンゲート動画のために作られたiPhone専用の別のアプリで、Android版はありません。公開ウェブカメラの地図サイト、opencam.liveとも関係ありません。</p>`,
+  },
+  {
+    question: "データはどのように扱われますか？",
+    answer: `<p>OpenCamのカメラ機能は、撮影した内容をiPhone上で処理し、オフラインで動作します。</p>`,
+  },
+];
+const german = [
+  {
+    question: "Warum sollte ich mit OpenCam in Open Gate filmen?",
+    answer: `<p>OpenCam nutzt den ganzen Sensor deines iPhone und nimmt in echtem 4:3 auf. So hältst du mehr von der Szene fest, ohne Beschnitt und ohne Verzerrung.</p>
+      <p>Auf iPhones mit quadratischem Selfie-Sensor filmst du in 1:1 mit der vollen Sensorfläche. Das ist ideal, wenn du Inhalte im Hoch- und Querformat produzierst.</p>
+      <p>Mit Apple Log und Open Gate bleibt der gesamte Dynamikumfang für ein präzises Color Grading erhalten. Dank LUT-Vorschau in Echtzeit siehst du deinen Look schon beim Filmen.</p>
+      <p>Du filmst nur einmal und hast genug Spielraum für Hoch- und Querformat, etwa für YouTube, TikTok und Instagram. Hier findest du die <a href="/de/guides/open-gate-iphone/">Open-Gate-Auflösungen aller iPhones</a>.</p>`,
+  },
+  {
+    question: "Welche iPhones und iOS-Versionen werden unterstützt?",
+    answer: `<p>OpenCam läuft auf dem iPhone 12 und neuer ab iOS 18. Einige Funktionen hängen vom iPhone-Modell oder der iOS-Version ab.</p>`,
+  },
+  {
+    question: "Gibt es OpenCam auf Deutsch?",
+    answer: `<p>Noch nicht. Die App selbst ist auf Englisch.</p>`,
+  },
+  {
+    question: "Hat OpenCam einen Teleprompter?",
+    answer: `<p>Ja. Füge dein Skript ein, und es erscheint beim Filmen über der Kameravorschau. So liest du ab und schaust dabei in die Kamera, ganz ohne Zubehör. Der Text läuft gleichmäßig oder folgt ab iOS 26 deiner Stimme. Die Spracherkennung läuft auf dem iPhone und funktioniert offline, sobald deine Sprache geladen ist. Schriftgröße, Breite und Position kannst du anpassen, und das Skript ist nie im Video zu sehen. Mehr dazu: <a href="/de/guides/iphone-teleprompter/">So filmst du mit Teleprompter auf dem iPhone</a>.</p>`,
+  },
+  {
+    question: "Ist OpenCam dasselbe wie Open Camera für Android?",
+    answer: `<p>Nein. OpenCam ist eine eigenständige iPhone-App für Open-Gate-Videos und für Android nicht erhältlich. Auch mit opencam.live, der Karte öffentlicher Webcams, hat OpenCam nichts zu tun.</p>`,
+  },
+  {
+    question: "Was passiert mit meinen Daten?",
+    answer: `<p>Die Kamerafunktionen von OpenCam verarbeiten deine Aufnahmen direkt auf dem iPhone und funktionieren offline.</p>`,
+  },
+];
+const faqs = { zh: chinese, ja: japanese, de: german }[id] ?? english;
 ---
 <section aria-labelledby="faq-heading" id="faq">
   <div class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 px-8 py-12">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-12">
       <div class="text-center lg:text-left">
-        <h2 id="faq-heading" class="text-3xl font-medium tracking-tight sm:text-4xl text-white">{t("Frequently asked questions", "常见问题")}</h2>
-        <p class="mt-4 text-slate-300">{t("Answers to commonly asked questions about OpenCam", "关于 OpenCam 的常见疑问解答")}</p>
+        <h2 id="faq-heading" class="text-3xl font-medium tracking-tight sm:text-4xl text-white">{t("Frequently asked questions")}</h2>
+        <p class="mt-4 text-slate-300">{t("Answers to commonly asked questions about OpenCam")}</p>
       </div>
       <div class="lg:col-span-2">
         {faqs.map(({ question, answer }) => (

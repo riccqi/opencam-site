@@ -4,7 +4,7 @@ import logo from "../../../public/opencam-full.png";
 import { guides } from "../../data/guides";
 import { i18n } from "../../i18n";
 
-const { t, zh, path, versions } = i18n(Astro.url);
+const { t, id, path, versions } = i18n(Astro.url);
 ---
 <footer>
   <div
@@ -13,12 +13,12 @@ const { t, zh, path, versions } = i18n(Astro.url);
       <a
         href={path("/")}
         class="xl:col-span-1 text-white flex flex-col items-start gap-2">
-        <Image src={logo} alt={t("OpenCam home", "OpenCam 首页")} width={168} densities={[1, 2]} format="webp" class="h-10 w-auto" />
+        <Image src={logo} alt={t("OpenCam home")} width={168} densities={[1, 2]} format="webp" class="h-10 w-auto" />
       </a>
       <div
         class="md:grid md:grid-cols-2 xl:grid-cols-4 md:gap-8 text-sm text-slate-300 lg:col-span-3">
         <div>
-          <p class="text-lg text-white font-medium tracking-tight font-display">{t("All pages", "所有页面")}</p>
+          <p class="text-lg text-white font-medium tracking-tight font-display">{t("All pages")}</p>
           <ul
             role="list"
             class="mt-4 space-y-1">
@@ -26,44 +26,44 @@ const { t, zh, path, versions } = i18n(Astro.url);
               <a
                 href={path("/")}
                 class="hover:text-white">
-                {t("Home", "首页")}
+                {t("Home")}
               </a>
             </li>
             <li>
               <a
                 href={path("/comparisons/")}
                 class="hover:text-white">
-                {t("Comparisons", "画面对比")}
+                {t("Comparisons")}
               </a>
             </li>
-            <li><a href="/press/" class="hover:text-white">{t("Press & Media Kit", "媒体资料（英文）")}</a></li>
-            <li><a href={path("/updates/")} class="hover:text-white">{t("Email updates", "邮件更新")}</a></li>
+            <li><a href="/press/" class="hover:text-white">{t("Press & Media Kit")}</a></li>
+            <li><a href={path("/updates/")} class="hover:text-white">{t("Email updates")}</a></li>
             <li>
               <a
                 href="/terms/"
                 class="hover:text-white">
-                {t("Terms", "服务条款（英文）")}
+                {t("Terms")}
               </a>
             </li>
             <li>
               <a
                 href="/privacy/"
                 class="hover:text-white">
-                {t("Privacy", "隐私政策（英文）")}
+                {t("Privacy")}
               </a>
             </li>
           </ul>
         </div>
         <div class="mt-12 md:mt-0">
-          <p class="text-lg text-white font-medium tracking-tight font-display">{t("Guides", "使用指南")}</p>
+          <p class="text-lg text-white font-medium tracking-tight font-display">{t("Guides")}</p>
           <ul
             role="list"
             class="mt-4 space-y-1">
-            {guides.map(({ href, name, zh: chinese }) => <li><a href={path(href)} class="hover:text-white">{t(name, chinese)}</a></li>)}
+            {guides.map(({ href, name }) => <li><a href={path(href)} class="hover:text-white">{t(name)}</a></li>)}
           </ul>
         </div>
         <div class="mt-12 md:mt-0">
-          <p class="text-lg text-white font-medium tracking-tight font-display">{t("Contact", "联系我们")}</p>
+          <p class="text-lg text-white font-medium tracking-tight font-display">{t("Contact")}</p>
           <ul
             role="list"
             class="mt-4 space-y-1">
@@ -74,7 +74,7 @@ const { t, zh, path, versions } = i18n(Astro.url);
                 <svg class="w-4 h-4" viewBox="0 0 117.822 84.2285" fill="currentColor">
                   <path d="M58.8867 47.5586C60.498 47.5586 62.0605 46.9238 63.5742 45.5566L112.354 2.58789C109.717 0.830078 106.689 0.0488281 102.49 0.0488281L15.332 0.0488281C11.1328 0.0488281 8.10547 0.830078 5.41992 2.58789L54.1992 45.5566C55.7617 46.9238 57.3242 47.5586 58.8867 47.5586ZM1.26953 76.3184L37.4023 40.2344L1.17188 8.30078C0.634766 9.32617 0 11.8164 0 15.1855L0 69.0918C0 72.2168 0.488281 74.4629 1.26953 76.3184ZM13.8672 84.2285L103.955 84.2285C107.52 84.2285 110.303 83.3496 112.158 82.0801L75 44.9219L67.8711 51.2695C65.0391 53.7598 61.9629 55.0293 58.8867 55.0293C55.8594 55.0293 52.7832 53.7598 49.9512 51.2695L42.8223 44.9219L5.66406 82.0801C7.51953 83.3496 10.2539 84.2285 13.8672 84.2285ZM116.553 76.3184C117.285 74.4629 117.822 72.2168 117.822 69.0918L117.822 15.1855C117.822 11.8164 117.188 9.32617 116.65 8.30078L80.4199 40.2344Z"/>
                 </svg>
-                {t("Email", "邮箱")}
+                {t("Email")}
               </a>
             </li>
           </ul>
@@ -87,12 +87,16 @@ const { t, zh, path, versions } = i18n(Astro.url);
   <div
     class="mx-auto w-full lg:px-24 max-w-7xl md:px-12 items-center px-8 py-6">
     <div class="border-t pt-6 border-gray-700">
-      <div class="flex justify-between items-center">
+      <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
         <p class="text-sm text-gray-400">
-          © 2026 OpenCam. {t("All rights reserved.", "保留所有权利。")}
+          © 2026 OpenCam. {t("All rights reserved.")}
         </p>
         {versions && (
-          <a href={zh ? versions.en : versions.zh} lang={zh ? "en" : "zh-Hans"} class="text-sm text-gray-400 hover:text-white">{zh ? "English" : "简体中文"}</a>
+          <ul role="list" class="flex flex-wrap gap-x-5 gap-y-1">
+            {versions.filter((version) => version.id !== id).map((version) => (
+              <li><a href={version.href} lang={version.lang} hreflang={version.lang} class="text-sm text-gray-400 hover:text-white">{version.name}</a></li>
+            ))}
+          </ul>
         )}
       </div>
     </div>

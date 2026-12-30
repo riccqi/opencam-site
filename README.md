@@ -39,8 +39,9 @@ The development server prints its local URL when it starts.
 src/
   components/   Reusable page sections and site-wide UI
   layouts/      Shared HTML layout and metadata
-  pages/        Public routes; zh/ holds the Chinese addresses
-  i18n.ts       Which pages are translated, and how text is chosen
+  pages/        Public routes; zh/, ja/ and de/ hold the other languages
+  i18n.ts       The languages, and which pages are translated
+  locales/      Translations, one file per language
   styles/       Tailwind theme and global styles
 public/         Images, icons, videos, and Cloudflare response headers
 cloudflare/     Small Workers for video, the Google check and www
@@ -67,11 +68,15 @@ served the site without problems.
 
 `updates-api.opencam.app` is separate and isn't deployed from here.
 
-## Chinese version
+## Languages
 
-Pages listed in `src/i18n.ts` also exist under `/zh/`. Short texts hold both
-languages side by side, so change them together. Guides have a Chinese copy in
-`src/pages/zh/guides`. Press, Privacy and Terms are only in English.
+Pages listed in `src/i18n.ts` also exist in Simplified Chinese (`/zh/`), Japanese
+(`/ja/`) and German (`/de/`). Components hold the English text, and
+`src/locales` has one file per language with each translation under its English
+text. The build stops at a text without a translation, and
+`node scripts/validate-locales.mjs` finds missing and unused ones. The FAQ has a
+list per language in its component, and guides have a copy per language in
+`src/pages/<language>/guides`. Press, Privacy and Terms are only in English.
 
 Before changing the Privacy Policy or Terms and Conditions, review the legal
 text and update its displayed revision date only when the policy itself changes.

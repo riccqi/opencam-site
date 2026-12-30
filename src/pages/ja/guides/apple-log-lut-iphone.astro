@@ -1,0 +1,93 @@
+---
+// The Japanese version of src/pages/guides/apple-log-lut-iphone.astro. Change every language together.
+import AppStoreButton from "../../../components/AppStoreButton.astro";
+import GuideLayout from "../../../layouts/GuideLayout.astro";
+---
+
+<GuideLayout
+  title="iPhoneのApple LogでLUTを使う方法"
+  heading="iPhoneのApple LogでLUTを使う方法"
+  description="iPhoneのApple Log撮影中にLUTをリアルタイムでプレビューする方法、動画に焼き込むかどうかの選び方、Apple LogとApple Log 2に合うLUTの選び方を解説します。"
+  about="iPhoneのApple Log動画でのLUTの使い方"
+  published="2026-12-23"
+>
+  <p>OpenCamのようなLUT対応のカメラアプリに<strong>.cube</strong>ファイルを読み込み、Apple Logで撮影するときに選択します。画面には仕上がりの色が表示され、記録されるファイルはLogのままなので、あとからグレーディングできます。Apple LogにはiPhone 15 Pro以降のProモデルが必要です。</p>
+
+  <section>
+    <h2>Apple Logの映像が眠く見える理由</h2>
+    <p>Logは、シーンの明るい部分と暗い部分の情報をより多くファイルに収める方式です。その代わり、グレーディングするまでは灰色がかった、色の薄い映像に見えます。Appleも<a href="https://support.apple.com/guide/final-cut-camera/about-standard-log-and-raw-video-dev8637f6692/ios" target="_blank" rel="noopener noreferrer">カラーグレーディング向けの形式（英語）</a>と説明しています。</p>
+    <p>LUT（ルックアップテーブル）は、ある色を別の色に変換する小さなファイルです。Apple LogからRec.709へのLUTを使うと、眠い映像が通常の見た目になります。クリエイティブLUTは、さらに独自の雰囲気を加えます。</p>
+  </section>
+
+  <section>
+    <h2>撮影中にLUTをプレビューする方法</h2>
+    <p>Apple LogとLUTはOpenCam Proの機能です。アプリの表示は英語なので、以下では画面上の名称を英語のまま記載しています。</p>
+    <ol>
+      <li>.cubeファイルをiPhoneの「ファイル」アプリに保存します。</li>
+      <li>OpenCamで、カメラ画面の上部にあるフォーマットメニューを開きます。Color Space（色空間）で<strong>Apple Log</strong>または<strong>Apple Log 2</strong>を選びます。</li>
+      <li>レイヤーのボタンをタップしてLUTバーを表示し、<strong>+</strong>をタップしてファイルを選びます。複数をまとめて追加できます。</li>
+      <li>LUTをタップすると、その場で効果を確認できます。もう一度タップするとオフになります。</li>
+      <li>録画ボタンを押します。録画を停止するまで、LUTは変更できません。</li>
+    </ol>
+    <AppStoreButton location="lut-guide" class="mt-8" />
+  </section>
+
+  <section>
+    <h2>LUTは動画に焼き込むべき？</h2>
+    <p>初期設定では、OpenCamはLUTを画面に表示するだけです。ファイルにも保存するには、設定で<strong>Bake Selected LUT into Video</strong>（選択したLUTを動画に焼き込む）をオンにします。</p>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">プレビューのみ</th>
+            <th scope="col">焼き込み</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">保存される映像</th>
+            <td>未加工のApple Log</td>
+            <td>仕上がったRec.709の映像</td>
+          </tr>
+          <tr>
+            <th scope="row">あとからルックを変えられる？</th>
+            <td>はい</td>
+            <td>わずかな調整のみ。LUTは取り除けません</td>
+          </tr>
+          <tr>
+            <th scope="row">向いている用途</th>
+            <td>編集アプリでグレーディングする素材</td>
+            <td>iPhoneからそのまま投稿する動画</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>迷ったらオフのままにしておきましょう。同じLUTは編集時にいつでも追加できます。OpenCamのFilm lookは動作が異なり、選択したLUTと一緒に必ず動画に保存されます。</p>
+  </section>
+
+  <section>
+    <h2>どのLUTを使えばいい？</h2>
+    <ul>
+      <li><strong>Apple Log</strong>には、Apple Log用に作られたLUTが必要です。</li>
+      <li><strong>Apple Log 2</strong>はiPhone 17 Pro以降のProモデルで使え、より広い色域を記録します。Apple Log 2用のLUTを使わないと、色がずれてしまいます。</li>
+      <li><strong>4.2K ProRes RAW</strong>では、OpenCamのプレビューにApple Log用のLUTを使います。RAWファイルにLUTが焼き込まれることはありません。</li>
+      <li><strong>ほかのカメラ用のLUT</strong>（ソニーのS-Log3など）は、Apple Logでは正しい色になりません。</li>
+    </ul>
+    <p>LUTの名前や説明に「Apple Log to Rec.709」とあること、.cubeファイルであることを確認しましょう。</p>
+  </section>
+
+  <section>
+    <h2>色がおかしいときは</h2>
+    <ul>
+      <li><strong>コントラストと彩度が強すぎる：</strong>LUTが二重に適用されている可能性があります。焼き込んだあとに編集アプリでも追加した場合や、編集アプリがApple Logを自動で変換している場合に起こります。</li>
+      <li><strong>読み込んだ映像が眠いまま：</strong>LUTがプレビューのみだった場合は正常です。編集アプリでLUTを追加してください。</li>
+      <li><strong>撮影中の映像が硬い、または暗部がつぶれる：</strong>Logで記録しているか確認してください。通常の動画にLog用のLUTを使うと、もともとコントラストのある映像がさらに強調されてしまいます。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Apple Logに対応しているiPhoneは？</h2>
+    <p>iPhone 15 Pro以降のProモデルです。OpenCamでは、LogのオープンゲートをHD+（1920 × 1440）で記録できます。Logでは4K+のオープンゲートは使えません。詳しくは<a href="/ja/guides/open-gate-iphone/">iPhoneごとのオープンゲート対応状況</a>をご覧ください。</p>
+  </section>
+</GuideLayout>

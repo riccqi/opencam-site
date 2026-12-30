@@ -13,10 +13,10 @@ const { overlay = false } = Astro.props;
 const { t, path } = i18n(Astro.url);
 
 const links = [
-  { href: path("/#features"), name: t("Features", "功能") },
-  { href: path("/comparisons/"), name: t("Comparisons", "画面对比") },
-  { href: path("/#faq"), name: t("FAQ", "常见问题") },
-  { href: "/press/", name: t("Press", "媒体资料") },
+  { href: path("/#features"), name: t("Features") },
+  { href: path("/comparisons/"), name: t("Comparisons") },
+  { href: path("/#faq"), name: t("FAQ") },
+  { href: "/press/", name: t("Press") },
 ];
 ---
 <!-- On phones, a frosted bar that stays at the top of the screen, as on the TabTab site.
@@ -31,14 +31,14 @@ const links = [
     <div class="group flex flex-col py-1.5 md:py-3 md:items-center md:justify-between md:flex-row md:px-6" data-navigation>
       <div class="flex items-center justify-between">
         <a href={path("/")} class="flex h-10 w-28 items-center md:h-auto md:w-40">
-          <Image src={logo} alt={t("OpenCam home", "OpenCam 首页")} width={160} densities={[1, 2]} format="webp" loading="eager" class="w-full h-auto" />
+          <Image src={logo} alt={t("OpenCam home")} width={160} densities={[1, 2]} format="webp" loading="eager" class="w-full h-auto" />
         </a>
         <button
           type="button"
           aria-expanded="false"
-          aria-label={t("Open navigation", "打开菜单")}
-          data-open-label={t("Open navigation", "打开菜单")}
-          data-close-label={t("Close navigation", "关闭菜单")}
+          aria-label={t("Open navigation")}
+          data-open-label={t("Open navigation")}
+          data-close-label={t("Close navigation")}
           aria-controls="primary-navigation"
           class="-mr-2 rounded-lg p-2 text-gray-300 hover:text-white focus-visible:outline-2 focus-visible:outline-accent-400 md:hidden">
           <svg class="w-6 h-6" stroke="currentColor" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-width="2" aria-hidden="true">
@@ -49,7 +49,7 @@ const links = [
       </div>
       <nav
         id="primary-navigation"
-        aria-label={t("Main", "主导航")}
+        aria-label={t("Main")}
         class="hidden flex-col items-center space-y-2 group-data-open:flex md:flex md:flex-row md:space-y-0">
         {links.map(({ href, name }) => (
           <a class="px-2 lg:px-6 py-2 md:px-3 text-sm font-bold md:font-medium text-white hover:text-accent-400" href={href}>{name}</a>
@@ -64,7 +64,7 @@ const links = [
             class="mr-1.5 h-4 w-4 bg-current"
             style="-webkit-mask: url(/symbols/apple.logo.svg) center / contain no-repeat; mask: url(/symbols/apple.logo.svg) center / contain no-repeat;"
             aria-hidden="true"></span>
-          {t("Download for iPhone", "下载 iPhone 版")}
+          {t("Download for iPhone")}
         </a>
       </nav>
     </div>

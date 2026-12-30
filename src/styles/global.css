@@ -114,20 +114,31 @@
   }
 }
 
-/* Inter and IBM Plex Sans have no Chinese letters. */
+/* Inter and IBM Plex Sans have no Chinese or Japanese letters. */
+:lang(ja) {
+  --font-sans: "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-display: "IBM Plex Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+
 :lang(zh) {
   --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --font-display: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 }
 
-/* Chinese characters fill the line, so headings need more room, and break between words where the browser can. */
-:lang(zh) h1 {
+/* These characters fill the line, so headings need more room, and break between words where the browser can. */
+:is(:lang(zh), :lang(ja)) h1 {
   line-height: 1.25;
   text-wrap: balance;
   word-break: auto-phrase;
 }
 
-/* Offered to browsers in Simplified Chinese (flag set in BaseHead). */
-html:not([data-chinese]) [data-language-hint] {
+:lang(ja) :is(h2, h3, p, li, th, td) {
+  word-break: auto-phrase;
+}
+
+/* Offered to browsers in that language (flag set in BaseHead). */
+html:not([data-offer="zh"]) [data-language-hint="zh"],
+html:not([data-offer="ja"]) [data-language-hint="ja"],
+html:not([data-offer="de"]) [data-language-hint="de"] {
   display: none;
 }

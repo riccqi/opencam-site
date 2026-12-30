@@ -1,8 +1,8 @@
 ---
 import "../styles/global.css";
-import { i18n } from "../i18n";
+import { i18n, languages } from "../i18n";
 
-const { zh, t, versions } = i18n(Astro.url);
+const { id, t, lang, english, path, versions } = i18n(Astro.url);
 
 interface Props {
   title?: string;
@@ -13,8 +13,8 @@ interface Props {
 }
 
 const {
-  title = t("Open Gate Camera App for iPhone | OpenCam", "iPhone Open Gate 视频拍摄 App | OpenCam"),
-  description = t("Record open gate video on iPhone 12 and newer. Shoot 4:3 once, then crop for vertical or horizontal. Apple Log, ProRes RAW, live LUTs and a teleprompter.", "在 iPhone 12 及更新机型上拍摄 Open Gate 视频。一次拍摄 4:3 画面，之后可裁剪为竖屏或横屏。支持 Apple Log、ProRes RAW、实时 LUT 预览和提词器。"),
+  title = t("Open Gate Camera App for iPhone | OpenCam"),
+  description = t("Record open gate video on iPhone 12 and newer. Shoot 4:3 once, then crop for vertical or horizontal. Apple Log, ProRes RAW, live LUTs and a teleprompter."),
   ogType = "website",
   structuredData,
 } = Astro.props;
@@ -27,7 +27,8 @@ const homeStructuredData = [{
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "OpenCam",
-  url: new URL("/", siteOrigin).href,
+  url: new URL(path("/"), siteOrigin).href,
+  ...(!english && { inLanguage: lang }),
 }, {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -35,33 +36,34 @@ const homeStructuredData = [{
   operatingSystem: "iOS 18 or later",
   applicationCategory: "MultimediaApplication",
   description,
-  url: new URL("/", siteOrigin).href,
+  url: new URL(path("/"), siteOrigin).href,
   image: socialImageUrl,
   downloadUrl: "https://apps.apple.com/us/app/opencam-open-gate-camera/id6743316690",
   featureList: [
-    "Open Gate recording with the full iPhone camera sensor",
-    "Apple Log and ProRes RAW recording",
-    "Pro manual controls for exposure, focus, white balance, shutter speed, ISO and aperture",
-    "Built-in teleprompter that scrolls or follows your voice with on-device speech recognition",
-    "Live LUT previews",
-    "Recording to external SSDs",
+    t("Open Gate recording with the full iPhone camera sensor"),
+    t("Apple Log and ProRes RAW recording"),
+    t("Pro manual controls for exposure, focus, white balance, shutter speed, ISO and aperture"),
+    t("Built-in teleprompter that scrolls or follows your voice with on-device speech recognition"),
+    t("Live LUT previews"),
+    t("Recording to external SSDs"),
   ],
 }];
 ---
 
 <meta charset="utf-8" />
 <script is:inline>
-  // Runs before the page is drawn. Simplified Chinese browsers are offered the Chinese page (LanguageHint).
-  if (/^zh(-Hans|-CN|-SG|$)/i.test(navigator.language)) document.documentElement.dataset.chinese = "";
+  // Runs before the page is drawn. Browsers in one of the site's other languages are offered that page (LanguageHint).
+  // Of Chinese, only Simplified.
+  const offer = /^(?:(ja|de)\b|zh(-Hans|-CN|-SG|$))/i.exec(navigator.language);
+  if (offer) document.documentElement.dataset.offer = offer[1]?.toLowerCase() ?? "zh";
 </script>
 <title>{title}</title>
 <meta name="viewport" content="width=device-width" />
 <link rel="canonical" href={canonicalUrl} />
 {versions && (
   <Fragment>
-    <link rel="alternate" hreflang="en" href={new URL(versions.en, siteOrigin).href} />
-    <link rel="alternate" hreflang="zh-Hans" href={new URL(versions.zh, siteOrigin).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(versions.en, siteOrigin).href} />
+    {versions.map(({ lang, href }) => <link rel="alternate" hreflang={lang} href={new URL(href, siteOrigin).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(versions[0].href, siteOrigin).href} />
   </Fragment>
 )}
 <meta name="author" content="Richard Qi" />
@@ -99,8 +101,8 @@ const homeStructuredData = [{
 
 <!-- Open Graph / Facebook -->
 <meta property="og:site_name" content="OpenCam" />
-<meta property="og:locale" content={zh ? "zh_CN" : "en_US"} />
-<meta property="og:image:alt" content={t("OpenCam — Open Gate video recording on iPhone", "OpenCam：在 iPhone 上拍摄 Open Gate 视频")} />
+<meta property="og:locale" content={languages[id].og} />
+<meta property="og:image:alt" content={t("OpenCam — Open Gate video recording on iPhone")} />
 <meta property="og:type" content={ogType} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:title" content={title} />
@@ -123,9 +125,9 @@ const homeStructuredData = [{
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Google can be slow or blocked in mainland China, so the Chinese pages don't wait for the fonts. -->
-{zh
+{id === "zh"
   ? <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=IBM+Plex+Sans:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   : <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=IBM+Plex+Sans:wght@500;600&display=swap" rel="stylesheet">}
 
-{Astro.url.pathname === "/" && <script is:inline type="application/ld+json" set:html={JSON.stringify(homeStructuredData)} />}
+{versions?.[0].href === "/" && <script is:inline type="application/ld+json" set:html={JSON.stringify(homeStructuredData)} />}
 {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
