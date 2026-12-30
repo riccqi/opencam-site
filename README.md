@@ -30,7 +30,7 @@ The development server prints its local URL when it starts.
 | `npm run dev` | Start the local development server |
 | `npm run build` | Generate the production site in `dist/` |
 | `npm run preview` | Preview the production build locally |
-| `npx wrangler dev` | Serve `dist/` locally as Cloudflare does, with redirects and the 404 page |
+| `npx wrangler dev --host localhost` | Serve `dist/` locally as Cloudflare does, with redirects and the 404 page |
 | `npm run astro -- --help` | Show Astro CLI help |
 
 ## Project structure
