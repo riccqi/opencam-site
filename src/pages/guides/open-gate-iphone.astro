@@ -3,11 +3,11 @@ import AppStoreButton from "../../components/AppStoreButton.astro";
 import GuideLayout from "../../layouts/GuideLayout.astro";
 
 const models = [
-  ["iPhone 18 Pro and 18 Pro Max", "HD+, 4K+*, 4.2K ProRes RAW", "HD+"],
-  ["iPhone 17 Pro and 17 Pro Max", "HD+, 4K+*, 4.2K ProRes RAW", "HD+"],
-  ["iPhone 16 Pro and 16 Pro Max", "HD+, 4K+*", "HD+"],
-  ["iPhone 15 Pro and 15 Pro Max", "HD+, 4K+*", "HD+"],
-  ["Other models, iPhone 12 to iPhone 17", "HD+, 4K+*", "No"],
+  ["iPhone 18 Pro and 18 Pro Max", "HD+, 4K+*, 4.2K ProRes RAW", "HD+, 4K+*"],
+  ["iPhone 17 Pro and 17 Pro Max", "HD+, 4K+*, 4.2K ProRes RAW", "HD+, 4K+*"],
+  ["iPhone 16 Pro and 16 Pro Max", "HD+, 4K+*", "HD+, 4K+*"],
+  ["iPhone 15 Pro and 15 Pro Max", "HD+, 4K+*", "HD+, 4K+*"],
+  ["Other models, iPhone 12 to iPhone 17", "HD+, 4K+*", "HD+, 4K+*"],
 ];
 
 const sizes = [
@@ -24,6 +24,7 @@ const sizes = [
   description="Which iPhones can shoot open gate, and at what resolution? See every model from iPhone 12 to iPhone 18 Pro, how to record it, and how it compares with 4K."
   about="Open gate video recording on iPhone"
   published="2026-12-23"
+  updated="2027-01-02"
 >
   <p>
     Every iPhone from iPhone 12 onwards can record open gate video with an app that supports it, such as OpenCam. The highest resolution is <strong>4224 × 3024 in ProRes RAW</strong>, on iPhone 17 Pro and iPhone 18 Pro. Apple’s Camera app has no open gate setting.
@@ -66,7 +67,7 @@ const sizes = [
       * 4K+ depends on the iPhone and the lens. OpenCam only shows it where it’s supported.
     </p>
     <p>
-      <strong>iPhone 15 Pro and later Pro models record open gate in Apple Log at HD+</strong>, which is 1920 × 1440 in 4:3. 4K+ open gate isn’t available in Log. For more resolution with room to grade, iPhone 17 Pro and iPhone 18 Pro record 4.2K ProRes RAW. iPhone 17 Pro and later also add Apple Log 2. Apple lists <a href="https://support.apple.com/guide/final-cut-camera/about-standard-log-and-raw-video-dev8637f6692/ios" target="_blank" rel="noopener noreferrer">which iPhones support Log</a>.
+      <strong>OpenCam 3.0 records open gate in Apple Log at up to 4K+, even on non-Pro iPhones</strong>. On iPhones without built-in Log, it works with the main camera at 24 or 30 fps. Availability can vary by iPhone and region. For more resolution with room to grade, iPhone 17 Pro and iPhone 18 Pro record 4.2K ProRes RAW. Apple Log 2 needs iOS 26 or later. Apple lists <a href="https://support.apple.com/guide/final-cut-camera/about-standard-log-and-raw-video-dev8637f6692/ios" target="_blank" rel="noopener noreferrer">which iPhones have built-in Log</a>.
     </p>
     <p>
       Some newer iPhones also have a square front sensor. OpenCam Pro can record all of it as 1:1 video.

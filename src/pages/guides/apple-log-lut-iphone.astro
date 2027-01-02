@@ -9,9 +9,10 @@ import GuideLayout from "../../layouts/GuideLayout.astro";
   description="Preview a LUT live while you film Apple Log on iPhone, choose whether to bake it into the video, and match the right LUT to Apple Log or Apple Log 2."
   about="Using LUTs with Apple Log video on iPhone"
   published="2026-12-23"
+  updated="2027-01-02"
 >
   <p>
-    Import a <strong>.cube</strong> file into a camera app that supports LUTs, such as OpenCam, then select it while you film in Apple Log. You see the finished colors on screen, while the recording stays in Log so you can still grade it later. Apple Log needs iPhone 15 Pro or a later Pro model.
+    Import a <strong>.cube</strong> file into a camera app that supports LUTs, such as OpenCam, then select it while you film in Apple Log. You see the finished colors on screen, while the recording stays in Log so you can still grade it later. OpenCam 3.0 brings Apple Log even to non-Pro iPhones.
   </p>
 
   <section>
@@ -79,7 +80,7 @@ import GuideLayout from "../../layouts/GuideLayout.astro";
     <h2>Which LUT should you use?</h2>
     <ul>
       <li><strong>Apple Log</strong> needs a LUT made for Apple Log.</li>
-      <li><strong>Apple Log 2</strong>, on iPhone 17 Pro and later, records a wider range of colors. Use a LUT made for Apple Log 2, or the colors will be off.</li>
+      <li><strong>Apple Log 2</strong>, on iOS 26 or later, records a wider range of colors. Use a LUT made for Apple Log 2, or the colors will be off.</li>
       <li><strong>4.2K ProRes RAW</strong> uses Apple Log LUTs for the preview in OpenCam. The LUT is never baked into a RAW file.</li>
       <li><strong>LUTs for other cameras</strong>, such as Sony S-Log3, won’t look right on Apple Log.</li>
     </ul>
@@ -98,7 +99,7 @@ import GuideLayout from "../../layouts/GuideLayout.astro";
   <section>
     <h2>Which iPhones record Apple Log?</h2>
     <p>
-      iPhone 15 Pro and later Pro models. In OpenCam, they record open gate Log in HD+ (1920 × 1440). 4K+ open gate isn’t available in Log. See <a href="/guides/open-gate-iphone/">every iPhone’s open gate options</a>.
+      iPhone 15 Pro and later Pro models have it built in. OpenCam 3.0 also brings Apple Log to non-Pro iPhones, using the main camera at 24 or 30 fps. Open gate Log goes up to 4K+ (4032 × 3024). Availability can vary by iPhone and region. See <a href="/guides/open-gate-iphone/">every iPhone’s open gate options</a>.
     </p>
   </section>
 </GuideLayout>

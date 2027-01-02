@@ -10,8 +10,9 @@ import GuideLayout from "../../../layouts/GuideLayout.astro";
   description="iPhoneのApple Log撮影中にLUTをリアルタイムでプレビューする方法、動画に焼き込むかどうかの選び方、Apple LogとApple Log 2に合うLUTの選び方を解説します。"
   about="iPhoneのApple Log動画でのLUTの使い方"
   published="2026-12-23"
+  updated="2027-01-02"
 >
-  <p>OpenCamのようなLUT対応のカメラアプリに<strong>.cube</strong>ファイルを読み込み、Apple Logで撮影するときに選択します。画面には仕上がりの色が表示され、記録されるファイルはLogのままなので、あとからグレーディングできます。Apple LogにはiPhone 15 Pro以降のProモデルが必要です。</p>
+  <p>OpenCamのようなLUT対応のカメラアプリに<strong>.cube</strong>ファイルを読み込み、Apple Logで撮影するときに選択します。画面には仕上がりの色が表示され、記録されるファイルはLogのままなので、あとからグレーディングできます。OpenCam 3.0なら、Pro以外のiPhoneでもApple Logで撮影できます。</p>
 
   <section>
     <h2>Apple Logの映像が眠く見える理由</h2>
@@ -70,7 +71,7 @@ import GuideLayout from "../../../layouts/GuideLayout.astro";
     <h2>どのLUTを使えばいい？</h2>
     <ul>
       <li><strong>Apple Log</strong>には、Apple Log用に作られたLUTが必要です。</li>
-      <li><strong>Apple Log 2</strong>はiPhone 17 Pro以降のProモデルで使え、より広い色域を記録します。Apple Log 2用のLUTを使わないと、色がずれてしまいます。</li>
+      <li><strong>Apple Log 2</strong>はiOS 26以降で使え、より広い色域を記録します。Apple Log 2用のLUTを使わないと、色がずれてしまいます。</li>
       <li><strong>4.2K ProRes RAW</strong>では、OpenCamのプレビューにApple Log用のLUTを使います。RAWファイルにLUTが焼き込まれることはありません。</li>
       <li><strong>ほかのカメラ用のLUT</strong>（ソニーのS-Log3など）は、Apple Logでは正しい色になりません。</li>
     </ul>
@@ -88,6 +89,6 @@ import GuideLayout from "../../../layouts/GuideLayout.astro";
 
   <section>
     <h2>Apple Logに対応しているiPhoneは？</h2>
-    <p>iPhone 15 Pro以降のProモデルです。OpenCamでは、LogのオープンゲートをHD+（1920 × 1440）で記録できます。Logでは4K+のオープンゲートは使えません。詳しくは<a href="/ja/guides/open-gate-iphone/">iPhoneごとのオープンゲート対応状況</a>をご覧ください。</p>
+    <p>iPhone 15 Pro以降のProモデルは標準で対応しています。OpenCam 3.0なら、Pro以外のiPhoneでも、メインカメラの24または30 fpsでApple Logを記録できます。Logのオープンゲートは最大4K+（4032 × 3024）です。対応状況はiPhoneや地域によって異なる場合があります。詳しくは<a href="/ja/guides/open-gate-iphone/">iPhoneごとのオープンゲート対応状況</a>をご覧ください。</p>
   </section>
 </GuideLayout>

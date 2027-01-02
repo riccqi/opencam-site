@@ -4,11 +4,11 @@ import AppStoreButton from "../../../components/AppStoreButton.astro";
 import GuideLayout from "../../../layouts/GuideLayout.astro";
 
 const models = [
-  ["iPhone 18 Pro、18 Pro Max", "HD+、4K+*、4.2K ProRes RAW", "HD+"],
-  ["iPhone 17 Pro、17 Pro Max", "HD+、4K+*、4.2K ProRes RAW", "HD+"],
-  ["iPhone 16 Pro、16 Pro Max", "HD+、4K+*", "HD+"],
-  ["iPhone 15 Pro、15 Pro Max", "HD+、4K+*", "HD+"],
-  ["その他のモデル（iPhone 12〜iPhone 17）", "HD+、4K+*", "非対応"],
+  ["iPhone 18 Pro、18 Pro Max", "HD+、4K+*、4.2K ProRes RAW", "HD+, 4K+*"],
+  ["iPhone 17 Pro、17 Pro Max", "HD+、4K+*、4.2K ProRes RAW", "HD+, 4K+*"],
+  ["iPhone 16 Pro、16 Pro Max", "HD+、4K+*", "HD+, 4K+*"],
+  ["iPhone 15 Pro、15 Pro Max", "HD+、4K+*", "HD+, 4K+*"],
+  ["その他のモデル（iPhone 12〜iPhone 17）", "HD+、4K+*", "HD+, 4K+*"],
 ];
 
 const sizes = [
@@ -25,6 +25,7 @@ const sizes = [
   description="オープンゲートで撮影できるiPhoneと解像度は？iPhone 12からiPhone 18 Proまでの全モデルの対応状況、撮影方法、4Kとの違いを紹介します。"
   about="iPhoneでのオープンゲート動画撮影"
   published="2026-12-23"
+  updated="2027-01-02"
 >
   <p>iPhone 12以降のすべてのiPhoneは、OpenCamのような対応アプリを使えばオープンゲート動画を撮影できます。最高解像度は、iPhone 17 ProとiPhone 18 Proの<strong>ProRes RAW、4224 × 3024</strong>です。Appleの「カメラ」アプリには、オープンゲートの設定はありません。</p>
 
@@ -58,7 +59,7 @@ const sizes = [
       </table>
     </div>
     <p class="text-base">* 4K+に対応するかどうかは、iPhoneとレンズによって異なります。OpenCamでは、対応している場合にのみ表示されます。</p>
-    <p><strong>iPhone 15 Pro以降のProモデルは、Apple LogのオープンゲートをHD+で記録できます</strong>。4:3の1920 × 1440です。Logでは4K+のオープンゲートは使えません。グレーディングの余裕を残しつつ解像度も上げたい場合、iPhone 17 ProとiPhone 18 Proなら4.2K ProRes RAWで記録できます。iPhone 17 Pro以降のProモデルはApple Log 2にも対応しています。<a href="https://support.apple.com/guide/final-cut-camera/about-standard-log-and-raw-video-dev8637f6692/ios" target="_blank" rel="noopener noreferrer">Logに対応するiPhoneの一覧（英語）</a>はAppleのサイトで確認できます。</p>
+    <p><strong>OpenCam 3.0なら、Pro以外のiPhoneでもApple Logのオープンゲートを最大4K+で記録できます</strong>。Logを標準搭載していないiPhoneでは、メインカメラの24または30 fpsで使えます。対応状況はiPhoneや地域によって異なる場合があります。グレーディングの余裕を残しつつ解像度も上げたい場合、iPhone 17 ProとiPhone 18 Proなら4.2K ProRes RAWで記録できます。Apple Log 2にはiOS 26以降が必要です。<a href="https://support.apple.com/guide/final-cut-camera/about-standard-log-and-raw-video-dev8637f6692/ios" target="_blank" rel="noopener noreferrer">Logを標準搭載するiPhoneの一覧（英語）</a>はAppleのサイトで確認できます。</p>
     <p>新しいiPhoneの一部は、正方形の前面センサーも搭載しています。OpenCam Proなら、その全域を1:1の動画として記録できます。</p>
   </section>
 

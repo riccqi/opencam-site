@@ -4,11 +4,11 @@ import AppStoreButton from "../../../components/AppStoreButton.astro";
 import GuideLayout from "../../../layouts/GuideLayout.astro";
 
 const models = [
-  ["iPhone 18 Pro und 18 Pro Max", "HD+, 4K+*, 4.2K ProRes RAW", "HD+"],
-  ["iPhone 17 Pro und 17 Pro Max", "HD+, 4K+*, 4.2K ProRes RAW", "HD+"],
-  ["iPhone 16 Pro und 16 Pro Max", "HD+, 4K+*", "HD+"],
-  ["iPhone 15 Pro und 15 Pro Max", "HD+, 4K+*", "HD+"],
-  ["Andere Modelle, iPhone 12 bis iPhone 17", "HD+, 4K+*", "Nein"],
+  ["iPhone 18 Pro und 18 Pro Max", "HD+, 4K+*, 4.2K ProRes RAW", "HD+, 4K+*"],
+  ["iPhone 17 Pro und 17 Pro Max", "HD+, 4K+*, 4.2K ProRes RAW", "HD+, 4K+*"],
+  ["iPhone 16 Pro und 16 Pro Max", "HD+, 4K+*", "HD+, 4K+*"],
+  ["iPhone 15 Pro und 15 Pro Max", "HD+, 4K+*", "HD+, 4K+*"],
+  ["Andere Modelle, iPhone 12 bis iPhone 17", "HD+, 4K+*", "HD+, 4K+*"],
 ];
 
 const sizes = [
@@ -25,6 +25,7 @@ const sizes = [
   description="Welche iPhones filmen in Open Gate und mit welcher Auflösung? Alle Modelle vom iPhone 12 bis zum iPhone 18 Pro, die Anleitung und der Vergleich mit 4K."
   about="Open-Gate-Videoaufnahmen mit dem iPhone"
   published="2026-12-23"
+  updated="2027-01-02"
 >
   <p>Jedes iPhone ab dem iPhone 12 kann Open-Gate-Videos aufnehmen, wenn die App es unterstützt, zum Beispiel OpenCam. Die höchste Auflösung ist <strong>4224 × 3024 in ProRes RAW</strong> auf dem iPhone 17 Pro und iPhone 18 Pro. Die Kamera-App von Apple hat keine Einstellung für Open Gate.</p>
 
@@ -58,7 +59,7 @@ const sizes = [
       </table>
     </div>
     <p class="text-base">* 4K+ hängt vom iPhone und vom Objektiv ab. OpenCam zeigt es nur an, wenn es unterstützt wird.</p>
-    <p><strong>Das iPhone 15 Pro und spätere Pro-Modelle nehmen Open Gate in Apple Log mit HD+ auf</strong>, also mit 1920 × 1440 in 4:3. 4K+ Open Gate gibt es in Log nicht. Wenn du mehr Auflösung und trotzdem Spielraum fürs Grading brauchst, nehmen das iPhone 17 Pro und das iPhone 18 Pro in 4.2K ProRes RAW auf. Ab dem iPhone 17 Pro beherrschen die Pro-Modelle außerdem Apple Log 2. Apple listet auf, <a href="https://support.apple.com/guide/final-cut-camera/about-standard-log-and-raw-video-dev8637f6692/ios" target="_blank" rel="noopener noreferrer">welche iPhones Log unterstützen (Englisch)</a>.</p>
+    <p><strong>OpenCam 3.0 nimmt Open Gate in Apple Log mit bis zu 4K+ auf, sogar auf iPhones ohne „Pro“ im Namen</strong>. Auf iPhones ohne integriertes Log geht das mit der Hauptkamera bei 24 oder 30 fps. Die Verfügbarkeit kann je nach iPhone und Region variieren. Wenn du mehr Auflösung und trotzdem Spielraum fürs Grading brauchst, nehmen das iPhone 17 Pro und das iPhone 18 Pro in 4.2K ProRes RAW auf. Für Apple Log 2 brauchst du iOS 26 oder neuer. Apple listet auf, <a href="https://support.apple.com/guide/final-cut-camera/about-standard-log-and-raw-video-dev8637f6692/ios" target="_blank" rel="noopener noreferrer">welche iPhones Log integriert haben (Englisch)</a>.</p>
     <p>Einige neuere iPhones haben auch vorn einen quadratischen Sensor. OpenCam Pro kann ihn komplett als 1:1-Video aufnehmen.</p>
   </section>
 

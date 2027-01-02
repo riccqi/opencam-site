@@ -10,8 +10,9 @@ import GuideLayout from "../../../layouts/GuideLayout.astro";
   description="用 iPhone 拍摄 Apple Log 时实时预览 LUT，选择是否将其烧录到视频中，并为 Apple Log 或 Apple Log 2 选对 LUT。"
   about="在 iPhone 的 Apple Log 视频中使用 LUT"
   published="2026-12-23"
+  updated="2027-01-02"
 >
-  <p>将 <strong>.cube</strong> 文件导入 OpenCam 等支持 LUT 的相机 App，然后在拍摄 Apple Log 时选择它。屏幕上会显示调色后的效果，而录制的文件仍为 Log，之后还可以继续调色。Apple Log 需要 iPhone 15 Pro 或更新的 Pro 机型。</p>
+  <p>将 <strong>.cube</strong> 文件导入 OpenCam 等支持 LUT 的相机 App，然后在拍摄 Apple Log 时选择它。屏幕上会显示调色后的效果，而录制的文件仍为 Log，之后还可以继续调色。OpenCam 3.0 让非 Pro 机型的 iPhone 也能拍摄 Apple Log。</p>
 
   <section>
     <h2>为什么 Apple Log 看起来灰蒙蒙的？</h2>
@@ -70,7 +71,7 @@ import GuideLayout from "../../../layouts/GuideLayout.astro";
     <h2>应该使用哪种 LUT？</h2>
     <ul>
       <li><strong>Apple Log</strong> 需要使用专为 Apple Log 制作的 LUT。</li>
-      <li><strong>Apple Log 2</strong> 适用于 iPhone 17 Pro 及更新的 Pro 机型，可以录制更广的色域。请使用专为 Apple Log 2 制作的 LUT，否则颜色会不准确。</li>
+      <li><strong>Apple Log 2</strong> 适用于 iOS 26 或更高版本，可以录制更广的色域。请使用专为 Apple Log 2 制作的 LUT，否则颜色会不准确。</li>
       <li><strong>4.2K ProRes RAW</strong> 在 OpenCam 中使用 Apple Log 的 LUT 进行预览。LUT 绝不会烧录到 RAW 文件中。</li>
       <li><strong>其他相机的 LUT</strong>（例如索尼 S-Log3）用在 Apple Log 上效果不正确。</li>
     </ul>
@@ -88,6 +89,6 @@ import GuideLayout from "../../../layouts/GuideLayout.astro";
 
   <section>
     <h2>哪些 iPhone 可以录制 Apple Log？</h2>
-    <p>iPhone 15 Pro 及更新的 Pro 机型。在 OpenCam 中，它们可以录制 HD+（1920 × 1440）的 Log Open Gate。Log 不支持 4K+ Open Gate。查看<a href="/zh/guides/open-gate-iphone/">每款 iPhone 支持的 Open Gate 规格</a>。</p>
+    <p>iPhone 15 Pro 及更新的 Pro 机型内置 Apple Log。OpenCam 3.0 让非 Pro 机型也能使用主摄以 24 或 30 fps 录制 Apple Log。Log Open Gate 最高支持 4K+（4032 × 3024）。具体支持情况可能因 iPhone 机型和地区而异。查看<a href="/zh/guides/open-gate-iphone/">每款 iPhone 支持的 Open Gate 规格</a>。</p>
   </section>
 </GuideLayout>
